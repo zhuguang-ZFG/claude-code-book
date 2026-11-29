@@ -408,8 +408,7 @@ def _article_id(html: str, position: int) -> str:
 
 
 def with_station_nav(html: str, sid: str, prev_sid: str | None,
-                     next_sid: str | None, position: int, total: int,
-                     t) -> str:
+                     next_sid: str | None, progress: str, t) -> str:
     """Give a station a static id and its prev/next row.
 
     The row used to be stamped by a script — and that script did not parse,
@@ -424,7 +423,7 @@ def with_station_nav(html: str, sid: str, prev_sid: str | None,
     next_link = (f'<a href="#{next_sid}" rel="next">{t["next"]}</a>'
                  if next_sid else "<span></span>")
     nav = (f'<p class="st-navrow">{prev_link}'
-           f'<span class="st-non">{position} / {total}</span>'
+           f'<span class="st-non">{progress}</span>'
            f'{next_link}</p>')
     cut = html.rfind("</div>\n</article>")
     if cut < 0:
@@ -459,6 +458,7 @@ def page_for(lang: str) -> tuple[str, int]:
     <a class="st-go" href="{t["book"]}#front">{t["hero_link"]}</a>
   </div>
 </article>"""]
+    progress = [t["hero_progress"]]
 
     num = 0
     for pi, (part, tier, bg, us) in enumerate(t["parts"]):
@@ -479,6 +479,7 @@ def page_for(lang: str) -> tuple[str, int]:
     <a class="st-go" href="{t["book"]}#{pn}">{t["part_link"].format(part=pm["no"])}</a>
   </div>
 </article>""")
+            progress.append(t["part_progress"])
         for uid in us:
             num += 1
             topic = TOPICS_EN.get(uid, "")
@@ -491,6 +492,7 @@ def page_for(lang: str) -> tuple[str, int]:
                                     units.get(uid, {"title": uid}),
                                     svgs.get(uid, ""), tier, part, bg,
                                     t["widths"].get(uid, 148), t, glossary))
+            progress.append(f"{num} / {t['total']}")
 
     for uid in APPENDIX_STATIONS[:3]:
         num += 1
@@ -498,6 +500,7 @@ def page_for(lang: str) -> tuple[str, int]:
                                 svgs.get(uid, ""), t["appendix_tier"],
                                 t["appendix_part"], "#DDD2B8", 148, t,
                                 glossary))
+        progress.append(f"{num} / {t['total']}")
     num += 1
     vids_keep = "".join(
         f'<a class="st-vid" href="{url}" target="_blank" rel="noopener">📺 {label}</a>'
@@ -512,6 +515,7 @@ def page_for(lang: str) -> tuple[str, int]:
     <a class="st-go" href="{t["book"]}#apxd">{t["appendix_link"]}</a>
   </div>
 </article>""")
+    progress.append(f"{num} / {t['total']}")
     stations.append(f"""<article class="st st-hero" style="background:#FBF6EC">
   <div class="st-art" style="width:148px">{svgs.get("keeper", "")}</div>
   <div class="st-body">
@@ -523,6 +527,7 @@ def page_for(lang: str) -> tuple[str, int]:
     <a class="st-go" href="{t["book"]}">{t["keeper_link"]}</a>
   </div>
 </article>""")
+    progress.append(t["keeper_progress"])
 
     if num != t["total"]:
         raise SystemExit(f"beginner reader: {num} numbered stations, but the "
@@ -534,7 +539,7 @@ def page_for(lang: str) -> tuple[str, int]:
         with_station_nav(html, ids[i],
                          ids[i - 1] if i else None,
                          ids[i + 1] if i + 1 < total else None,
-                         i + 1, total, t)
+                         progress[i], t)
         for i, html in enumerate(stations)
     ]
 
@@ -982,6 +987,9 @@ LANGS = {
         "go_deeper": "想深入？翻开大书这一章 →",
         "prev": "← 上一站",
         "next": "下一站 →",
+        "hero_progress": "开卷",
+        "part_progress": "篇间",
+        "keeper_progress": "收束",
         "hero_tag": "开卷 · 人人可读",
         "hero_h2": "这本书在讲一件什么事？",
         "hero_plain": ("大模型很聪明，但让它真正替你干活，还需要一整套“驾车”的装备"

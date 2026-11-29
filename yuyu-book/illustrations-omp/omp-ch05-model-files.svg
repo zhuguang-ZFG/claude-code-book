@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 558" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="模型定义、角色选择与请求验证">
+<desc>活动 agent 目录中的 models.yml 定义供应商和型号，config.yml 中的 modelRoles 选择各角色使用的模型。两者配置完成后，仍需向目标发请求核对结果。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">定义型号，与选它来工作</text>
+<rect x="30" y="72" width="500" height="120" rx="10"/>
+<text x="280" y="114" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">models.yml</text>
+<text x="280" y="158" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">providers：有哪些供应商和型号</text>
+<path d="M280 192V224m-8-12 8 12 8-12"/>
+<rect x="30" y="226" width="500" height="120" rx="10"/>
+<text x="280" y="268" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">config.yml</text>
+<text x="280" y="312" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">modelRoles：角色选用谁</text>
+<path d="M280 346V378m-8-12 8 12 8-12"/>
+<rect x="30" y="380" width="500" height="98" rx="10"/>
+<text x="280" y="421" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">向目标模型发出请求</text>
+<text x="280" y="461" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">核对实际选择与完整回复</text>
+<text x="280" y="526" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">先用 omp config path 找活动目录</text>
+</svg>

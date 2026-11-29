@@ -327,6 +327,30 @@ def check(full: bool) -> int:
 
 
 def build(args) -> int:
+    if getattr(args, "epub_only", False):
+        if (args.product not in BOOK_PRODUCTS or not args.out_dir or args.pdf
+                or any(getattr(args, flag, False)
+                       for flag in ("check", "no_plain", "regen_index"))):
+            print("--epub-only requires a book product and explicit --out-dir; "
+                  "cannot combine with --pdf, --check, --no-plain or --regen-index",
+                  file=sys.stderr)
+            return 2
+        if args.lang == "en":
+            print("EPUB recovery supports the Chinese edition only", file=sys.stderr)
+            return 2
+        sys.path.insert(0, str(VENDOR))
+        from yuyu_book.checkpoint import validate_html_checkpoint
+        from yuyu_book.core import BuildError
+        html = Path(args.out_dir) / f"{OUTPUT_PREFIXES[args.product]}-zh.html"
+        try:
+            validate_html_checkpoint(html, root=ROOT)
+        except BuildError as exc:
+            print(f"epub: {exc}", file=sys.stderr)
+            return 1
+        print(f"epub: verified assembly checkpoint for {html.name}", flush=True)
+        # This path must never run the assembly/PDF command or claim unrelated
+        # outputs from the interrupted build as newly verified artifacts.
+        return epub(args)
     products = {"site": None, "reader": "build_beginner_reader.py",
                 "gallery": "build_illustration_gallery.py",
                 "cards": "build_knowledge_cards.py", "sample": "build_sample_chapter.py",
@@ -444,6 +468,8 @@ def main(argv=None) -> int:
     bl.add_argument("--lang", default="zh", choices=["zh"])
     bl.add_argument("--pdf", action="store_true")
     bl.add_argument("--epub", action="store_true")
+    bl.add_argument("--epub-only", action="store_true",
+                    help="reuse audited HTML in explicit --out-dir; skip HTML/PDF build")
     bl.add_argument("--out-dir")
     bl.add_argument("--mermaid", default="render",
                     choices=["render", "source"])

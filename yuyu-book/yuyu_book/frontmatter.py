@@ -199,12 +199,20 @@ def volume_divider(volume: dict, lang: str, idx: int,
         for anchor, no, label in rows)
     motto = (volume.get("motto") or {}).get(lang, "")
     goal = (volume.get("goal") or {}).get(lang, "")
+    title = volume["title"][lang]
+    main, separator, tail = title.partition("：")
+    if not separator:
+        main, separator, tail = title.partition(":")
+    title_html = esc(title)
+    if separator and tail.strip():
+        title_html = (f'<span class="vd-title-main">{esc(main + separator)}</span>'
+                      f'<span class="vd-title-tail">{esc(tail)}</span>')
     list_cls = "pd-list pd-list-cols" if len(rows) > 6 else "pd-list"
     return (f'<section class="part-divider volume-divider" id="{volume["id"]}">'
             f'<span class="pd-ghost" aria-hidden="true">{wheel(360)}</span>'
             f'<div class="pd-inner">'
             f'<p class="pd-no">{esc(volume["no"][lang])}</p>'
-            f'<h1 class="pd-title">{esc(volume["title"][lang])}</h1>'
+            f'<h1 class="pd-title">{title_html}</h1>'
             + (f'<p class="pd-count">{esc(counts)}</p>' if counts else "")
             + f'<div class="cover-rule"><i></i>{wheel(24)}<i></i></div>'
             + (f'<p class="pd-motto">{esc(motto)}</p>' if motto else "")

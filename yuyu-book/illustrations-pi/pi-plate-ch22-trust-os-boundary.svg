@@ -1,14 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Project trust controls resource loading while operating system permissions still bound tool execution">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <rect x="66" y="70" width="236" height="220" rx="8"/>
-  <text x="94" y="116" font-size="28" fill="currentColor" stroke="none">project trust</text>
-  <path d="M94 148H274M94 182H250M94 216H224" opacity="0.35"/>
-  <rect x="418" y="70" width="236" height="220" rx="8"/>
-  <text x="450" y="116" font-size="28" fill="currentColor" stroke="none">OS boundary</text>
-  <path d="M450 148H622M450 182H594M450 216H570" opacity="0.35"/>
-  <path d="M302 180H418"/>
-  <path d="M406 170L420 180L406 190"/>
-  <circle cx="360" cy="180" r="24"/>
-  <path d="M349 180L358 189L373 170"/>
-  <text x="300" y="338" font-size="28" fill="currentColor" stroke="none">trust != sandbox</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Project trust decides which project resources load, denied projects still expose AGENTS.md and the pre-trust sessionDir read, while the operating-system account bounds what a tool can read, execute, or reach over the network">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">trust gates loading; the account gates execution</text>
+  <rect x="30" y="84" width="300" height="246" rx="8"/>
+  <text x="180" y="124" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">project trust</text>
+  <path d="M58 142H302" opacity="0.35"/>
+  <text x="180" y="178" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">settings + MCP</text>
+  <text x="180" y="214" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">extensions + skills</text>
+  <text x="180" y="250" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">prompts + themes</text>
+  <text x="180" y="286" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">SYSTEM.md</text>
+  <text x="180" y="318" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">AGENTS.md ungated</text>
+  <path d="M330 207H380"/>
+  <path d="M380 197L392 207L380 217"/>
+  <rect x="380" y="84" width="300" height="246" rx="8"/>
+  <text x="530" y="124" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">OS boundary</text>
+  <path d="M408 142H652" opacity="0.35"/>
+  <text x="530" y="178" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">same user files</text>
+  <text x="530" y="214" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">same network</text>
+  <text x="530" y="250" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">no built-in sandbox</text>
+  <text x="530" y="286" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">tools run as you</text>
+  <text x="360" y="362" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">deny skips project resources</text>
+  <text x="360" y="400" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">sessionDir is read before the decision</text>
+  <text x="360" y="438" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">the OS account still bounds every tool</text>
 </svg>

@@ -400,6 +400,9 @@ ul{list-style:none}
 .collected .volume-divider .pd-no{font-size:1rem;color:var(--cinnabar);
   letter-spacing:.62em}
 .collected .volume-divider .pd-title{letter-spacing:.12em}
+.volume-divider .vd-title-main,.volume-divider .vd-title-tail{display:block;
+  word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+.volume-divider .vd-title-tail{font-size:.7em;letter-spacing:.08em;margin-top:.3em}
 .collected .volume-divider .cover-rule{margin-top:1.15rem}
 .collected .volume-divider .pd-count{display:inline-block;padding:.14rem .75rem;
   border:1px solid var(--line-2);border-radius:var(--r-1);background:var(--card);
@@ -703,11 +706,15 @@ article .chapter-body>p:first-of-type::first-letter{
   font-size:2.95em;line-height:.84;float:inline-start;
   padding:.09em .14em 0 0;color:var(--cinnabar);font-weight:700;
   font-family:"STSong","Songti SC","Noto Serif SC",var(--serif)}
-/* Chinese has no one-letter words: a display initial splits the first term
-   ("周/六上午", "任/务卡"), so the field guide opens on the sentence instead. */
-.vibe article .chapter-body>p:first-of-type::first-letter{
+/* Keep opening terms and code samples intact instead of splitting a display
+   initial away from the sentence or inline code box. */
+.vibe article .chapter-body>p:first-of-type::first-letter,
+article .chapter-body>p:first-of-type:has(>code)::first-letter,
+article[data-guide-placement="end"] .chapter-body>p:first-of-type::first-letter{
   font-size:inherit;line-height:inherit;float:none;padding:0;
   color:inherit;font-weight:inherit;font-family:inherit}
+.chapter-guide{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.illu-frame:has(svg.t3-explainer){max-width:400px;margin-inline:auto}
 ul,ol{padding-inline-start:1.6em;margin:0 0 1.08em}
 li{margin:.28em 0}
 li::marker{color:var(--bronze);font-family:var(--sans);font-size:.88em;

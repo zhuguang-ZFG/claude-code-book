@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 524" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="工具成功之后的三项核对">
+<desc>工具调用完成还不足以验收任务。核对文件路径是否正确、命令是否在练习副本中运行、是否收集到预期的五个测试。零测试即使退出码为零，也没有验收函数行为。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">成功卡片之后，再查三件事</text>
+<rect x="30" y="72" width="500" height="104" rx="10"/>
+<text x="280" y="112" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">文件路径</text>
+<text x="280" y="153" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">改的是副本中的 src/mathutil.py</text>
+<rect x="30" y="198" width="500" height="104" rx="10"/>
+<text x="280" y="238" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">命令与运行目录</text>
+<text x="280" y="279" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">在副本运行指定 unittest 命令</text>
+<rect x="30" y="324" width="500" height="104" rx="10"/>
+<text x="280" y="364" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">测试数量与结果</text>
+<text x="280" y="405" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">Ran 5 tests · OK · 退出码 0</text>
+<text x="280" y="484" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">Ran 0 tests：还没有验收行为</text>
+</svg>

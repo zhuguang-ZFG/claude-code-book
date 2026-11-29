@@ -328,10 +328,10 @@
     },
     "t3code-ch01": {
       "question": {
-        "zh": "T3 Code、coding agent 和模型各自负责什么？"
+        "zh": "换到手机看同一项任务，文件、凭据和执行进程还在哪里？"
       },
       "deliverable": {
-        "zh": "区分服务器、客户端、契约与适配器的职责。"
+        "zh": "画出客户端、环境服务器与 agent 的位置，判断断线与登录失败分别去哪里查。"
       },
       "boundary": {
         "zh": "先建立职责划分；执行时序在第 16 章展开。"
@@ -344,7 +344,8 @@
       ],
       "sources": [
         "t3code-source"
-      ]
+      ],
+      "placement": "end"
     },
     "t3code-ch02": {
       "question": {

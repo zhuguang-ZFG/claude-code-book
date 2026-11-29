@@ -210,7 +210,7 @@ def glue_closer(doc: str, ornament: str) -> str:
 # ------------------------------------------------------------- code langs -
 
 _CODE_DIV_RE = re.compile(r'<div class="codehilite">')
-_CODE_PRE_RE = re.compile(r'(<div class="codehilite"[^>]*>)<pre>')
+_CODE_PRE_RE = re.compile(r'(<div class="codehilite"[^>]*>)<pre>(.*?)</pre>', re.S)
 
 
 def stamp_code_langs(doc: str, langs: list[str], file: str) -> str:
@@ -220,7 +220,9 @@ def stamp_code_langs(doc: str, langs: list[str], file: str) -> str:
 
     The pass also gives each block's scroller a tab stop: a long line runs
     past the column and the block, unlike a link, is otherwise unreachable
-    without a mouse."""
+    without a mouse. Small blocks (at most six lines and 600 visible characters)
+    can move together on paper; the character cap excludes heavily wrapped
+    single lines. Long listings keep their normal page flow."""
     left = list(langs)
     found = len(_CODE_DIV_RE.findall(doc))
     if found != len(left):
@@ -233,7 +235,15 @@ def stamp_code_langs(doc: str, langs: list[str], file: str) -> str:
             return m.group(0)
         return f'<div class="codehilite" data-lang="{html.escape(lang)}">'
     doc = _CODE_DIV_RE.sub(repl, doc)
-    return _CODE_PRE_RE.sub(r'\1<pre tabindex="0">', doc)
+
+    def code_block(m):
+        opening, content = m.groups()
+        text = html.unescape(re.sub(r"<[^>]+>", "", content)).removesuffix("\n")
+        if 0 < len(text) <= 600 and len(text.splitlines()) <= 6:
+            opening = opening[:-1] + ' data-keep-together="true">'
+        return opening + '<pre tabindex="0">' + content + '</pre>'
+
+    return _CODE_PRE_RE.sub(code_block, doc)
 
 
 # -------------------------------------------------------------- mermaid ---

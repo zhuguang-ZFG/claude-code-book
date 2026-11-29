@@ -6,6 +6,10 @@ hole — a sheet with nothing on it but the running head and the folio. These
 cases build the pages in memory; no browser, no print pass.
 """
 import sys
+import io
+from contextlib import redirect_stdout
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Event, Thread, Timer, enumerate as threads
 import unittest
 from pathlib import Path
 
@@ -15,6 +19,104 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from yuyu_book.core import BuildError  # noqa: E402
 from yuyu_book.pdf import contents_span, empty_sheets, folio_drift  # noqa: E402
+from yuyu_book import pdf
+
+
+class ImageReadiness(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from playwright.sync_api import sync_playwright
+        cls.playwright = sync_playwright().start()
+        try:
+            cls.browser = pdf._launch(cls.playwright, None)
+        except BuildError as exc:
+            cls.playwright.stop()
+            raise unittest.SkipTest(str(exc))
+        cls.addClassCleanup(cls.playwright.stop)
+        cls.addClassCleanup(cls.browser.close)
+
+    def test_delayed_image_finishes_decoding_before_readiness_returns(self):
+        requested, release = Event(), Event()
+        pixmap = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 2, 2), False)
+        pixmap.clear_with(128)
+        png = pixmap.tobytes("png")
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                requested.set()
+                release.wait(5)
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.end_headers()
+                self.wfile.write(png)
+
+            def log_message(self, *_args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        page = self.browser.new_page()
+        try:
+            page.set_content(f'<img src="http://127.0.0.1:{server.server_port}/image.png">',
+                             wait_until="domcontentloaded")
+            self.assertTrue(requested.wait(2))
+            self.assertFalse(page.evaluate("document.images[0].complete"))
+            timer = Timer(0.1, release.set)
+            timer.start()
+            try:
+                pdf._wait_for_images(page)
+            finally:
+                timer.join()
+            self.assertTrue(page.evaluate("document.images[0].complete"))
+            self.assertEqual(page.evaluate("document.images[0].naturalWidth"), 2)
+        finally:
+            release.set()
+            page.close()
+            server.shutdown()
+            server.server_close()
+            worker.join()
+
+    def test_broken_image_is_a_build_failure(self):
+        page = self.browser.new_page()
+        try:
+            page.set_content('<img alt="broken plate" src="data:image/png;base64,AAAA">',
+                             wait_until="domcontentloaded")
+            with self.assertRaisesRegex(BuildError, "image readiness.*broken plate"):
+                pdf._wait_for_images(page)
+        finally:
+            page.close()
+
+
+class Progress(unittest.TestCase):
+    def test_success_reports_stage_and_elapsed_time(self):
+        output = io.StringIO()
+        with redirect_stdout(output), pdf.progress("test stage"):
+            pass
+        self.assertIn("test stage: started", output.getvalue())
+        self.assertIn("test stage: done (", output.getvalue())
+        self.assertFalse(any(t.name == "pdf-progress" for t in threads()))
+
+    def test_failure_is_not_reported_as_success_and_stops_heartbeat(self):
+        output = io.StringIO()
+        with redirect_stdout(output), self.assertRaisesRegex(ValueError, "print failed"):
+            with pdf.progress("final print"):
+                raise ValueError("print failed")
+        self.assertIn("final print: failed (", output.getvalue())
+        self.assertNotIn("final print: done", output.getvalue())
+        self.assertFalse(any(t.name == "pdf-progress" for t in threads()))
+
+    def test_long_stage_emits_heartbeat_while_caller_is_busy(self):
+        heartbeat = Event()
+
+        class Capture(io.StringIO):
+            def write(self, text):
+                if "still running" in text:
+                    heartbeat.set()
+                return super().write(text)
+
+        with redirect_stdout(Capture()), pdf.progress("saving", interval=0.01):
+            self.assertTrue(heartbeat.wait(2), "long stage must remain observable")
 
 
 def _doc(*pages):

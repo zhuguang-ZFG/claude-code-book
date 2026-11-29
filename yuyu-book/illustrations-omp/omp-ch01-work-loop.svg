@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 580" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="模型提出调用，宿主执行，结果返回模型">
+<desc>任务进入模型；调用请求交给宿主处理。工具结果回到模型，模型可继续调用、答复或等待补充信息。循环结束仍需验收。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">一次调用，沿箭头走一圈</text>
+<rect x="70" y="66" width="420" height="70" rx="10"/>
+<text x="280" y="112" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">你的任务与验收要求</text>
+<path d="M280 136V168m-8-12 8 12 8-12"/>
+<rect x="70" y="168" width="420" height="82" rx="10"/>
+<text x="280" y="203" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">模型决定下一步</text>
+<text x="280" y="235" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">提出调用请求</text>
+<path d="M280 250V290m-8-12 8 12 8-12"/>
+<rect x="70" y="290" width="420" height="82" rx="10"/>
+<text x="280" y="326" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">宿主处理工具请求</text>
+<text x="280" y="357" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">校验、授权、执行</text>
+<path d="M280 372V412m-8-12 8 12 8-12"/>
+<rect x="70" y="412" width="420" height="70" rx="10"/>
+<text x="280" y="456" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">工具结果或错误</text>
+<path d="M70 448H32V208H70m-12-8 12 8-12 8" stroke-dasharray="7 6"/>
+<text x="280" y="526" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">结果回到模型，再决定下一步</text>
+<text x="280" y="567" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">循环结束后，仍要验收</text>
+</svg>

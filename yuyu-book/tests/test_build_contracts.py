@@ -690,17 +690,20 @@ class ChapterOpening(unittest.TestCase):
     landed on page two. The reader meets the prose first and looks a term up
     at the tail."""
 
-    def _article(self):
+    def _article(self, placement="start", show_lead=True):
         from yuyu_book.app import _article
         from yuyu_book.core import Unit
         u = Unit("ch02", "chapter", "zh", "第 2 章", "对话循环", "")
         payload = {"unit": u, "html": "<p>正文第一段</p>",
                    "new_terms": [{"term": "事件流", "plain": "一条条排队送出来"}]}
-        guide = {"plain": {"zh": "一句话讲明白"},
+        guide = {"placement": placement,
+                 "plain": {"zh": "一句话讲明白"},
                  "question": {"zh": "循环怎么转"},
                  "deliverable": {"zh": "一张时序图"},
-                 "boundary": {"zh": "不谈模型训练"}}
-        return _article(payload, {"guides": {"ch02": guide}}, {}, "zh")
+                 "boundary": {"zh": "不谈模型训练"},
+                 "sources": ["example-source"]}
+        return _article(payload, {"guides": {"ch02": guide}}, {}, "zh",
+                        show_lead=show_lead)
 
     def test_the_terms_card_does_not_open_the_chapter(self):
         art = self._article()
@@ -712,6 +715,56 @@ class ChapterOpening(unittest.TestCase):
         art = self._article()
         self.assertLess(art.index('class="lead-band"'),
                         art.index('<p>正文第一段</p>'))
+
+    def test_prose_first_chapter_keeps_its_guide_and_sources_after_the_body(self):
+        art = self._article(placement="end")
+        for content in ('class="lead-band"', 'class="compass"',
+                        'href="#source-example-source"', "不谈模型训练"):
+            self.assertGreater(art.index(content), art.index("正文第一段"))
+            self.assertEqual(art.count(content), 1)
+
+    def test_no_plain_mode_still_keeps_the_trailing_sources_and_boundary(self):
+        art = self._article(placement="end", show_lead=False)
+        self.assertNotIn('class="lead-band"', art)
+        self.assertGreater(art.index("不谈模型训练"), art.index("正文第一段"))
+        self.assertIn('href="#source-example-source"', art)
+
+    def test_chapter_outline_links_only_to_existing_second_level_sections(self):
+        from yuyu_book.app import _article
+        from yuyu_book.core import Unit
+        unit = Unit("ch99", "chapter", "zh", "第 99 章", "练习", "")
+        headings = [
+            {"level": 2, "id": "ch99-predict", "text": "先猜 & 再看"},
+            {"level": 3, "id": "ch99-code", "text": "代码细节"},
+            {"level": 2, "id": "ch99-run", "text": "跑一次"},
+            {"level": 2, "id": "ch99-check", "text": "核对结果"},
+        ]
+        body = '<p>先做一个小实验。</p>' + ''.join(
+            f'<h{h["level"]} id="{h["id"]}">{h["text"]}</h{h["level"]}>'
+            for h in headings)
+        result = _article({"unit": unit, "html": body, "headings": headings}, {}, {}, "zh")
+        self.assertIn('<details class="chapter-outline no-print">', result)
+        outline = re.search(r'<details class="chapter-outline.*?</details>', result, re.S)
+        self.assertIsNotNone(outline)
+        markup = outline.group()
+        self.assertEqual(re.findall(r'href="#([^"]+)"', markup),
+                         ["ch99-predict", "ch99-run", "ch99-check"])
+        self.assertIn("先猜 &amp; 再看", markup)
+        self.assertIn("3 节", markup)
+        self.assertNotIn("代码细节", markup)
+        self.assertNotIn(" open", markup)
+        self.assertLess(result.index("chapter-outline"), result.index("先做一个小实验"))
+
+    def test_short_chapters_and_front_matter_do_not_get_an_outline(self):
+        from yuyu_book.app import _article
+        from yuyu_book.core import Unit
+        headings = [{"level": 2, "id": f"front-s{i}", "text": str(i)} for i in range(4)]
+        for kind, sections in (("chapter", headings[:2]), ("front", headings)):
+            with self.subTest(kind=kind):
+                unit = Unit("front", kind, "zh", "", "前言", "")
+                result = _article({"unit": unit, "html": "<p>引言</p>",
+                                   "headings": sections}, {}, {}, "zh")
+                self.assertNotIn("chapter-outline", result)
 
     def test_a_term_row_never_breaks_across_a_sheet(self):
         # the card closes the unit, so its rows start wherever the prose ran

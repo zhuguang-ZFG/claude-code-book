@@ -59,6 +59,9 @@ def audit(path: Path) -> dict:
     content = scan_markdown(text)
     prose, blocks = content.prose, content.blocks
     diagrams = sum(language == "mermaid" for language, _ in blocks)
+    # The builder renders an `ill` fence containing one drawing name as a plate.
+    illustrations = any(language == "ill" and re.fullmatch(r"[a-z0-9][a-z0-9._-]*", body.strip())
+                        for language, body in blocks)
     images = image_sources(prose)
     omp_cmds = [b for lang, b in blocks
                 if (lang.split()[0].lower() if lang else "") in ("bash", "sh", "shell", "powershell", "ps1", "console", "")
@@ -76,7 +79,7 @@ def audit(path: Path) -> dict:
     return {
         "unit": path.stem,
         "e1_opening_scene": "Y" if len(opening) >= 1 and len(opening[0]) > 40 else "n",
-        "e2_principle_figure": "Y" if images or diagrams else "n",
+        "e2_principle_figure": "Y" if images or diagrams or illustrations else "n",
         "e3_runnable_experiment": "Y" if omp_cmds and Experiment.search(prose) else "n",
         "e3_cmd_blocks": len(omp_cmds),
         "e4_pit_table": "Y" if pit_table else "n",

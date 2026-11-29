@@ -1,20 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Clients send commands to the environment server while provider execution and state stay on that server">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <rect x="52" y="62" width="142" height="58" rx="7"/>
-  <rect x="52" y="151" width="142" height="58" rx="7"/>
-  <rect x="52" y="240" width="142" height="58" rx="7"/>
-  <text x="94" y="100" font-size="28" fill="currentColor" stroke="none">web</text>
-  <text x="76" y="189" font-size="28" fill="currentColor" stroke="none">desktop</text>
-  <text x="86" y="278" font-size="28" fill="currentColor" stroke="none">mobile</text>
-  <path d="M194 91C250 112 268 146 294 160M194 180H294M194 269C250 248 268 214 294 200"/>
-  <rect x="294" y="112" width="168" height="136" rx="8"/>
-  <text x="340" y="158" font-size="28" fill="currentColor" stroke="none">env</text>
-  <text x="330" y="194" font-size="28" fill="currentColor" stroke="none">server</text>
-  <path d="M328 216H428" opacity="0.4"/>
-  <path d="M462 160H520"/>
-  <path d="M510 150L522 160L510 170"/>
-  <circle cx="584" cy="160" r="54"/>
-  <text x="554" y="169" font-size="28" fill="currentColor" stroke="none">agent</text>
-  <path d="M462 206C506 236 548 248 584 214" stroke-dasharray="8 8"/>
-  <text x="486" y="286" font-size="28" fill="currentColor" stroke="none">state returns</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 630" class="t3-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="换设备只改变查看和操作的入口；项目文件、登录凭据与 agent 进程仍在环境服务器所在的机器上">
+  <desc>上方是手机、网页或桌面客户端，向下方的环境服务器发送操作。服务器上的 agent 处理项目文件，并将状态返回客户端。客户端断线不能单独证明任务停止。</desc>
+  <text x="280" y="42" text-anchor="middle" font-size="32" fill="currentColor" stroke="none">换设备，执行现场仍在原处</text>
+  <rect x="36" y="80" width="488" height="148" rx="10"/>
+  <text x="280" y="124" text-anchor="middle" font-size="32" fill="currentColor" stroke="none">客户端</text>
+  <text x="280" y="168" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">手机／网页／桌面界面</text>
+  <text x="280" y="207" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">看进度，发操作</text>
+  <path d="M172 230V330M162 318L172 330L182 318"/>
+  <text x="123" y="289" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">请求</text>
+  <path d="M388 330V230M378 242L388 230L398 242" stroke-dasharray="7 6"/>
+  <text x="437" y="289" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">状态</text>
+  <rect x="36" y="332" width="488" height="238" rx="10"/>
+  <text x="280" y="378" text-anchor="middle" font-size="32" fill="currentColor" stroke="none">环境服务器</text>
+  <text x="280" y="416" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">本例运行在电脑上</text>
+  <rect x="68" y="433" width="424" height="60" rx="7"/>
+  <text x="280" y="474" text-anchor="middle" font-size="32" fill="currentColor" stroke="none">agent 进程</text>
+  <text x="280" y="539" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">项目文件 · 登录凭据 · 执行记录</text>
+  <text x="280" y="615" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">手机断线 ≠ 任务已经停止</text>
 </svg>

@@ -1,14 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Program files, Hermes home, and the project directory have separate ownership and lifetimes">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <path d="M66 82H246V242H66Z"/>
-  <path d="M66 82L90 58H246" opacity="0.55"/>
-  <circle cx="360" cy="162" r="62"/>
-  <path d="M334 162H386M360 136V188" opacity="0.5"/>
-  <path d="M474 82H654V242H474Z"/>
-  <path d="M474 82L498 58H654" opacity="0.55"/>
-  <text x="92" y="150" font-size="28" fill="currentColor" stroke="none">PROGRAM</text>
-  <text x="510" y="150" font-size="28" fill="currentColor" stroke="none">PROJECT</text>
-  <text x="318" y="278" font-size="28" fill="currentColor" stroke="none">HERMES HOME</text>
-  <path d="M92 182H210M510 182H628" opacity="0.4"/>
-  <path d="M246 160H298M422 160H474M360 224V252"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Program files, the Hermes home, and the project directory have separate owners: upgrading the program or switching projects leaves the persisted home in place">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">one disk, three owners</text>
+  <rect x="14" y="72" width="210" height="64" rx="8"/>
+  <rect x="236" y="72" width="260" height="64" rx="8"/>
+  <rect x="508" y="72" width="198" height="64" rx="8"/>
+  <text x="119" y="114" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">PROGRAM</text>
+  <text x="366" y="114" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">HERMES HOME</text>
+  <text x="607" y="114" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">PROJECT</text>
+  <path d="M119 136V164M366 136V164M607 136V164" opacity="0.4"/>
+  <text x="119" y="192" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">code + deps</text>
+  <text x="119" y="228" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">upgrade swaps</text>
+  <text x="366" y="192" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">config + memory</text>
+  <text x="366" y="228" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">skills + sessions</text>
+  <text x="366" y="264" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">cron state</text>
+  <text x="607" y="192" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">fixtures</text>
+  <text x="607" y="228" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">task outputs</text>
+  <path d="M607 248V300H366" stroke-dasharray="8 8"/>
+  <path d="M380 290L366 300L380 310"/>
+  <text x="500" y="292" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">switch project</text>
+  <text x="360" y="344" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">the home is unchanged</text>
+  <text x="360" y="388" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">HERMES_HOME overrides the default location</text>
+  <text x="360" y="428" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">the operating-system HOME is never renamed</text>
 </svg>

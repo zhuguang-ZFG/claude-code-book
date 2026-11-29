@@ -2,6 +2,20 @@
 from __future__ import annotations
 
 COMPONENTS_CSS = r"""/* ------- compass ------- */
+.chapter-outline{margin:0 0 1.1rem;border-block:1px solid var(--line);
+  font-family:var(--sans);font-size:.9rem;color:var(--ink-2)}
+.chapter-outline summary{cursor:pointer;padding:.6rem .2rem;min-height:44px;
+  box-sizing:border-box;line-height:1.65;color:var(--ink)}
+.chapter-outline summary::marker{color:var(--cinnabar)}
+.outline-count{margin-inline-start:.75rem;color:var(--ink-3);font-size:.8rem}
+.chapter-outline ol{margin:.25rem 0 .75rem;padding:0;list-style:none;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem 1.25rem}
+.chapter-outline li{margin:0;padding:0 .2rem}
+.chapter-outline a{display:block;padding:.45rem 0;overflow-wrap:anywhere;
+  color:var(--ink-2);text-decoration:underline;text-underline-offset:.2em}
+.chapter-outline summary:focus-visible,.chapter-outline a:focus-visible{
+  outline:2px solid var(--cinnabar);outline-offset:3px}
+@media(max-width:44rem){.chapter-outline ol{grid-template-columns:1fr}}
 .compass{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;
   margin:0 0 1.1rem}
 @media (max-width:860px){.compass{grid-template-columns:1fr}}
@@ -197,6 +211,7 @@ figure.illu{margin:1.6rem 0;text-align:center;break-inside:avoid}
   border:1px solid var(--line-2);border-radius:var(--r-2);padding:1.15rem 1rem}
 .illu-frame svg{display:block;margin:0 auto;max-width:100%;height:auto}
 .illu-frame:has(svg.llm-explainer){max-width:520px;margin-inline:auto}
+.illu-frame:has(svg.omp-explainer){max-width:420px;margin-inline:auto}
 .illu-photo .illu-frame{padding:0;overflow:hidden}
 .illu-photo img{display:block;width:100%;height:auto}
 @media (prefers-color-scheme:dark){

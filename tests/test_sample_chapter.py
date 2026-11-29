@@ -5,6 +5,7 @@ can conceal stale sample prose.
 """
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -24,18 +25,37 @@ class Sampler(unittest.TestCase):
     def test_the_page_holds_one_complete_chapter(self):
         for lang, out in EDITIONS.items():
             page = out.read_text(encoding="utf-8")
-            self.assertEqual(page.count('<article class="chapter"'), 1, out)
-            self.assertIn(f'<article class="chapter" id="{sample.CHAPTER}">',
-                          page, out)
+            chapters = re.findall(r'<article\b(?=[^>]*\bclass="chapter")[^>]*>', page)
+            self.assertEqual(len(chapters), 1, out)
+            self.assertRegex(chapters[0], rf'\bid="{re.escape(sample.CHAPTER)}"', out)
             self.assertIn(f'<body class="lang-{lang} sample">', page, out)
 
     def test_cross_chapter_jumps_point_at_the_full_edition(self):
         for lang, out in EDITIONS.items():
             page = out.read_text(encoding="utf-8")
-            self.assertNotIn('href="#ch', page, out)
             self.assertNotIn('href="#source-', page, out)
             self.assertIn(f'href="{sample.BOOK}#{sample.CHAPTER}"', page,
                           out)
+            outline = re.search(r'<details class="chapter-outline.*?</details>', page, re.S)
+            self.assertIsNotNone(outline)
+            jumps = re.findall(r'href="#([^"]+)"', outline.group())
+            self.assertGreater(len(jumps), 2, "sample section jumps must stay on this page")
+            ids = set(re.findall(r'\bid="([^"]+)"', page))
+            self.assertTrue(set(jumps) <= ids)
+            self.assertTrue(all(anchor.startswith(sample.CHAPTER + "-") for anchor in jumps))
+
+    def test_omp_cross_reference_keeps_its_own_volume(self):
+        page = OUT.read_text(encoding="utf-8")
+        self.assertIn(
+            'href="https://github.com/zhuguang-ZFG/claude-code-book/blob/main/omp/ch06.md"',
+            page,
+        )
+        self.assertIn('第 6 章《第一次对话》</a>', page)
+        self.assertNotIn(
+            '参见 omp 分册<a class="xref" '
+            'href="yuyu-agent-harness-zh.html#ch06">',
+            page,
+        )
 
     def test_the_frame_quotes_the_models_hook_and_recap(self):
         for lang, out in EDITIONS.items():

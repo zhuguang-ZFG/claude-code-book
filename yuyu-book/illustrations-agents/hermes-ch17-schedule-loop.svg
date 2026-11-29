@@ -1,19 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A scheduled check moves from due to claimed to running and then records success or failure">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <circle cx="92" cy="180" r="42"/>
-  <path d="M92 154V180L110 194"/>
-  <circle cx="268" cy="180" r="42"/>
-  <path d="M252 180H284M268 164V196" opacity="0.55"/>
-  <circle cx="444" cy="180" r="42"/>
-  <path d="M426 180L440 194L464 164"/>
-  <circle cx="620" cy="180" r="42"/>
-  <path d="M602 168H638V204H602Z"/>
-  <path d="M134 180H226M310 180H402M486 180H578"/>
-  <path d="M222 170L234 180L222 190M398 170L410 180L398 190M574 170L586 180L574 190"/>
-  <text x="62" y="258" font-size="28" fill="currentColor" stroke="none">due</text>
-  <text x="224" y="258" font-size="28" fill="currentColor" stroke="none">claim</text>
-  <text x="405" y="258" font-size="28" fill="currentColor" stroke="none">run</text>
-  <text x="590" y="258" font-size="28" fill="currentColor" stroke="none">record</text>
-  <path d="M444 222V300H92V222" stroke-dasharray="8 8"/>
-  <text x="236" y="334" font-size="28" fill="currentColor" stroke="none">failure keeps its own status</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A scheduled check records due, claimed, running, and the result separately; an unchanged input digest reuses the summary, and a failed run keeps its own status instead of counting as success">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">due, claimed, running and recorded are four facts</text>
+  <text x="360" y="96" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">same input digest reuses the summary</text>
+  <circle cx="92" cy="196" r="42"/>
+  <path d="M92 170V196L110 210"/>
+  <circle cx="268" cy="196" r="42"/>
+  <path d="M252 196H284M268 180V212" opacity="0.55"/>
+  <circle cx="444" cy="196" r="42"/>
+  <path d="M426 196L440 210L464 180"/>
+  <circle cx="620" cy="196" r="42"/>
+  <path d="M602 184H638V220H602Z"/>
+  <path d="M134 196H226M310 196H402M486 196H578"/>
+  <path d="M222 186L234 196L222 206M398 186L410 196L398 206M574 186L586 196L574 206"/>
+  <text x="92" y="142" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">due</text>
+  <text x="268" y="142" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">claim</text>
+  <text x="444" y="142" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">run</text>
+  <text x="620" y="142" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">record</text>
+  <rect x="536" y="300" width="168" height="84" rx="8"/>
+  <text x="620" y="334" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">failure kept</text>
+  <text x="620" y="368" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">not success</text>
+  <path d="M620 238V304"/>
+  <text x="360" y="420" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">an old report is history, not this run</text>
 </svg>

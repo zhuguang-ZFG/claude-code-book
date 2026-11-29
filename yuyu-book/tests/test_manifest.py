@@ -215,6 +215,11 @@ class ConfigValidationRejects(unittest.TestCase):
         m["guides"]["ch07"]["deliverable"]["zh"] = "   "
         self.check(m, message="guide ch07.deliverable.zh is empty")
 
+    def test_unknown_guide_placement_is_rejected(self):
+        m = copy.deepcopy(self.manifest)
+        m["guides"]["ch07"]["placement"] = "hidden"
+        self.check(m, message="guide ch07: placement must be start or end")
+
     def test_duplicate_unit_ids(self):
         m = copy.deepcopy(self.manifest)
         m["parts"][0]["units"].append(copy.deepcopy(m["appendices"][0]))

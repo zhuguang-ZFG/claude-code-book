@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "product": "collected",
-  "version": "0.2.0",
-  "date": "2026-11-21",
+  "version": "0.3.8",
+  "date": "2026-11-28",
   "author": "LinTsinghua",
   "repository": "https://github.com/zhuguang-ZFG/claude-code-book",
   "license": {
@@ -10,16 +10,16 @@
     "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   "title": {
-    "zh": "Agent Harness 十二卷合订本"
+    "zh": "御舆：Agent 读本全集"
   },
   "subtitle": {
-    "zh": "御舆 · 大模型原理 · 六部 Harness 读本 · Kimi · 提示词工程 · Vibe Coding · T3 Code"
+    "zh": "从原理、实践到控制平面"
   },
   "epigraph": {
     "zh": "一器而工聚焉者，车为多。——《周礼·考工记》"
   },
   "kicker": {
-    "zh": "合订本 · 卷一至卷十二"
+    "zh": "十二卷集"
   },
   "langs": [
     "zh"

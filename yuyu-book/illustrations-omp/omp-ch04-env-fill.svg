@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 524" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="环境变量先检查已有值，文件只填空">
+<desc>进程中已有的环境变量保留。尚未设置时依次查项目、agent、config-root 和用户目录的 env 文件；后面的文件只补尚未设置的键。用虚构变量 DEMO_MODE 举例，old 已在进程中时项目文件的 new 不覆盖它。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">这个环境变量，进程已有吗？</text>
+<rect x="32" y="74" width="496" height="86" rx="10"/>
+<text x="280" y="110" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">已有 → 保留当前值</text>
+<text x="280" y="145" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">文件不会覆盖这个键</text>
+<rect x="32" y="194" width="496" height="166" rx="10"/>
+<text x="280" y="234" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">未设置 → 按顺序补空</text>
+<text x="280" y="276" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">项目 → agent → config-root</text>
+<text x="280" y="318" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">最后查用户目录的 .env</text>
+<text x="280" y="404" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">例：进程 old，项目文件 new</text>
+<text x="280" y="448" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">结果仍是 old</text>
+<text x="280" y="490" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">DEMO_MODE 仅作教学占位</text>
+</svg>

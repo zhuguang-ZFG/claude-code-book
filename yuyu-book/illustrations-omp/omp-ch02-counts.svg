@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="青禾工作坊：五码点、十五字节、八个教学 token">
+<desc>同一段文本青禾工作坊，在本书 bpe_demo 的固定语料与三十二条合并规则下，分别是五码点、十五个 UTF-8 字节和八个 token。八不是生产模型的统一计数。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">同一段文字，三种计数</text>
+<text x="280" y="91" font-size="36" text-anchor="middle" fill="currentColor" stroke="none">青禾工作坊</text>
+<rect x="22" y="120" width="160" height="135" rx="10"/>
+<rect x="200" y="120" width="160" height="135" rx="10"/>
+<rect x="378" y="120" width="160" height="135" rx="10"/>
+<text x="102" y="159" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">码点</text>
+<text x="280" y="159" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">UTF-8 字节</text>
+<text x="458" y="159" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">toy token</text>
+<text x="102" y="226" font-size="48" text-anchor="middle" fill="currentColor" stroke="none">5</text>
+<text x="280" y="226" font-size="48" text-anchor="middle" fill="currentColor" stroke="none">15</text>
+<text x="458" y="226" font-size="48" text-anchor="middle" fill="currentColor" stroke="none">8</text>
+<text x="280" y="298" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">8 仅来自本书教学词表</text>
+<text x="280" y="338" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">换分词器，token 数可能改变</text>
+</svg>

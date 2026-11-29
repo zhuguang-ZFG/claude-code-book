@@ -10,11 +10,13 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import io
 import json
 import mimetypes
 import re
 import sys
 import tempfile
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
@@ -326,13 +328,26 @@ class XHTMLBody(HTMLParser):
         _text(self.stack[-1][1], data)
 
 
+def _xml(root: ET.Element, namespace: str) -> bytes:
+    """Emit conventional EPUB names for readers using literal DOM tag names.
+
+    ElementTree's generated html:/ns0: names are valid XML, but readers such
+    as EPUB.js inspect tagName and epub:type when parsing the navigation.
+    Register the default for each document because OPF and XHTML differ.
+    """
+    ET.register_namespace("", namespace)
+    ET.register_namespace("epub", EPUB)
+    ET.register_namespace("dc", DC)
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
 def _document(title: str, lang: str, body: ET.Element) -> bytes:
     root = ET.Element(f"{{{XHTML}}}html", {"lang": lang, "{http://www.w3.org/XML/1998/namespace}lang": lang})
     head = ET.SubElement(root, f"{{{XHTML}}}head")
     ET.SubElement(head, f"{{{XHTML}}}title").text = title
     ET.SubElement(head, f"{{{XHTML}}}link", {"rel": "stylesheet", "type": "text/css", "href": "book.css"})
     root.append(body)
-    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    return _xml(root, XHTML)
 
 
 def _navigation(body: ET.Element, lang: str, ids: set[str]) -> tuple[ET.Element, list[str]]:
@@ -378,6 +393,22 @@ def _navigation(body: ET.Element, lang: str, ids: set[str]) -> tuple[ET.Element,
 
 DOC_STEM = re.compile(r"[a-z0-9][a-z0-9-]*")
 HEADINGS = (f"{{{XHTML}}}h1", f"{{{XHTML}}}h2")
+
+
+def _progress(started: float, stage: str, detail: str) -> None:
+    print(f"EPUB [{time.monotonic() - started:.1f}s] {stage}: {detail}",
+          file=sys.stderr, flush=True)
+
+
+def _optimize_png(blob: bytes) -> bytes:
+    """Recompress browser screenshots without resizing or changing pixels."""
+    from PIL import Image
+
+    with Image.open(io.BytesIO(blob)) as image:
+        optimized = io.BytesIO()
+        image.save(optimized, format="PNG", optimize=True)
+    candidate = optimized.getvalue()
+    return candidate if len(candidate) < len(blob) else blob
 
 
 def _has_content(block: ET.Element) -> bool:
@@ -453,6 +484,8 @@ def build(html: Path, output: Path, lang: str, browser: str | None = None) -> di
     if not html.is_file():
         raise BuildError(f"EPUB: missing HTML edition {html}")
     from playwright.sync_api import sync_playwright
+    started = time.monotonic()
+    _progress(started, "load", f"opening {html.name}")
     resources = {}
     with sync_playwright() as playwright:
         launched = _launch(playwright, browser)
@@ -460,22 +493,42 @@ def build(html: Path, output: Path, lang: str, browser: str | None = None) -> di
             page = launched.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1.5)
             page.route("http://**/*", lambda route: route.abort())
             page.route("https://**/*", lambda route: route.abort())
-            page.goto(html.resolve().as_uri(), wait_until="load")
+            # The collected edition inlines tens of megabytes of illustrations.
+            # Match the PDF load budget while still waiting for image resources.
+            page.goto(html.resolve().as_uri(), wait_until="load", timeout=300_000)
             page.emulate_media(color_scheme="light", reduced_motion="reduce")
             page.add_style_tag(content="*{animation:none!important;transition:none!important}svg *{opacity:1!important;stroke-dashoffset:0!important}svg{max-width:1100px!important;height:auto!important}main{display:block!important}")
             page.evaluate("document.fonts.ready")
             title = page.title()
             if not page.locator("main").count():
                 raise BuildError("EPUB: validated edition must contain main")
-            page.evaluate("""() => {
+            decoration = page.evaluate("""() => {
                 // Mermaid keeps its paint rules inside the SVG. Preserve those
                 // until rasterization; removing them here turns nodes/edges black.
-                document.querySelectorAll('script,main button,main input,main svg[aria-hidden="true"],main .fig-hint,main .page-ref,main .no-print').forEach(e=>e.remove());
+                document.querySelectorAll('script,main button,main input,main .fig-hint,main .page-ref,main .no-print').forEach(e=>e.remove());
+                // aria-hidden also labels informative plates whose captions
+                // carry the accessible text. Only named book ornaments go.
+                const protectedContent = 'figure,.diagram-frame,.illu-frame,.cover-art,#cover,.pd-art';
+                let nodes = 0, svgs = 0;
+                document.querySelectorAll('main .ch-emblem,main .kp-art,main .pd-ghost,main svg.ch-trace,main svg.ch-rut,main svg.hr-knot,main svg.ink-mark,main svg.pd-route').forEach(e => {
+                    if (!e.isConnected || e.getAttribute('aria-hidden') !== 'true' ||
+                        e.closest(protectedContent) || e.querySelector(protectedContent)) return;
+                    svgs += e.matches('svg') ? 1 : e.querySelectorAll('svg').length;
+                    nodes++;
+                    e.remove();
+                });
                 document.querySelectorAll('main svg').forEach((e,i)=>e.dataset.epubSvg=String(i));
+                return {nodes, svgs};
             }""")
             svg_count = page.locator("main svg").count()
+            _progress(started, "prepare", f"removed {decoration['nodes']} ornaments; {svg_count} SVGs retained")
             raster = launched.new_page(viewport={"width": 1200, "height": 900}, device_scale_factor=1.5)
             raster.emulate_media(color_scheme="light", reduced_motion="reduce")
+            raster_cache: dict[str, str] = {}
+            rendered_svg = 0
+            png_bytes_saved = 0
+            last_progress = time.monotonic()
+            _progress(started, "rasterize", f"0/{svg_count} SVGs")
             for index in range(svg_count):
                 node = page.locator(f'main svg[data-epub-svg="{index}"]')
                 drawing = node.evaluate("""e => {
@@ -492,7 +545,9 @@ def build(html: Path, output: Path, lang: str, browser: str | None = None) -> di
                         const val = (style.getPropertyValue(name) || rootStyle.getPropertyValue(name) || '').trim();
                         if (val) vars[name] = val;
                     }
-                    return {svg:e.outerHTML, width:Math.min(1100, e.getBoundingClientRect().width || box.width),
+                    const clone = e.cloneNode(true);
+                    clone.removeAttribute('data-epub-svg');
+                    return {svg:clone.outerHTML, width:Math.min(1100, e.getBoundingClientRect().width || box.width),
                             ratio:box.width / box.height, color:style.color, font:style.fontFamily, vars:vars};
                 }""")
                 width = max(1, round(drawing["width"]))
@@ -502,8 +557,7 @@ def build(html: Path, output: Path, lang: str, browser: str | None = None) -> di
                     for key, default in DEFAULT_EPUB_INKS.items()
                 }
                 vars_css = ";".join(f"{key}:{val}" for key, val in ink_vars.items())
-                raster.set_content('<html><body>' + drawing["svg"] + '</body></html>')
-                raster.add_style_tag(content=(
+                raster_css = (
                     f':root{{{vars_css}}}'
                     f'body{{margin:0;color:{drawing["color"]};font-family:{drawing["font"]}}}'
                     f'svg{{display:block!important;width:{width}px!important;height:{height}px!important;min-width:0!important;max-width:none!important}}'
@@ -515,16 +569,33 @@ def build(html: Path, output: Path, lang: str, browser: str | None = None) -> di
                     'svg.il-bronze-3,svg .il-bronze-3{color:var(--bronze-3)}'
                     'svg.il-muted,svg .il-muted{color:var(--ink-3)}'
                     'svg .frame-no{font-family:var(--sans);font-size:9px;fill:currentColor;opacity:.5;stroke:none}'
-                    '*{animation:none!important;transition:none!important;scroll-behavior:auto!important}'))
-                raster.evaluate("document.fonts.ready")
-                image = raster.locator("svg").screenshot(type="png", animations="disabled", timeout=30000)
-                encoded = base64.b64encode(image).decode("ascii")
+                    '*{animation:none!important;transition:none!important;scroll-behavior:auto!important}')
+                # Match the complete render input. IDs and styles remain intact;
+                # different sizes or inherited inks must never share a bitmap.
+                cache_key = hashlib.sha256(json.dumps(
+                    [drawing["svg"], raster_css], ensure_ascii=False).encode("utf-8")).hexdigest()
+                encoded = raster_cache.get(cache_key)
+                if encoded is None:
+                    raster.set_content('<html><body>' + drawing["svg"] + '</body></html>')
+                    raster.add_style_tag(content=raster_css)
+                    raster.evaluate("document.fonts.ready")
+                    image = raster.locator("svg").screenshot(type="png", animations="disabled", timeout=30000)
+                    optimized = _optimize_png(image)
+                    png_bytes_saved += len(image) - len(optimized)
+                    encoded = base64.b64encode(optimized).decode("ascii")
+                    raster_cache[cache_key] = encoded
+                    rendered_svg += 1
                 node.evaluate("""(e,src) => {const i=document.createElement('img');i.src=src;i.alt=e.getAttribute('aria-label')||e.closest('figure')?.querySelector('figcaption')?.textContent||e.querySelector('title')?.textContent||'Illustration';e.replaceWith(i)}""", "data:image/png;base64," + encoded)
+                done = index + 1
+                if done == svg_count or done % 25 == 0 or time.monotonic() - last_progress >= 10:
+                    _progress(started, "rasterize", f"{done}/{svg_count} SVGs; {done - rendered_svg} reused")
+                    last_progress = time.monotonic()
             page.evaluate("document.querySelectorAll('main style').forEach(e=>e.remove())")
             markup = page.locator("main").inner_html()
             author = page.locator('meta[name="author"]').get_attribute("content") if page.locator('meta[name="author"]').count() else ""
         finally:
             launched.close()
+    _progress(started, "serialize", "assembling reading order and internal links")
     parser = XHTMLBody(resources, html.parent)
     parser.feed(markup)
     suffix = f" — {author}" if author else ""
@@ -584,12 +655,13 @@ def build(html: Path, output: Path, lang: str, browser: str | None = None) -> di
     for stem, _block in documents:
         ET.SubElement(spine, f"{{{OPF}}}itemref", {"idref": stem})
     output.parent.mkdir(parents=True, exist_ok=True)
+    _progress(started, "package", f"writing {len(documents)} documents and {len(resources)} images")
     with tempfile.TemporaryDirectory(prefix="yuyu-epub-", dir=output.parent) as temporary:
         staged = Path(temporary) / output.name
         with zipfile.ZipFile(staged, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             archive.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
             archive.writestr("META-INF/container.xml", '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>')
-            archive.writestr("EPUB/package.opf", ET.tostring(package, encoding="utf-8", xml_declaration=True))
+            archive.writestr("EPUB/package.opf", _xml(package, OPF))
             for stem, block in documents:
                 document_body = ET.Element(f"{{{XHTML}}}body")
                 document_body.append(block)
@@ -600,7 +672,9 @@ def build(html: Path, output: Path, lang: str, browser: str | None = None) -> di
             for name, (_mime, blob) in resources.items():
                 archive.writestr("EPUB/" + name, blob)
         staged.replace(output)
-    return {"output": str(output), "source_sha256": digest, "sha256": hashlib.sha256(output.read_bytes()).hexdigest(), "images": len(resources), "rasterized_svg": svg_count, "navigation_entries": len(headings), "documents": len(documents), "cover_image": cover_id, "bytes": output.stat().st_size}
+    report = {"output": str(output), "source_sha256": digest, "sha256": hashlib.sha256(output.read_bytes()).hexdigest(), "images": len(resources), "rasterized_svg": svg_count, "rendered_svg": rendered_svg, "reused_svg": svg_count - rendered_svg, "removed_decorative_svg": decoration["svgs"], "removed_decorative_nodes": decoration["nodes"], "png_bytes_saved": png_bytes_saved, "navigation_entries": len(headings), "documents": len(documents), "cover_image": cover_id, "bytes": output.stat().st_size}
+    _progress(started, "complete", f"{output.name}: {report['bytes']:,} bytes")
+    return report
 
 
 def main(argv=None) -> int:

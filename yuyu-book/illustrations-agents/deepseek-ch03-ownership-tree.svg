@@ -1,14 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A parent fiber owns child fibers and effects so disposal follows the ownership tree">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <rect x="282" y="44" width="156" height="66" rx="8"/>
-  <text x="316" y="85" font-size="28" fill="currentColor" stroke="none">parent</text>
-  <path d="M360 110V154M154 154H566M154 154V194M360 154V194M566 154V194"/>
-  <circle cx="154" cy="230" r="36"/>
-  <circle cx="360" cy="230" r="36"/>
-  <circle cx="566" cy="230" r="36"/>
-  <text x="112" y="320" font-size="28" fill="currentColor" stroke="none">child A</text>
-  <text x="318" y="320" font-size="28" fill="currentColor" stroke="none">child B</text>
-  <text x="514" y="320" font-size="28" fill="currentColor" stroke="none">effect</text>
-  <path d="M154 266V300M360 266V300M566 266V300" stroke-dasharray="7 7"/>
-  <path d="M118 230H190M324 230H396M530 230H602" opacity="0.45"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Disposing a parent fiber cleans up the children it owns downward, while sibling close order is not fixed and external writes are not undone">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">dispose follows ownership, not creation order</text>
+  <rect x="265" y="68" width="190" height="58" rx="8"/>
+  <text x="360" y="106" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">root context</text>
+  <rect x="270" y="164" width="180" height="60" rx="8"/>
+  <text x="360" y="204" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">parent fiber</text>
+  <path d="M360 126V164"/>
+  <rect x="40" y="280" width="260" height="100" rx="8"/>
+  <text x="170" y="320" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">child A</text>
+  <text x="170" y="356" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">event listener</text>
+  <rect x="420" y="280" width="260" height="100" rx="8"/>
+  <text x="550" y="320" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">child B</text>
+  <text x="550" y="356" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">async connection</text>
+  <path d="M310 224C280 250 240 254 200 280M410 224C440 250 480 254 520 280"/>
+  <path d="M210 268L197 281L214 286M510 268L523 281L506 286"/>
+  <text x="360" y="262" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">dispose parent</text>
+  <text x="360" y="414" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">sibling close order is not fixed</text>
+  <text x="360" y="450" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">a second dispose is a no-op; external writes stay</text>
 </svg>

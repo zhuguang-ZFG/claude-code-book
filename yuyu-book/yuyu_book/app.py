@@ -6,10 +6,12 @@ edition pipeline so a different front end can call it without a CLI.
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
 from . import art, audit, blocks, pages, plain, registry, render
+from .checkpoint import source_snapshot, write_html_checkpoint
 from . import mermaid as mm
 from .blocks import ID_RE
 from .core import (
@@ -363,6 +365,9 @@ def build_edition(lang: str, manifest: dict, sources: dict, *,
                   paths: dict | None = None,
                   notes: dict | None = None,
                   plain_layer: bool = True) -> Path:
+    started = time.monotonic()
+    print(f"  html: assembling {manifest.get('product', 'book')} ({lang})", flush=True)
+    inputs = source_snapshot()
     asm = assemble_book(lang, manifest, sources, mode=mode, browser=browser,
                         autolink=autolink, glosses=glosses, paths=paths,
                         notes=notes, plain_layer=plain_layer, matter=True)
@@ -395,13 +400,14 @@ def build_edition(lang: str, manifest: dict, sources: dict, *,
     prefix = manifest.get("output_prefix") or "yuyu-agent-harness"
     out = out_dir / f"{prefix}-{lang}.html"
     out.write_text(html_text, encoding="utf-8")
+    write_html_checkpoint(out, inputs)
     stats = (f"{out.name}: {out.stat().st_size / 1e6:.1f} MB, "
              f"{len(asm.units)} units, {asm.n_diagrams} plates, "
              f"{sum(len(p['external']) for p in asm.payloads)} cited links, "
              f"{counts['marks']} glosses, {counts['lead']} lead bands, "
              f"{counts['chips']} tier chips, {counts['emblems']} emblems, "
              f"{counts['heads']} headpieces, {counts['keeper']} keeper notes")
-    print("  " + stats)
+    print("  " + stats + f"; audited in {time.monotonic() - started:.1f}s", flush=True)
     if do_pdf:
         from yuyu_book import pdf
         pmeta = pdf_meta(manifest, asm.outline, asm.toc_entries, lang,
@@ -409,8 +415,13 @@ def build_edition(lang: str, manifest: dict, sources: dict, *,
         # paper has no hover and no locator chip that means anything without a
         # sheet number, so the index rows get their folios from a measuring
         # print and the book is printed again with the numbers in place
-        p, folios = print_with_index(pdf, out, html_text, pmeta,
-                                     edge or browser)
+        try:
+            p, folios = print_with_index(pdf, out, html_text, pmeta,
+                                         edge or browser)
+        except BaseException:
+            out.write_text(html_text, encoding="utf-8")
+            raise
+        write_html_checkpoint(out, inputs)
         print(f"  {p.name}: {p.stat().st_size / 1e6:.1f} MB, "
               f"{pdf.sheet_count(p)} pages, {len(asm.outline)} bookmarks, "
               f"{len(folios)} index folios")
@@ -443,6 +454,9 @@ def build_collected(lang: str, spec: dict, volumes, *,
     opens on volumes rather than chapters."""
     from .collected import local_targets
 
+    started = time.monotonic()
+    print(f"  html: assembling collection ({lang}, {len(volumes)} volumes)", flush=True)
+    inputs = source_snapshot()
     targets = local_targets(spec, volumes, lang)
     body: list[str] = []
     body.append(pages.cover(spec, lang))
@@ -474,12 +488,16 @@ def build_collected(lang: str, spec: dict, volumes, *,
         rail.append(f'<a class="rail-map" href="#{guide.id}">'
                     f'{pages.esc(guide.title)}</a>')
     for n, vol in enumerate(volumes, 1):
+        volume_started = time.monotonic()
+        print(f"  html: volume {n}/{len(volumes)}: {vol.id}: started", flush=True)
         asm = assemble_book(lang, vol.manifest, vol.sources, mode=mode,
                             browser=browser, autolink=autolink,
                             glosses=vol.glosses, paths=vol.paths,
                             notes=vol.notes, plain_layer=plain_layer,
                             matter=False, key=vol.id + "-",
                             collection_targets=targets)
+        print(f"  html: volume {n}/{len(volumes)}: {vol.id}: assembled "
+              f"({time.monotonic() - volume_started:.1f}s)", flush=True)
         if not front_anchor:
             front_anchor = vol.manifest["front"]["id"]
         for row in vol.manifest["parts"]:
@@ -542,7 +560,7 @@ def build_collected(lang: str, spec: dict, volumes, *,
                 f'{pages.esc(spec["title"][lang])} · v'
                 f'{pages.esc(spec["version"])} · {len(volumes)} 卷 · '
                 f'{len(units_all)} {unit_word} · {n_diagrams} {foot}</footer>')
-    body.insert(3 if guide_def else 2, pages.toc_html(toc_entries, lang))
+    body.insert(2, pages.toc_html(toc_entries, lang))
     if guide_def:
         body.insert(0, '<nav class="collection-jumps no-print" '
                     f'aria-label="{pages.ui("collection_navigation", lang)}">'
@@ -572,10 +590,12 @@ def build_collected(lang: str, spec: dict, volumes, *,
     prefix = spec.get("output_prefix") or "yuyu-collected"
     out = out_dir / f"{prefix}-{lang}.html"
     out.write_text(html_text, encoding="utf-8")
+    write_html_checkpoint(out, inputs)
     print(f"  {out.name}: {out.stat().st_size / 1e6:.1f} MB, "
           f"{len(volumes)} volumes, {len(units_all)} units, "
           f"{n_diagrams} plates, {counts['marks']} glosses, "
-          f"{counts['lead']} lead bands, {counts['keeper']} keeper notes")
+          f"{counts['lead']} lead bands, {counts['keeper']} keeper notes; "
+          f"audited in {time.monotonic() - started:.1f}s", flush=True)
     if do_pdf:
         from yuyu_book import pdf
         pmeta = PrintManifest(
@@ -591,10 +611,15 @@ def build_collected(lang: str, spec: dict, volumes, *,
             keywords=f'v{spec["version"]} {spec["date"]}',
             lang=lang,
             front_anchor=front_anchor)
-        p, folios = print_with_index(pdf, out, html_text, pmeta,
-                                     edge or browser,
-                                     heads=tuple(head_labels),
-                                     verso_heads=tuple(verso_labels))
+        try:
+            p, folios = print_with_index(pdf, out, html_text, pmeta,
+                                         edge or browser,
+                                         heads=tuple(head_labels),
+                                         verso_heads=tuple(verso_labels))
+        except BaseException:
+            out.write_text(html_text, encoding="utf-8")
+            raise
+        write_html_checkpoint(out, inputs)
         print(f"  {p.name}: {p.stat().st_size / 1e6:.1f} MB, "
               f"{pdf.sheet_count(p)} pages, {len(outline)} bookmarks, "
               f"{len(folios)} index folios")
@@ -739,6 +764,9 @@ def _article(payload, manifest, sources, lang, kind=None, notes=None,
     # one device the empty layer cannot swallow by itself
     lead = pages.lead_band(guide, lang) if show_lead else ""
     compass = pages.compass(u, guide, sources, lang) if guide else ""
+    guide_html = lead + compass
+    trailing_guide = guide.get("placement") == "end"
+    placement = ' data-guide-placement="end"' if trailing_guide else ""
     panel = pages.new_terms_panel(payload.get("new_terms") or [], lang, kind)
     # keep rendered body but drop its own H1 (re-synthesised above)
     body_html = re.sub(r"<h1 [^>]*>.*?</h1>|<h1>.*?</h1>", "", payload["html"],
@@ -756,7 +784,14 @@ def _article(payload, manifest, sources, lang, kind=None, notes=None,
     # whole first sheet on furniture so that a chapter's first sentence landed
     # on page two. The ruts stay the last ink of the argument; the card is the
     # apparatus that closes it.
-    return (f'<article class="{cls}" id="{u.id}">{head}'
-            f'{lead}{compass}<div class="chapter-body">{body_html}{panel}</div>'
+    # Scene-led chapters keep all reading guidance and source links, but let
+    # the manuscript open the chapter in HTML, print and EPUB alike.
+    before = "" if trailing_guide else guide_html
+    outline = pages.chapter_outline(payload.get("headings", []), lang) if kind == "chapter" else ""
+    after = (f'<aside class="chapter-guide" aria-label="'
+             f'{pages.esc("本章回看" if lang == "zh" else "Chapter guide")}">'
+             f'{guide_html}</aside>') if trailing_guide else ""
+    return (f'<article class="{cls}" id="{u.id}"{placement}>{head}'
+            f'{outline}{before}<div class="chapter-body">{body_html}{panel}</div>{after}'
             f'</article>')
 

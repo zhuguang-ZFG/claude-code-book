@@ -18,6 +18,9 @@ again with them in place.
 from __future__ import annotations
 
 from pathlib import Path
+from contextlib import contextmanager
+from threading import Event, Thread
+import time
 
 import fitz  # PyMuPDF
 
@@ -38,6 +41,39 @@ INK = (0.42, 0.36, 0.26)
 RULE = (0.82, 0.76, 0.62)
 HEAD_BAND = 60.0      # anything painted above this is the running head
 FOOT_BAND = 45.0      # ...and below the page bottom minus this is the folio
+
+
+@contextmanager
+def progress(label: str, *, interval: float = 15):
+    """Keep blocking browser/save calls visible; the worker only writes logs."""
+    started = time.monotonic()
+    stopped = Event()
+
+    def report(status):
+        print(f"  pdf: {label}: {status} ({time.monotonic() - started:.1f}s)",
+              flush=True)
+
+    def heartbeat():
+        while not stopped.wait(interval):
+            report("still running")
+
+    report("started")
+    worker = Thread(target=heartbeat, name="pdf-progress", daemon=True)
+    worker.start()
+    status = "failed"
+    try:
+        yield
+        status = "done"
+    finally:
+        stopped.set()
+        worker.join()
+        report(status)
+
+
+def _page_progress(label: str, current: int, total: int, started: float) -> None:
+    if current == 1 or current % 50 == 0 or current == total:
+        print(f"  pdf: {label}: page {current}/{total} "
+              f"({time.monotonic() - started:.1f}s)", flush=True)
 
 
 def sheet_count(pdf_path: Path) -> int:
@@ -61,6 +97,7 @@ def empty_sheets(doc) -> list[int]:
     so a plate that fills the block is never mistaken for a hole.
     """
     holes = []
+    started = time.monotonic()
     for i, page in enumerate(doc):
         lo, hi = HEAD_BAND, page.rect.height - FOOT_BAND
         boxes = [fitz.Rect(b[:4]) for b in page.get_text("blocks")]
@@ -74,6 +111,7 @@ def empty_sheets(doc) -> list[int]:
                 and b.y0 > lo and b.y1 < hi]
         if not body:
             holes.append(i + 1)
+        _page_progress("body audit", i + 1, doc.page_count, started)
     return holes
 
 
@@ -92,26 +130,61 @@ def _launch(p, browser: str | None):
     raise BuildError("no Chromium/Edge available for PDF")
 
 
+def _wait_for_images(page) -> None:
+    """DOM readiness does not guarantee the book's raster plates can print."""
+    try:
+        page.evaluate("""async () => {
+            let timer;
+            const decoded = Promise.all(Array.from(document.images, async (image, index) => {
+                image.loading = "eager";
+                try {
+                    await image.decode();
+                    if (!image.naturalWidth || !image.naturalHeight) {
+                        throw new Error("empty image");
+                    }
+                } catch (error) {
+                    throw new Error(`image ${index + 1} (${image.alt || "unlabelled"}): ${error.message}`);
+                }
+            }));
+            try {
+                await Promise.race([decoded, new Promise((_, reject) => {
+                    timer = setTimeout(() => reject(new Error("image decode timed out after 300s")), 300000);
+                })]);
+            } finally {
+                clearTimeout(timer);
+            }
+        }""")
+    except Exception as exc:
+        raise BuildError(f"pdf: image readiness failed: {exc}") from exc
+
+
 def _print_pdf(html_path: Path, raw: Path, browser: str | None) -> None:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as e:
         raise BuildError("playwright required for PDF") from e
     with sync_playwright() as p:
-        launched = _launch(p, browser)
-        page = launched.new_page(viewport={"width": 1280, "height": 900})
-        # The collected single-file edition is ~76 MB; Chromium needs more
-        # than Playwright's 30 s default to parse it before printing.
-        page.goto(html_path.resolve().as_uri(), wait_until="load", timeout=120_000)
+        with progress("browser launch"):
+            launched = _launch(p, browser)
         try:
-            page.evaluate("() => document.fonts.ready.then(() => true)")
-        except Exception:
-            pass
-        page.emulate_media(media="print")
-        page.pdf(path=str(raw), format="A4", print_background=True,
-                 prefer_css_page_size=True, margin={"top": "0", "bottom": "0",
-                                                    "left": "0", "right": "0"})
-        launched.close()
+            page = launched.new_page(viewport={"width": 1280, "height": 900})
+            # A collected single-file edition can exceed 76 MB.
+            with progress("HTML navigation"):
+                page.goto(html_path.resolve().as_uri(), wait_until="domcontentloaded", timeout=300_000)
+            with progress("font readiness"):
+                try:
+                    page.evaluate("() => document.fonts.ready.then(() => true)")
+                except Exception:
+                    pass
+            page.emulate_media(media="print")
+            with progress("image readiness"):
+                _wait_for_images(page)
+            with progress("Chromium print"):
+                page.pdf(path=str(raw), format="A4", print_background=True,
+                         prefer_css_page_size=True, margin={"top": "0", "bottom": "0",
+                                                            "left": "0", "right": "0"})
+        finally:
+            launched.close()
 
 
 def _destinations(doc, anchors: list[str]) -> dict[str, int]:
@@ -119,6 +192,7 @@ def _destinations(doc, anchors: list[str]) -> dict[str, int]:
     wrote for the in-book cross references (its target page is 0-based)."""
     want = set(anchors)
     found: dict[str, int] = {}
+    started = time.monotonic()
     for pno in range(doc.page_count):
         if want <= set(found):
             break
@@ -126,6 +200,7 @@ def _destinations(doc, anchors: list[str]) -> dict[str, int]:
             name, page = link.get("nameddest"), link.get("page")
             if name in want and isinstance(page, int) and 0 <= page < doc.page_count:
                 found.setdefault(name, page)
+        _page_progress("destination index", pno + 1, doc.page_count, started)
     return found
 
 
@@ -140,10 +215,12 @@ def measure(html_path: Path, anchors: list[str],
     printed again with them in place.
     """
     probe = html_path.with_name(html_path.stem + ".probe.pdf")
-    _print_pdf(html_path, probe, browser)
+    with progress("measuring print"):
+        _print_pdf(html_path, probe, browser)
     doc = fitz.open(probe)
     try:
-        found = _destinations(doc, anchors)
+        with progress("measure destination index"):
+            found = _destinations(doc, anchors)
     finally:
         doc.close()
         probe.unlink(missing_ok=True)
@@ -274,7 +351,8 @@ def build_pdf(html_path: Path, meta: PrintManifest, browser: str | None = None,
     """
     raw = html_path.with_name(html_path.stem + ".raw.pdf")
     out = html_path.with_suffix(".pdf")
-    _print_pdf(html_path, raw, browser)
+    with progress("final print"):
+        _print_pdf(html_path, raw, browser)
     doc = fitz.open(raw)
     n = doc.page_count
 
@@ -282,7 +360,8 @@ def build_pdf(html_path: Path, meta: PrintManifest, browser: str | None = None,
     front_a = meta.front_anchor
     anchors += list(meta.toc_rows) + [front_a]
     anchors += sorted({row.anchor for row in meta.index_rows})
-    dest = _destinations(doc, anchors)
+    with progress("postprocess destination index"):
+        dest = _destinations(doc, anchors)
     missing = sorted({a for a in anchors if a not in dest})
     if missing:
         doc.close()
@@ -340,19 +419,24 @@ def build_pdf(html_path: Path, meta: PrintManifest, browser: str | None = None,
         return cur
 
     first_body = dest[front_a]
-    for pno in range(1, n):                     # the cover stays clean
-        page = doc[pno]
-        _folio(head, page, pno + 1, n)
-        if pno < first_body:
-            continue
-        if pno % 2 == 0:                        # recto: chapter, outer edge
-            _running_head(head, page, head_for(pno) or book, "right")
-        else:                                   # verso: book or volume title
-            _running_head(head, page, verso_for(pno), "left")
+    started = time.monotonic()
+    with progress(f"running heads and folios ({n} pages)"):
+        for pno in range(1, n):                 # the cover stays clean
+            page = doc[pno]
+            _folio(head, page, pno + 1, n)
+            _page_progress("running heads and folios", pno + 1, n, started)
+            if pno < first_body:
+                continue
+            if pno % 2 == 0:                    # recto: chapter, outer edge
+                _running_head(head, page, head_for(pno) or book, "right")
+            else:                               # verso: book or volume title
+                _running_head(head, page, verso_for(pno), "left")
 
+    print(f"  pdf: contents folios: started ({len(meta.toc_rows)} rows)", flush=True)
     rows = set(meta.toc_rows)
-    hits = [pno for pno in range(dest[front_a])
-            if doc[pno].search_for(meta.toc_title)]
+    with progress("locate contents pages"):
+        hits = [pno for pno in range(dest[front_a])
+                if doc[pno].search_for(meta.toc_title)]
     try:
         contents = contents_span(hits, dest[front_a])
     except BuildError:
@@ -385,7 +469,8 @@ def build_pdf(html_path: Path, meta: PrintManifest, browser: str | None = None,
         raise BuildError(f"pdf: stamped only {len(best)} of {len(rows)} "
                          f"contents rows (missing {missed[:8]})")
 
-    holes = empty_sheets(doc)
+    with progress("body audit"):
+        holes = empty_sheets(doc)
     if holes:
         doc.close()
         raise BuildError(
@@ -398,13 +483,15 @@ def build_pdf(html_path: Path, meta: PrintManifest, browser: str | None = None,
         "subject": meta.subtitle,
         "keywords": meta.keywords,
         "creator": "yuyu-book", "producer": "yuyu-book"})
-    doc.subset_fonts()                    # the running-head face ships once
+    with progress("font subsetting"):
+        doc.subset_fonts()                # the running-head face ships once
     try:
         # garbage=4, not 3: Chromium hands us one unreferenced copy of every
         # plate it had to clip during layout, and only level 4 merges duplicate
         # streams. On the 206-plate omp volume that is 6.2 MB of PDF nobody can
         # open — bookmarks, links, fonts and text are identical either way.
-        doc.save(out, garbage=4, deflate=True)
+        with progress("saving PDF (deduplicate streams and deflate)"):
+            doc.save(out, garbage=4, deflate=True)
     except Exception as exc:
         # Windows refuses to replace a PDF that is open in a viewer or held by
         # another process; the raw print file stays behind for a re-run.

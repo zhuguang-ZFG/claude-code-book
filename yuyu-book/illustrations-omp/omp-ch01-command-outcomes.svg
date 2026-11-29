@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 550" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="三种命令输入的本机记录，工作中不等于成功">
+<desc>18.16.0 的本机记录中，猜错子命令与 --model 缺值进入 Working 状态；未知旗标 --nopt 在本地报错并退出 2。等待超时的 124 来自外层 timeout。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">先看错误落在哪一层</text>
+<text x="280" y="82" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">18.16.0 本机记录</text>
+<rect x="28" y="108" width="504" height="106" rx="10"/>
+<text x="280" y="147" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">omp notasubcommand</text>
+<text x="280" y="189" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">当作提示词 → Working...</text>
+<rect x="28" y="234" width="504" height="106" rx="10"/>
+<text x="280" y="273" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">omp --model</text>
+<text x="280" y="315" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">缺值 → Working...</text>
+<rect x="28" y="360" width="504" height="106" rx="10"/>
+<text x="280" y="399" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">omp --nopt</text>
+<text x="280" y="441" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">未知旗标 → 本地报错，退出 2</text>
+<text x="280" y="505" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">Working... 不能证明任务成功</text>
+<text x="280" y="540" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">超时的 124 来自外层 timeout</text>
+</svg>

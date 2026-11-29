@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 620" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="预览、审批、文件写入需要分别判断">
+<desc>ast_edit 直接结果为暂存预览，applied 为 false，后续通过 write 的 xd://resolve 应用。普通 edit 直接修改已有文件。是否提示审批取决于模式和策略；最终都要检查磁盘差异和测试。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">看到预览 ≠ 已写入文件</text>
+<rect x="30" y="72" width="500" height="150" rx="10"/>
+<text x="280" y="111" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">ast_edit：先给暂存预览</text>
+<text x="280" y="153" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">applied: false → 尚未修改文件</text>
+<text x="280" y="195" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">后续 write → xd://resolve 应用</text>
+<rect x="30" y="248" width="500" height="104" rx="10"/>
+<text x="280" y="288" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">普通 edit：直接修改已有文件</text>
+<text x="280" y="329" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">不必经过同样的暂存流程</text>
+<rect x="30" y="378" width="500" height="104" rx="10"/>
+<text x="280" y="418" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">是否提示审批，另看模式和策略</text>
+<text x="280" y="459" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">没有按钮，文件也可能已经改变</text>
+<text x="280" y="532" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">最终都看磁盘差异与测试</text>
+<text x="280" y="576" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">预览、审批、结果，分别核对</text>
+</svg>

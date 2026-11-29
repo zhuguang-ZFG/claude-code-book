@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 564" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="clamp 练习从失败基线走到验收">
+<desc>复制练习模板后，先运行五个测试并观察尚未实现的错误。只修改 clamp 函数体，再运行相同五个测试。最后比较函数差异并确认测试文件未变。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">把「改好了」变成可核对的结果</text>
+<rect x="30" y="72" width="500" height="104" rx="10"/>
+<text x="280" y="112" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">① 原模板：收集到 5 个测试</text>
+<text x="280" y="153" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">尚未实现 → 预期失败</text>
+<path d="M280 176V210m-8-12 8 12 8-12"/>
+<rect x="30" y="212" width="500" height="104" rx="10"/>
+<text x="280" y="252" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">② 副本里：只补 clamp 函数体</text>
+<text x="280" y="293" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">限制范围，保留原测试</text>
+<path d="M280 316V350m-8-12 8 12 8-12"/>
+<rect x="30" y="352" width="500" height="104" rx="10"/>
+<text x="280" y="392" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">③ 同一命令：仍是 5 个测试</text>
+<text x="280" y="433" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">全部通过 → 再检查文件差异</text>
+<text x="280" y="510" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">函数有预期改动，测试文件没变</text>
+</svg>

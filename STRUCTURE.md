@@ -61,7 +61,7 @@
 | `apxc` | 附录/C-功能标志速查表.md |
 | `apxd` | 附录/D-术语表.md |
 
-四个篇（`p1`–`p4`）在 manifest 里除 `units` 外还带 `no`/`title`/`motto`/`goal`，用于生成篇分隔页。全书 160 个 Mermaid 围栏，渲染为矢量图后内嵌。
+四个篇（`p1`–`p4`）在 manifest 里除 `units` 外还带 `no`/`title`/`motto`/`goal`，用于生成篇分隔页。全书 156 个 Mermaid 围栏，渲染为矢量图后内嵌。
 
 ## 3. `yuyu-book/` 构建器
 
@@ -111,7 +111,7 @@
 | `backmatter.py` | 后置页：来源与许可、主题索引、索引页码回填、原理札记、按语集；`pages.py` 重导出 |
 | `pages.py` | 正文侧页面组件（前置页已拆到 `frontmatter.py`，后置页拆到 `backmatter.py`）。`compass()` 渲染"本章问题 / 读完交付 / 本章边界"三张卡加"来源锚点"chips；`principles_page()` 把每条 core 术语的 `why` 按章排成一页（纸面没有悬停，理由必须有另一条路走到读者眼前）；`notes_page()` 把 20 行按语按阅读顺序排成书末「按语集」，每行的章题链回正文——章末那一行只是它路过的位置，合集才是它能被检索、被读完的地方；`route_map_page()` 把全书画成一条路（前言是路头的辐轮，戴目录同一枚序号 `FRONT_NO`），图下再列一份带链接的站表——`aria-hidden` 的画里没有可达的编号，也没有链接；`part_divider()` 在篇分隔页起头放该篇题刻；`lead_band()` 放章首白话导读带；`fill_index_folios()` 把量好的页码写进主题索引每行预留的空位——按行自己链接的锚点认领而不按头词字面，空位没人填或多出一位都让构建失败；`note()` 把修订说明里的反引号排成真代码元素——这些笔记引用的是构建器自己的名字，一溜裸反引号在排好的书里读起来像笔误 |
 | `plain.py` | 通俗层：加载并校验 `glosses.json` 与 `reading-paths.json`。给正文首现术语套 `<span class="gloss">`（屏幕上悬停出白话浮窗，纸面上退回章末「新词」面板（按单元类型改称「本章新词」「开篇新词」「本附录新词」）；浮窗有两种落位——屏幕宽过「版心 + 浮窗」= 67rem 才贴着术语浮起，否则钉在视口底部作说明条，而宽表里的术语任何宽度都用说明条，因为横向滚动的容器会把画在它里面的浮窗一并裁掉），给每个单元算新词清单，给每个 H2 按位置表盖「起步 / 主干 / 进阶」tier 徽，并把 manifest 里的 `plain`/`analogy` 装配成导读带；浮窗本身是三层——白话定义、`why`（它非这样不可的理由）、`analogy`（比方），`why` 排在定义之后、比方之前。白话不许自由发挥：`validate_plain()` 要求每条证据 `file:line` 落在代码围栏之外且该行确实含登记过的表面词形，core 词条与每条导读带都要有证据；`why` 另有自己的 `why_evidence`，同样要落进正文的散文——理由不能是构建器替书稿编的；按语另有 `validate_notes()`，它读的是**该单元自己的源文件**：一条按语必须含一个已注册词形，且那个词形真的站在它那一章的正文里（术语锁），中文 ≤36 字，20 个单元一个都不能缺、也不许多出一个没主的 |
-| `art.py` | 插图装载：`illustrations/<unit-id>.svg` 是每单元一枚章徽，`illustrations/part-<id>.svg` 是每篇一幅题刻，`illustrations/cover.svg` 是扉页那幅四马古车图版。装载顺序是先查 `illustrations-omp/<id>.svg`、查不到再回落 `illustrations/<id>.svg`：两个分册的 id 不重叠（omp 的单元与篇一律带 `omp-` 前缀），一次查找不必知道当前装的是哪个产品，而驿卒 `keeper.svg` 全书仍只需一份。`_read()` 在装配前逐个把关——章徽/题刻不超过 6 KB、扉页图版另有 `PLATE_BYTES` 上限，都要带 `viewBox`、只用 `currentColor` 描线，且不得出现 `id=`、`href=`、`url(`、`<style>`、`<script>`。同一份图会被内联进单文件几十次，一个 id 就是一次重复 id；`currentColor` 则是"一张图同时管屏幕、暗色与纸面"的前提。正文插图再走一道 `mark_decorative()`：根元素自带 `aria-label`/`aria-labelledby`/`<title>` 的图保留自述（`ch02-cancel-chain.svg` 是目前唯一一份），其余补 `aria-hidden="true"`——图版的意思写在图题里，读屏不该在同一处停两遍；只有 `role` 不算名字，带 `aria-hidden="false"` 而无名的会被改写成 `true`。测试按这条规则扫全部 57 份源文件，`audit()` 对每份成品再扫一遍 |
+| `art.py` | 插图装载：`illustrations/<unit-id>.svg` 是每单元一枚章徽，`illustrations/part-<id>.svg` 是每篇一幅题刻，`illustrations/cover.svg` 是扉页那幅四马古车图版。装载顺序是先查 `illustrations-omp/<id>.svg`、查不到再回落 `illustrations/<id>.svg`：两个分册的 id 不重叠（omp 的单元与篇一律带 `omp-` 前缀），一次查找不必知道当前装的是哪个产品，而驿卒 `keeper.svg` 全书仍只需一份。`_read()` 在装配前逐个把关——章徽/题刻不超过 6 KB、扉页图版另有 `PLATE_BYTES` 上限，都要带 `viewBox`、只用 `currentColor` 描线，且不得出现 `id=`、`href=`、`url(`、`<style>`、`<script>`。同一份图会被内联进单文件几十次，一个 id 就是一次重复 id；`currentColor` 则是"一张图同时管屏幕、暗色与纸面"的前提。正文插图再走一道 `mark_decorative()`：根元素自带 `aria-label`/`aria-labelledby`/`<title>` 的图保留自述（如 `ch02-cancel-chain.svg` 与 `ch15-lost-receipt.svg`），其余补 `aria-hidden="true"`——图版的意思写在图题里，读屏不该在同一处停两遍；只有 `role` 不算名字，带 `aria-hidden="false"` 而无名的会被改写成 `true`。测试按这条规则扫全部 59 份源文件，`audit()` 对每份成品再扫一遍 |
 | `mermaid.py` | 图版预渲染与缓存：`.cache/mermaid/` 下的 SVG 以 `sha1(配色指纹 + mermaid 版本 + 浏览器版本 + 图源)` 为键（指纹由 `_style_fingerprint()` 现算，改一个色值旧图就会失效，不会拿旧配色继续服务）；`THEME` 是全书统一的图板配色，但主题只及于作者没管过的节点——正文另有 696 条 `classDef`、192 条 `style` 自带 Material/Tailwind 色，`reink_colors()` 在渲染前按色相把它们并入 `BOOK_FAMILIES` 的七组书色（fill 决定角色，`color:` 一律换成该角色的墨色，因为映射后的底色都是浅色，作者原来写的白字会看不见），图源文件本身不改；`captions_for()` 取该图之上最近的 H2 作图题（`block.line` 就是文件行号，所以紧贴围栏的标题也算），其上什么都没有才回落为"架构示意"/"Architecture sketch"；`source_fallback()` 供 `--mermaid source` 使用。图版刻意保持 crisp 直线：mermaid 11 的顶层 `look:'handDrawn'` 实测把单张图从 16.8 KB 抬到 111 KB、最大那幅从 78 KB 抬到 1.26 MB（rough.js 每个形状多道抖动描边），320 张全换会让单文件整书涨到几十 MB，手绘气质因此由 `style.py` 的走线、车辙、道路与墨记承担 |
 | `audit.py` | 落盘前的 HTML 契约检查，见第 6 节 |
 | `style.py`、`style_css.py`、`style_*.py`、`deco.py` | `style.py` 保留页面外壳 `page()`；`style_tokens.py`、`style_screen.py`、`style_components.py`、`style_print.py` 分别保存令牌、屏幕、组件和打印规则，`style_css.py` 按固定顺序合并为内联 `CSS`。`deco.py` 保存按单元 ID 定种的走线、车辙、道路与墨记。屏幕允许宽图和宽表横向滚动，打印规则将它们收回版心；无外部字体和运行时脚本。当前仍有内部重导出，调用者迁移完成前不能宣称兼容层已清空 |
@@ -131,11 +131,15 @@
 | `glosses.json` | 术语白话注，当前 102 条（44 个 core 会在正文画虚线）。每条 `term` / `forms`（中文词形与保留的英文写法）/ `plain` / `analogy` / `why` + `why_evidence`（原理句与它的出处，44 个 core 各配一对，长度上限 zh 52 / en 190）/ `priority` / `evidence`。只有 `priority: "core"` 的词会在正文里画虚线并进入章末新词面板（面板与画线的是同一批词，构建时断言）；一个术语在某章只以行内代码现身时，虚线画在那段代码上——但只画读不成普通词的形状（带 `_`、数字或驼峰接缝的标识符），`Streaming` 这类普通词仍等正文，`<pre>` 图版一律不画（图版整块来读，虚线还会打断照抄）；`extra` 不上正文也不上面板，只在附录 D 里可查——一章最多 22 个新词，超了就下调 |
 | `reading-paths.json` | 三层阅读路线（起步 / 主干 / 进阶）。按单元存**位置**列表：数组长度必须等于该单元实际渲染出的 `<h2>` 数，对不上 `plain.stamp_tiers()` 直接报错，宁可不产出也不盖错章 |
 | `notes.json` | 按语层：以单元 id 为键的 20 条一句话旁白，由那位老驿卒在章末车辙上方说出来。门禁是 `plain.validate_notes()`：必须含一个已注册词形、且该词形出现在这一单元自己的正文里（术语锁），中文 ≤36 字，一个单元都不能缺。还有一道门在 `test_docclaims`：按语里写的数字必须能被重算——`KEEPER_TOTALS` 钉住附录 B 那行的工具总数与附录 B 真正数出来的行数相等，其余任何数字都要么不写、要么得先在表里登记它从哪算来；写成汉字的「五十五」测试读不到，正是这本书被约数骗过的原因 |
-| `illustrations/` | 57 份手写 SVG：20 枚单元章徽（`<unit-id>.svg`，64×64 描线）+ 4 幅篇题刻（`part-<id>.svg`，200×140 小版画）+ 1 幅扉页车图（`cover.svg`，1000×470 横构图，四马一盖车、三十辐的轮，约 11.7 KB，故享 `PLATE_BYTES`）+ 1 枚驿卒（`keeper.svg`，64×64，斗笠与提灯；章章内联一次，测试把它的体积钉在 3 KB 以内）+ 31 幅正文插图（`<chapter>-<name>.svg`，由正文的 ```ill 围栏点名，同样享 `PLATE_BYTES`；根元素带 `seq` 的是逐格胶片，滚动逐格显影、悬停循环播放）。全部 `currentColor`，无 id、无外链，见 `art.py` |
-| `illustrations-omp/` | 47 份 omp 分册手写 SVG：39 枚单元章徽（`<unit-id>.svg`，64×64 描线，`omp-front` + `omp-ch01..33` + `omp-apxa..e` 一枚不缺）+ 7 幅篇题刻（`part-omp-p<n>.svg`，200×140，按 `manifest-omp.json` 的 7 篇各一幅）+ 1 幅正文插图（`omp-session-disk.svg`，第 7 章 §7.2，由正文的 `ill` 围栏点名）。规则与 `illustrations/` 同出一条：同一个 `art._read()` 把关——≤6 KB、带 `viewBox`、只用 `currentColor` 描线，不得出现 `id=`、`href=`、`url(`、`<style>`、`<script>`。章徽不挂御舆那套 `a-*` 动画类：成品里的画出规则是 `.ch-emblem path[pathLength],.ch-emblem circle[pathLength]`，本来就不分产品。缺不缺有两道门，各管一半：`app.build_edition()` 比对「装进页面的」与「托盘里能装的」，空托盘 0/0 也算通过，所以它只保证画出来的都上了页；`test_product_isolation.OmpArtTray` 则拿 manifest 的 39 个单元 id 直接问 `art.missing()`，一枚缺就红。这一批的进度记在 `docs/yuyu-overhaul/ILLUST-SYNC.md` |
-| `sources.json` | 以来源 id 为键的 55 条登记。字段：`title` `authority` `kind` `url` `pinned` `snapshot` `accessed` `license` `scope`，`community` 类另带 `normative`。凡本书自己写的中文注（快照、许可、用途，以及带中文括注的标题与社区帖标题）都配 `*_en` 镜像，渲染时按语言取字段——门禁：镜像缺失或镜像里仍有汉字即构建失败。kind 分布：`docs` 25、`github` 22、`blog` 4、`spec` 1、`npm` 1、`community` 2；55 条全部被 `guides.sources` 引用 |
+| `illustrations/` | 59 份手写 SVG：20 枚单元章徽（`<unit-id>.svg`，64×64 描线）+ 4 幅篇题刻（`part-<id>.svg`，200×140 小版画）+ 1 幅扉页车图（`cover.svg`，1000×470 横构图，四马一盖车、三十辐的轮，约 11.7 KB，故享 `PLATE_BYTES`）+ 1 枚驿卒（`keeper.svg`，64×64，斗笠与提灯；章章内联一次，测试把它的体积钉在 3 KB 以内）+ 32 幅正文插图（`<chapter>-<name>.svg`，由正文的 ```ill 围栏点名，同样享 `PLATE_BYTES`；根元素带 `seq` 的是逐格胶片，滚动逐格显影、悬停循环播放）。另有 1 幅合集封面（`cover-collected.svg`）。全部 `currentColor`，无 id、无外链，见 `art.py` |
+| `illustrations-omp/` | 64 份 omp 分册手写 SVG：39 枚单元章徽（`<unit-id>.svg`，64×64 描线，`omp-front` + `omp-ch01..33` + `omp-apxa..e` 一枚不缺）+ 7 幅篇题刻（`part-omp-p<n>.svg`，200×140，按 `manifest-omp.json` 的 7 篇各一幅）+ 18 幅正文插图（第 1–6 章十七张中文机制图及第 7 章的 `omp-session-disk.svg`，由正文的 `ill` 围栏点名）。规则与 `illustrations/` 同出一条：同一个 `art._read()` 把关——≤6 KB、带 `viewBox`、只用 `currentColor` 描线，不得出现 `id=`、`href=`、`url(`、`<style>`、`<script>`。章徽不挂御舆那套 `a-*` 动画类：成品里的画出规则是 `.ch-emblem path[pathLength],.ch-emblem circle[pathLength]`，本来就不分产品。缺不缺有两道门，各管一半：`app.build_edition()` 比对「装进页面的」与「托盘里能装的」，空托盘 0/0 也算通过，所以它只保证画出来的都上了页；`test_product_isolation.OmpArtTray` 则拿 manifest 的 39 个单元 id 直接问 `art.missing()`，一枚缺就红。这一批的进度记在 `docs/yuyu-overhaul/ILLUST-SYNC.md` |
+| `sources.json` | 以来源 id 为键的 58 条登记。字段：`title` `authority` `kind` `url` `pinned` `snapshot` `accessed` `license` `scope`，`community` 类另带 `normative`。凡本书自己写的中文注（快照、许可、用途，以及带中文括注的标题与社区帖标题）都配 `*_en` 镜像，渲染时按语言取字段——门禁：镜像缺失或镜像里仍有汉字即构建失败。kind 分布：`docs` 25、`github` 25、`blog` 4、`spec` 1、`npm` 1、`community` 2；58 条全部被 `guides.sources` 引用 |
 | `revisions.json` | "版本与修订"页的条目，zh / en 各一份 |
 | `subject-index.json` | 书末主题索引（生成物，当前 238 个词条 = 116 条英文原名 + 122 条中文译名），由 `--regen-index` 重建。中文块排在 Z 之后（`core.INDEX_CN_LETTER = "中"` 的字典序天然靠后），标题取 `ui("index_cn")`，块下一行 `ui("index_cn_note")` 说明排检法——全书只有这一块按部首笔画排；没有本语言词条的行会被跳过。每行末尾预留的页码空位在屏幕上隐藏，出 PDF 时由两趟打印填上该单元真正所在的那一页 |
+
+`guides[<id>].placement` 可选，默认 `"start"`；仅接受 `"start"` 或 `"end"`。设为 `"end"` 时，章首先呈现书稿中的场景与实验，白话导读带、问题·交付·边界卡和来源移到章末的「本章回看」区域，各保留一份；`--no-plain` 仍只关闭白话层，保留边界与来源。正文内的稳定块 ID、章节锚点和阅读层级不随位置改变。
+
+打印时，章末 `.chapter-guide` 收紧外边距与卡片内边距，保留原字号、问题、交付、边界及来源。`render.stamp_code_langs()` 为非空、至多六行且可见字符不超过 600 的代码块添加 `data-keep-together="true"`；打印样式让这些短块整体换页，长块继续允许跨页。判断先去除高亮标签并解码 HTML 实体，不修改代码正文或键盘滚动入口。`test_print_flow.py` 用真实浏览器 PDF 检查短块分页与长代码完整性。
 
 ### 3.3.1 块标识
 
@@ -182,7 +186,7 @@ yuyu-book/
 
 1. **20 单元契约只属于 `book`。** 第 2 节的表、`notes.json` 的 20 条按语、附录 D 生成的主题索引、`illustrations/` 那批章徽与题刻，都是按 book 的骨架钉死的；omp 改不动它们，反过来把 omp 的数字抄进这些契约就是改错了书。第 6 节的 HTML 契约对两个产品都成立，因为它数的是**各自**的单元数（`article` 数与 `compass` 卡数），不是硬写的 20。
 2. **omp 有章徽，统计仍按各自骨架算。** `app.build_edition()` 的期望值是 `单元数 − 磁盘上缺的图数`；omp 的 39 枚单元章徽与 7 幅篇题刻都在 `yuyu-book/illustrations-omp/`，构建统计行显示 `39 emblems, 7 headpieces`（数字见 `omp/BUILD.md`）。规则本身是「画了却没上页面才算失败」：缺图不静默，多画也不越界。
-3. **`check --fast` / `--full` 不构建 omp。** `bookctl.check()` 没有 product 参数，两步构建都走默认登记表，所以它验的是御舆。omp 另有一条散文预算 `scripts/check_omp_plain.py --strict`（缺开门句、超长句、小节以表格开头），它进了 `check --fast`；构建仍不进来。omp 的构建命令、产物体积与本机已验证数字见 `omp/BUILD.md`，两书互链的写法见 `omp/overhaul/CROSSREF-MAP.md`（只写「参见御舆第 N 章」这类短链）。
+3. **`check --fast` / `--full` 不单独构建 omp。** `bookctl.check()` 没有 product 参数，主册装配走默认登记表；`--full` 还会检查包含 Omp 的合集。通用测试会执行 Omp 当前书稿的结构和交付审计；散文预算 `scripts/check_omp_plain.py --strict`（缺开门句、超长句、小节以表格开头）也在 `check --fast` 中。Omp 独立分册的构建命令、产物体积与本机已验证数字见 `omp/BUILD.md`，两书互链的写法见 `omp/overhaul/CROSSREF-MAP.md`（只写「参见御舆第 N 章」这类短链）。
 
 ## 4. 其他工具目录
 
@@ -253,7 +257,7 @@ yuyu-book/
 |----------|------|
 | 改正文、加图、改表格 | 第 2 节表里的对应 Markdown，改同一份 |
 | 增删单元或调整篇章顺序 | `yuyu-book/manifest.json` 的 `parts` / `appendices` / `guides` |
-| 改第二分册（`product=omp`）的正文或登记表 | 书稿 `omp/chNN.md`、登记表 `yuyu-book/*-omp.json`，构建走 `make book-omp` / `make book-omp-pdf`；御舆的 20 单元契约与 `check --fast/--full` 都不覆盖它，口径见 §3.6 与 `omp/BUILD.md` |
+| 改第二分册（`product=omp`）的正文或登记表 | 书稿 `omp/chNN.md`、登记表 `yuyu-book/*-omp.json`；`check --fast` 覆盖结构、交付与散文预算，独立分册另用 `make book-omp` / `make book-omp-pdf` 构建，口径见 §3.6 与 `omp/BUILD.md` |
 | 改某章的问题·交付·边界卡 | `manifest.json` 的 `guides[<id>]` |
 | 改某章的白话导读带或“打个比方” | `manifest.json` 的 `guides[<id>].plain` / `analogy`，`plain_evidence` 使用 `ch03.tool-generics` 这样的稳定块 ID，不再写行号 |
 | 加或改一条术语白话注 | `yuyu-book/glosses.json`（只想进面板、不在正文画虚线，就把 `priority` 降成 `extra`） |
@@ -269,3 +273,5 @@ yuyu-book/
 协作流程、环境搭建与门禁细则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 架构决策、保留的迁移边界与对应校验位置见 [docs/architecture-decisions.md](docs/architecture-decisions.md)。
+
+有至少三个 H2 小节的正文章会由 `payload.headings` 派生一个默认收起的「本章小节」入口。它只链接已有 H2 锚点，不增设章节标题或书签；原生 `details/summary` 支持离线键盘操作，打印隐藏，EPUB 使用自己的目录而移除此入口。

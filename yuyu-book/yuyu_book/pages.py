@@ -48,6 +48,21 @@ def lead_band(guide: dict, lang: str) -> str:
             f'<p class="lb-plain">{esc(plain)}</p>{a}</div>')
 
 
+def chapter_outline(headings: list[dict], lang: str) -> str:
+    """A compact, scriptless shortcut to this chapter's actual H2 anchors."""
+    sections = [heading for heading in headings if heading["level"] == 2]
+    if len(sections) < 3:
+        return ""
+    label = "本章小节" if lang == "zh" else "In this chapter"
+    count = f"{len(sections)} 节" if lang == "zh" else f"{len(sections)} sections"
+    links = "".join(
+        f'<li><a href="#{esc(section["id"])}">'
+        f'{esc(html.unescape(section["text"]))}</a></li>' for section in sections)
+    return (f'<details class="chapter-outline no-print">'
+            f'<summary>{label}<span class="outline-count">{count}</span></summary>'
+            f'<nav aria-label="{label}"><ol role="list">{links}</ol></nav></details>')
+
+
 def new_terms_panel(hits: list[dict], lang: str, kind: str = "") -> str:
     """Paper has no hover, so the dashed terms a reader meets in this unit are
     restated here in document order — the marks and this list are the same

@@ -62,6 +62,8 @@ def validate_configs(manifest: dict, sources: dict) -> None:
             if extra:
                 errors.append(f"guides for unknown units: {', '.join(extra)}")
         for uid, guide in guides.items():
+            if guide.get("placement", "start") not in ("start", "end"):
+                errors.append(f"guide {uid}: placement must be start or end")
             for f in GUIDE_FIELDS:
                 entry = guide.get(f) or {}
                 for lang in langs:
