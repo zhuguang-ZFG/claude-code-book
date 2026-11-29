@@ -1,0 +1,9 @@
+<svg viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Minimalist, traditional style inspired by the main cover's chariot -->
+  <path d="M40 430.3q230-2.5 460-1t460-.3" stroke-width="1.2" opacity="0.4"/>
+
+  <!-- Abstract, symbolic representation of unity -->
+  <path d="M500 150 L500 350 M450 300 L550 300" stroke-width="2" opacity="0.6"/>
+  <circle cx="500" cy="250" r="80" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="500" cy="250" r="100" stroke-width="1" opacity="0.2"/>
+</svg>

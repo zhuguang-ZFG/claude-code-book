@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 644" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="六层设置按低到高覆盖，与写回规则分开">
+<desc>同一设置键从内置默认、全局配置、项目配置、命令行覆盖层、运行时旗标到设置声明的环境变量，后层优先。读取优先级不表示覆盖结果会写回全局文件。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">同一设置键：后层覆盖前层</text>
+<rect x="52" y="70" width="456" height="54" rx="10"/>
+<text x="280" y="106" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">内置默认</text>
+<path d="M280 124V144m-8-12 8 12 8-12"/>
+<rect x="52" y="146" width="456" height="54" rx="10"/>
+<text x="280" y="182" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">全局 config.yml</text>
+<path d="M280 200V220m-8-12 8 12 8-12"/>
+<rect x="52" y="222" width="456" height="54" rx="10"/>
+<text x="280" y="258" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">项目 .omp/</text>
+<path d="M280 276V296m-8-12 8 12 8-12"/>
+<rect x="52" y="298" width="456" height="54" rx="10"/>
+<text x="280" y="334" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">--config 覆盖层</text>
+<path d="M280 352V372m-8-12 8 12 8-12"/>
+<rect x="52" y="374" width="456" height="54" rx="10"/>
+<text x="280" y="410" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">运行时旗标</text>
+<path d="M280 428V448m-8-12 8 12 8-12"/>
+<rect x="52" y="450" width="456" height="54" rx="10"/>
+<text x="280" y="486" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">设置声明的环境变量</text>
+<text x="280" y="574" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">仅适用于各层提供的同一个键</text>
+<text x="280" y="614" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">优先级 ≠ 写回文件的顺序</text>
+</svg>

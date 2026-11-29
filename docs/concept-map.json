@@ -252,7 +252,7 @@
       },
       "priority": "extra",
       "plain": {
-        "zh": "一组改动要么全生效要么全不生效，不会改到一半"
+        "zh": "在约定范围内，对观察者表现为一次完成的更新；范围外的副作用不随之回滚"
       },
       "units": [
         "ch02"
@@ -836,7 +836,7 @@
           "shared": 1
         },
         {
-          "id": "graceful-degradation",
+          "id": "permission-classifier",
           "shared": 1
         }
       ]
@@ -1188,11 +1188,11 @@
           "shared": 1
         },
         {
-          "id": "graceful-degradation",
+          "id": "lazy-loading",
           "shared": 1
         },
         {
-          "id": "lazy-loading",
+          "id": "permission-classifier",
           "shared": 1
         }
       ]
@@ -1259,7 +1259,7 @@
       },
       "priority": "extra",
       "plain": {
-        "zh": "出厂前把永远跑不到的代码整块扔掉，成品更小也不透密"
+        "zh": "构建时删除可以证明不会执行的代码；是否真正排除要检查输出产物"
       },
       "units": [
         "ch03"
@@ -1847,7 +1847,7 @@
       },
       "priority": "extra",
       "plain": {
-        "zh": "代码里留的一道闸，不重装机就能让某功能开或关"
+        "zh": "控制功能是否启用的配置；有的在构建时确定，有的在运行时判断"
       },
       "units": [
         "ch05",
@@ -2029,18 +2029,9 @@
         "zh": "出问题时不整个瘫掉，砍掉非必要部分，保住还能用的"
       },
       "units": [
-        "ch02",
-        "ch04"
+        "ch02"
       ],
       "related": [
-        {
-          "id": "session",
-          "shared": 2
-        },
-        {
-          "id": "union-type",
-          "shared": 2
-        },
         {
           "id": "abort-controller",
           "shared": 1
@@ -2051,6 +2042,14 @@
         },
         {
           "id": "atomic-update",
+          "shared": 1
+        },
+        {
+          "id": "auto-compact",
+          "shared": 1
+        },
+        {
+          "id": "backpressure",
           "shared": 1
         }
       ]
@@ -2735,15 +2734,15 @@
           "shared": 1
         },
         {
-          "id": "graceful-degradation",
-          "shared": 1
-        },
-        {
           "id": "permission-mode",
           "shared": 1
         },
         {
           "id": "permission-pipeline",
+          "shared": 1
+        },
+        {
+          "id": "regex",
           "shared": 1
         }
       ]
@@ -2783,15 +2782,15 @@
           "shared": 1
         },
         {
-          "id": "graceful-degradation",
-          "shared": 1
-        },
-        {
           "id": "permission-classifier",
           "shared": 1
         },
         {
           "id": "permission-pipeline",
+          "shared": 1
+        },
+        {
+          "id": "regex",
           "shared": 1
         }
       ]
@@ -2813,7 +2812,7 @@
       },
       "priority": "core",
       "plain": {
-        "zh": "每次调用工具都要连闯的几道关卡，任一道说停就停"
+        "zh": "分阶段检查一次工具调用，已得出决定就按规则短路，未决时继续处理"
       },
       "units": [
         "ch01",
@@ -3475,10 +3474,6 @@
       ],
       "related": [
         {
-          "id": "graceful-degradation",
-          "shared": 2
-        },
-        {
           "id": "union-type",
           "shared": 2
         },
@@ -3492,6 +3487,10 @@
         },
         {
           "id": "atomic-update",
+          "shared": 1
+        },
+        {
+          "id": "auto-compact",
           "shared": 1
         }
       ]
@@ -4472,10 +4471,6 @@
       ],
       "related": [
         {
-          "id": "graceful-degradation",
-          "shared": 2
-        },
-        {
           "id": "session",
           "shared": 2
         },
@@ -4489,6 +4484,10 @@
         },
         {
           "id": "atomic-update",
+          "shared": 1
+        },
+        {
+          "id": "auto-compact",
           "shared": 1
         }
       ]

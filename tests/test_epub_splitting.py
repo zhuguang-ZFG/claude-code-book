@@ -8,6 +8,8 @@ short form, everything else names its target document.
 from __future__ import annotations
 
 import re
+import base64
+import os
 import sys
 import tempfile
 import unittest
@@ -17,7 +19,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build_epub import OPF, build
+from build_epub import DC, EPUB, OPF, _launch, build
 
 from yuyu_book.diagnostics import BuildError
 
@@ -97,6 +99,60 @@ class EpubDocumentSplit(unittest.TestCase):
         self.assertEqual(len(targets), 3)
         self.assertTrue(all(re.fullmatch(r"ch0[12]\.xhtml#.+", target)
                             for target in targets), targets)
+
+    def test_default_namespaces_and_conventional_metadata_prefixes(self):
+        # XML equivalence alone misses readers that inspect tagName or literal
+        # epub:type. Keep tags unprefixed while preserving their namespaces.
+        nav = self.archive.read("EPUB/nav.xhtml").decode("utf-8")
+        self.assertIn('<html xmlns="http://www.w3.org/1999/xhtml"', nav)
+        self.assertIn('epub:type="toc"', nav)
+        self.assertEqual(ET.fromstring(nav).find(f".//{XHTML}nav").get(f"{{{EPUB}}}type"), "toc")
+        package = self.archive.read("EPUB/package.opf").decode("utf-8")
+        self.assertIn('<package xmlns="http://www.idpf.org/2007/opf"', package)
+        self.assertIn('<dc:title>', package)
+        self.assertEqual(self.package.find(f"{{{OPF}}}metadata/{{{DC}}}title").text, "Split fixture")
+        for stem in self.spine:
+            document = self.archive.read(f"EPUB/{stem}.xhtml").decode("utf-8")
+            self.assertIn('<html xmlns="http://www.w3.org/1999/xhtml"', document)
+            self.assertIn('<body>', document)
+
+    @unittest.skipUnless(os.environ.get("EPUBJS_NODE_MODULES"),
+                         "set EPUBJS_NODE_MODULES for the real EPUB.js integration check")
+    def test_epubjs_reads_toc_and_opens_its_chapter_target(self):
+        from playwright.sync_api import sync_playwright
+
+        modules = Path(os.environ["EPUBJS_NODE_MODULES"])
+        with sync_playwright() as playwright:
+            browser = _launch(playwright, None)
+            try:
+                page = browser.new_page()
+                page.set_content('<html><body><div id="viewer"></div></body></html>')
+                page.add_script_tag(path=str(modules / "jszip/dist/jszip.min.js"))
+                page.add_script_tag(path=str(modules / "epubjs/dist/epub.js"))
+                result = page.evaluate('''async encoded => {
+                    const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+                    const book = ePub();
+                    await book.open(bytes.buffer, 'binary');
+                    const nav = await book.loaded.navigation;
+                    const entries = [];
+                    const collect = nodes => nodes.forEach(n => {
+                        entries.push({label:n.label, href:n.href}); collect(n.subitems || []);
+                    });
+                    collect(nav.toc);
+                    if (!entries.length) return {entries};
+                    const rendition = book.renderTo('viewer', {width:800, height:600});
+                    await rendition.display(entries[entries.length - 1].href);
+                    const text = rendition.getContents().map(c => c.document.body.textContent).join('');
+                    book.destroy();
+                    return {entries, text};
+                }''', base64.b64encode(self.output.read_bytes()).decode("ascii"))
+                self.assertEqual([entry["label"] for entry in result["entries"]],
+                                 ["First chapter", "Section A", "Second chapter"])
+                self.assertTrue(all(entry["href"].startswith(("ch01.xhtml#", "ch02.xhtml#"))
+                                    for entry in result["entries"]))
+                self.assertIn("Second chapter", result["text"])
+            finally:
+                browser.close()
 
     def test_every_link_resolves_inside_the_archive(self):
         anchors = {}

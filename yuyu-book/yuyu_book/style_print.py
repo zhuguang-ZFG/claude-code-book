@@ -64,6 +64,20 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
      margin to be the air. Same trap as `article` padding above. */
   .collected .back-index{padding-bottom:0}
   .collected .back-index .idx-block{break-inside:auto}
+  /* Chapter links must not squeeze an index term into a vertical strip.
+     Give the term its own row, with wrapping references and a fixed folio
+     beneath it. Compact leading keeps the final index and colophon together
+     without reducing the type size. */
+  .idx-row{display:grid;grid-template-columns:minmax(0,1fr) 2.5rem;
+    gap:.1rem .4rem;break-inside:avoid;line-height:1.5}
+  .idx-term{grid-column:1 / -1;overflow-wrap:break-word}
+  .idx-refs{grid-column:1;white-space:normal;line-height:1.5}
+  .idx-refs a{display:inline-block;white-space:nowrap}
+  .idx-row .leader{display:none}
+  .idx-row .page-ref{grid-column:2;grid-row:2;align-self:end}
+  .idx-letter{margin:.85rem 0 .3rem}
+  .colophon{margin:.8rem 0 0;padding-top:.6rem;break-inside:avoid}
+  .colophon .wheel{margin-bottom:.35rem}
   /* the source registry ends the same way before the last volume's appendices */
   .collected .sources{padding-bottom:0}
   /* The penultimate back-matter link used to leave the final one on a sheet
@@ -78,10 +92,10 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
      nothing in the HTML can know the page a row lands on.
      The box must be the same size empty and inked: with only a min-width the
      filled number could widen a row, wrap it, and repage the index between the
-     measuring print and the final one (CI's Noto faces did exactly that). 1.9rem
-     holds a three-digit folio in any face this book ships. */
+     measuring print and the final one (CI's Noto faces did exactly that). 2.5rem
+     also holds the collected edition's four-digit folios. */
   .idx-row .page-ref{display:block;white-space:nowrap;
-    min-width:1.9rem;width:1.9rem}
+    min-width:2.5rem;width:2.5rem}
   /* the printed sheet is 665px of text box: a 7.5rem gutter for a two-character
      term would be a third of the line gone, so the gutter narrows with the page.
      6.4rem is where the longest single-word English term ("immutability") still
@@ -114,6 +128,17 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
   .cc-tag{font-size:.66rem;letter-spacing:.14em;margin-bottom:.24rem}
   .compass-card p{font-size:.84rem;line-height:1.62}
   .cc-src{gap:.26rem .3rem}
+  /* End-of-chapter guidance needs less air than the screen cards. Keep its
+     type scale, source links and three columns; reclaim only box spacing so
+     the compass is not stranded after the glossary and one-sentence recap. */
+  .chapter-guide{margin-top:.4rem;padding-top:.3rem;break-inside:avoid}
+  .chapter-guide .lead-band{padding:.3rem .65rem;margin-bottom:.5rem;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .5rem}
+  .chapter-guide .lb-tag{flex:0 0 auto;margin:0}
+  .chapter-guide .lb-plain{flex:1;min-width:0}
+  .chapter-guide .lb-analogy{flex-basis:100%}
+  .chapter-guide .compass{margin-bottom:0;gap:.35rem}
+  .chapter-guide .compass-card{padding:.3rem .5rem}
   .ch-emblem{width:2.4rem;height:2.4rem;opacity:1;color:var(--bronze-3)}
   /* the trace's screen colour is a light bronze at three-quarter opacity, which
      a laser printer drops out entirely; on paper it runs full ink */
@@ -124,9 +149,9 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
      the tail of its last page, so the mark has to be big enough to be the
      reason the page stops there rather than a stray that fell into the void. */
   .ch-close{break-inside:avoid}
-  .ch-rut{width:min(19rem,82%);margin-top:1.6rem;opacity:.9;color:var(--bronze-3)}
+  .ch-rut{width:min(19rem,82%);margin-top:.25rem;opacity:.9;color:var(--bronze-3)}
   /* the keeper keeps the ink it has on paper; the hover lean simply stops */
-  .keeper{break-inside:avoid;margin:.9rem 0 0}
+  .keeper{break-inside:avoid;max-width:none;margin:.6rem 0 0}
   .kp-art svg{transition:none}
   .pd-route{width:min(20rem,100%);opacity:.95;color:var(--bronze-3)}
   /* the map is the one page a reader consults before choosing a route, so on
@@ -163,8 +188,14 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
      extra sheet carrying nothing at all — the one thing the empty-page gate
      exists to catch. Twenty-two terms are eleven rows at two columns, which
      is a third of a sheet and always fits on one. */
-  .new-terms{break-inside:avoid}
-  .nt-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Screen list margins and stacked glossary labels made the review cards
+     spill onto their own sheet. Keep the same type, terms and two columns;
+     let the short glossary label and instruction share a line on paper. */
+  .new-terms{break-inside:avoid;margin-top:.4rem;padding-top:.3rem}
+  .nt-title{display:inline-flex;margin-right:.6rem}
+  .nt-note{display:inline}
+  .nt-list{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.25rem}
+  .nt-row{margin:0;padding:.1rem 0 0}
   .nt-term{font-size:.8rem}
   .nt-plain{font-size:.83rem;line-height:1.6}
   .sec-tier,.tier-chip{font-size:6.6pt;padding:0 .34rem}
@@ -180,6 +211,9 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
   .cover-seal{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .codehilite::after{color:var(--bronze-3);background:var(--paper-2)}
   .codehilite pre{white-space:pre-wrap;word-break:break-word}
+  /* Only compact blocks are marked by the renderer. Long listings and very
+     long wrapped lines remain free to split rather than leave half a page. */
+  .codehilite[data-keep-together]{break-inside:avoid}
   /* Full light-paper syntax ink scale: every token class clears WCAG AA on
      #F8F4EA instead of inheriting the screen's dark-plate pastel colours. */
   .codehilite .c,.codehilite .cm,.codehilite .c1,.codehilite .cs{color:#665D4B;font-style:italic}
@@ -211,7 +245,7 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
   /* allow long citation blocks to flow across page boundaries so chapters like ch04
      do not strand a half-blank preceding sheet, while keeping the heading tied to
      its first row and each citation row unbroken */
-  .chapter-notes{break-inside:auto}
+  .chapter-notes{break-inside:auto;margin-top:.8rem;padding:.5rem .7rem}
   .chapter-notes .notes-title{break-after:avoid}
   .notes-list li{break-inside:avoid;orphans:2;widows:2}
   figure.diagram,figure{break-inside:avoid;max-height:none}
@@ -234,6 +268,10 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
   .illu-frame svg text.il-head{font-size:16px}
   .illu-frame svg text.il-big{font-size:24px}
   .illu-frame svg text.frame-no{font-size:7px}
+  .illu-frame:has(svg.t3-explainer){max-width:110mm}
+  .illu-frame svg.t3-explainer text{font-size:24px}
+  .illu-frame:has(svg.omp-explainer){max-width:110mm}
+  .illu-frame svg.omp-explainer text{font-size:24px}
   /* An A4 text column here is 257mm tall. A plate capped at 200mm needs 78% of
      it, so almost no page can host one and the figure jumps to the next sheet,
      leaving the hole behind it. 150mm still shows a full architecture diagram

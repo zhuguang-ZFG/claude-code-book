@@ -97,7 +97,7 @@ class StateDiagramLabelSeparation(unittest.TestCase):
 
     def test_ch15_harness_breaker_labels_are_separated(self):
         self.check_diagram("第四部分-工程实践篇/15-构建你自己的Agent-Harness.md",
-                           "Closed", ["操作成功", "连败"])
+                           "Closed", ["探测成功", "达到配置阈值"])
 
 
 class DiagramLabelStyle(unittest.TestCase):

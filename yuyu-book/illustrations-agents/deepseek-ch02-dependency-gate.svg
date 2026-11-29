@@ -1,12 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A dependent plugin waits until both required services are active and returns to pending when a provider disappears">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <circle cx="128" cy="180" r="54"/>
-  <circle cx="592" cy="180" r="54"/>
-  <text x="92" y="171" font-size="28" fill="currentColor" stroke="none">svc A</text>
-  <text x="556" y="171" font-size="28" fill="currentColor" stroke="none">svc B</text>
-  <path d="M182 158C260 118 302 142 322 160M538 158C460 118 418 142 398 160"/>
-  <rect x="322" y="126" width="76" height="108" rx="8"/>
-  <path d="M340 158H380M340 184H380M340 208H364" opacity="0.5"/>
-  <path d="M360 234V286H128V234M360 286H592V234" stroke-dasharray="8 8"/>
-  <text x="284" y="330" font-size="28" fill="currentColor" stroke="none">missing dependency = pending</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A missing required service parks the plugin in PENDING; it loads only when a provider appears in the same realm and returns to PENDING when that provider is removed">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">inject names the service; realm the provider</text>
+  <rect x="28" y="96" width="210" height="120" rx="8"/>
+  <text x="133" y="140" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">PENDING</text>
+  <text x="133" y="180" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">waits for inject</text>
+  <rect x="260" y="96" width="210" height="120" rx="8"/>
+  <text x="365" y="140" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">LOADING</text>
+  <text x="365" y="180" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">init runs</text>
+  <rect x="492" y="96" width="200" height="120" rx="8"/>
+  <text x="592" y="140" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">ACTIVE</text>
+  <text x="592" y="180" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">events fire</text>
+  <path d="M238 156H260M470 156H492"/>
+  <path d="M248 146L260 156L248 166M458 146L470 156L458 166"/>
+  <path d="M592 216V256H133V216" stroke-dasharray="8 8"/>
+  <path d="M123 228L133 216L143 228"/>
+  <text x="360" y="292" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">provider gone: cleanup</text>
+  <text x="360" y="348" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">FAILED keeps the error; UNLOADING closes disposers</text>
+  <text x="360" y="392" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">a missing dependency parks the plugin</text>
 </svg>

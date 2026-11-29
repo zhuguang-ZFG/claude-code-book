@@ -136,28 +136,28 @@
       "unit": "front",
       "section": "front-ai-编程范式的三次浪潮",
       "kind": "paragraph",
-      "text": "过去几年，AI 辅助编程走过三次浪潮，每一次都改写了开发者与代码的关系："
+      "text": "理解 AI 编程工具，可以先区分三种交互方式。它们长期并存，产品也会同时提供多种入口；下面的年份只帮助理解使用习惯的变化，不是严格的能力分界。"
     },
     {
       "lang": "zh",
       "unit": "front",
       "section": "front-ai-编程范式的三次浪潮",
       "kind": "paragraph",
-      "text": "**2021-2022：行内补全。** Copilot 把建议放进了编辑器。模型只看光标前后的几十行，预测下一行或下一段，Tab 接受。它不跨文件推理，也不执行任何东西。"
+      "text": "**2021-2022：行内补全。** 建议出现在光标附近，开发者检查后按 Tab 接受。这种交互主要帮人补写代码；建议本身不会执行程序。模型能获得多少上下文，要看具体产品和版本。"
     },
     {
       "lang": "zh",
       "unit": "front",
       "section": "front-ai-编程范式的三次浪潮",
       "kind": "paragraph",
-      "text": "**2023-2024：对话框。** 上下文窗口变大，Cursor、Windsurf、Continue 这类工具能跨文件改代码。边界仍在编辑器：它能写，不能跑；能建议测试，不能执行；能发现问题，不能改完再验证。人还是在编辑器和终端之间搬结果。"
+      "text": "**2023-2024：对话框。** 开发者在对话中描述修改目标、补充文件和报错，再检查生成的改动。是否支持执行命令、运行测试或连续修改，取决于宿主能力和授权，不能仅凭“对话框”这个入口判断。"
     },
     {
       "lang": "zh",
       "unit": "front",
       "section": "front-ai-编程范式的三次浪潮",
       "kind": "paragraph",
-      "text": "**2025 至今：终端里的 Agent。** 模型开始直接执行：跑 Shell、读写文件、跑测试、操作 Git，出错后自己改策略。工作单位从\"一次补全\"变成\"一个任务\"，模型外面那圈代码开始决定它能做什么、不能做什么。"
+      "text": "**2025 至今：按任务运行的 Agent。** 工具调用把模型输出接到 Shell、文件、测试和 Git 等操作上。运行时校验并执行请求，把结果返回给模型，模型据此继续。这样的循环既能放在终端里，也能放进编辑器或服务端。"
     },
     {
       "lang": "zh",
@@ -178,7 +178,7 @@
       "unit": "front",
       "section": "front-ai-编程范式的三次浪潮",
       "kind": "fence",
-      "text": "flowchart LR\n    subgraph w1[\"第一次浪潮\"]\n        direction TB\n        A1[\"Tab 接受建议\"]\n        A2[\"单文件局部补全\"]\n        A3[\"被动等待触发\"]\n        A4[\"无执行能力\"]\n    end\n    subgraph w2[\"第二次浪潮\"]\n        direction TB\n        B1[\"Ctrl+L 对话提问\"]\n        B2[\"多文件跨文件生成\"]\n        B3[\"主动理解意图\"]\n        B4[\"无执行能力\"]\n    end\n    subgraph w3[\"第三次浪潮\"]\n        direction TB\n        C1[\"直接交付任务\"]\n        C2[\"跨工具自主编排\"]\n        C3[\"主动规划执行路径\"]\n        C4[\"读/写/执行/验证\"]\n    end\n\n    w1 --> w2 --> w3"
+      "text": "flowchart LR\n    subgraph w1[\"第一次浪潮\"]\n        direction TB\n        A1[\"Tab 接受建议\"]\n        A2[\"上下文由宿主提供\"]\n        A3[\"被动等待触发\"]\n        A4[\"补全本身不执行\"]\n    end\n    subgraph w2[\"第二次浪潮\"]\n        direction TB\n        B1[\"Ctrl+L 对话提问\"]\n        B2[\"多文件跨文件生成\"]\n        B3[\"主动理解意图\"]\n        B4[\"执行取决于宿主与授权\"]\n    end\n    subgraph w3[\"第三次浪潮\"]\n        direction TB\n        C1[\"直接交付任务\"]\n        C2[\"跨工具自主编排\"]\n        C3[\"主动规划执行路径\"]\n        C4[\"读/写/执行/验证\"]\n    end\n\n    w1 --> w2 --> w3"
     },
     {
       "lang": "zh",
@@ -409,14 +409,14 @@
       "unit": "front",
       "section": "front-四类核心读者",
       "kind": "paragraph",
-      "text": "**AI 应用开发者**，不满足于调用 API 的浅层使用，希望掌握工具调用、流式处理、权限管控等核心技术。从\"为什么\"讲到\"怎么做\"，你跟着走一遍，也就从 API 调用者变成了系统构建者。"
+      "text": "**AI 应用开发者**，已经会调用模型 API，接下来要加入工具、流式处理和权限控制。可以沿着一条请求读代码，再用章末练习检查参数校验、拒绝和错误恢复是否按预期工作。"
     },
     {
       "lang": "zh",
       "unit": "front",
       "section": "front-四类核心读者",
       "kind": "paragraph",
-      "text": "**对 Agent 技术有好奇心的研究者**，希望从工程实现的角度理解 Agent 系统的运作方式。从宏观架构到微观实现，本书都铺到了，正好补上学术论文与工程实践之间那段空白。"
+      "text": "**对 Agent 技术有好奇心的研究者**，希望理解模型决策落到外部操作时增加了哪些约束。重点看状态、权限与评测，并区分资料可确认的行为和书中的教学模型。"
     },
     {
       "lang": "zh",
@@ -479,7 +479,7 @@
       "unit": "front",
       "section": "front-阅读路径建议",
       "kind": "paragraph",
-      "text": "**如果你是 AI 应用开发者（完整路径）：** 建议按顺序阅读，每章的实战练习都值得动手完成。这些练习层层递进。第 1 章的安装诊断是第 2 章追踪工具调用流的前提，第 3 章的自定义工具练习为第 4 章的权限配置打下基础。"
+      "text": "**如果你是 AI 应用开发者（完整路径）：** 建议按顺序阅读，每章的实战练习都值得动手完成。这些练习层层递进。第 1 章先解释运行环境；第 2—4 章用同一份离线库存实验，依次跟踪消息、检查工具契约和验证权限。"
     },
     {
       "lang": "zh",
@@ -501,6 +501,41 @@
       "section": "front-阅读路径建议",
       "kind": "table",
       "text": "| 常见翻车 | 正确做法 |\n|:--------:|------|\n| 从第 1 章顺读到第 15 章，读到第 7 章弃书 | 先只读第 1、2 两章打底，其余章节按需回溯 |\n| 直接跳到第 15 章动手造 Harness，卡在权限四阶段回不来 | 动手前先补第 3 章的工具契约与第 4 章的权限管线 |\n| 每段源码都逐行读完才肯翻页 | 先读每章的章首说明和结尾的关键要点，源码只挑一条线跟到底 |"
+    },
+    {
+      "lang": "zh",
+      "unit": "front",
+      "section": "front-读完一段怎样知道自己懂了",
+      "kind": "heading",
+      "text": "读完一段，怎样知道自己懂了"
+    },
+    {
+      "lang": "zh",
+      "unit": "front",
+      "section": "front-读完一段怎样知道自己懂了",
+      "kind": "paragraph",
+      "text": "读代码时先选一个具体输入，写下你预计发生的动作，再沿调用顺序记录状态变化。遇到陌生函数，先记它收什么、返回什么、是否产生副作用；等主线走通，再读内部实现。"
+    },
+    {
+      "lang": "zh",
+      "unit": "front",
+      "section": "front-读完一段怎样知道自己懂了",
+      "kind": "paragraph",
+      "text": "可以用下面三道题检查理解："
+    },
+    {
+      "lang": "zh",
+      "unit": "front",
+      "section": "front-读完一段怎样知道自己懂了",
+      "kind": "list",
+      "text": "- 第 2—4 章：工具参数格式正确，但权限被拒绝。模型会收到什么，工具是否执行，哪一层留下拒绝记录？\n- 第 7、13 章：用户取消时，界面已经停止更新，但子进程仍在运行。还缺哪条取消或清理路径？\n- 第 15 章：外部操作成功，本地尚未保存回执便中断。恢复后再执行一次，会不会重复修改数据？"
+    },
+    {
+      "lang": "zh",
+      "unit": "front",
+      "section": "front-读完一段怎样知道自己懂了",
+      "kind": "paragraph",
+      "text": "第一题配有[工具调用往返实验](examples/harness/tool-roundtrip.md)，第三题配有[回执丢失实验](examples/harness/README.md)。两者都无需模型密钥：先预测消息、执行次数与预留数量，再运行验证。更完整的“入门—实作—进阶—独立设计”路线见[合集导读](合集导读.md)。"
     },
     {
       "lang": "zh",
@@ -1735,6 +1770,48 @@
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02",
+      "kind": "paragraph",
+      "text": "让 Agent 跑测试，它跑偏了，你按 Ctrl+C。界面停了。模型还在生成 token，子进程还在写文件，重试定时器已经排进队列。停掉的只是打印。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02",
+      "kind": "paragraph",
+      "text": "判断“一轮结束了”，还要看模型有没有收到工具结果、工具有没有真正停止。先用一个更小的离线实验观察前一种区别：请求预算用完时，库存可能已经被预留。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02",
+      "kind": "paragraph",
+      "text": "在书籍仓库根目录运行下面的命令，只需 Python 标准库。运行前先猜：`limit` 限制为一次模型请求，工具还能预留库存吗？"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02",
+      "kind": "fence",
+      "text": "python examples/harness/tool_roundtrip.py"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02",
+      "kind": "paragraph",
+      "text": "先只看输出中的 `allow` 和 `limit`：两行的 `reservations` 都是 `1`。前者请求模型两次，工具结果回到了第二次请求；后者只请求一次，状态是 `request_limit`，工具却已经做完预留。**循环停了，并不代表什么都没发生。**"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02",
+      "kind": "paragraph",
+      "text": "脚本用预设响应代替真实模型，不调用外部服务；它演示请求、执行和结果回填，没有模拟 Ctrl+C。读完本章，你可以沿着这份记录找到调用 ID、工具结果和终止原因，再判断取消信号还应传到哪里。[实验说明](../examples/harness/tool-roundtrip.md)列出了完整输入与五组输出。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02",
       "kind": "quote",
       "text": "**开门一句话：**对话循环逐步交出事件，调用方据此显示进度；取消和资源清理还需要底层操作配合。"
     },
@@ -1742,36 +1819,8 @@
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02",
-      "kind": "quote",
-      "text": "\"The truth is like a lion. You don't have to defend it. Let it loose. It will defend itself.\" -- Augustine of Hippo"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02",
       "kind": "paragraph",
-      "text": "**学习目标：** 读完这章，你能："
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02",
-      "kind": "list",
-      "text": "- 说清主循环为什么是一个异步生成器：每 `yield` 一次，外面就有一次插手的机会，显示、取消、限速都靠它\n- 画完一个 Turn 的五个阶段和七条 Continue 路径，标出每条跳到哪个状态\n- 徒手写一个最小循环：吐出中间事件、接住取消信号、终止时写清原因"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02",
-      "kind": "paragraph",
-      "text": "**难度定位：**主干章：2.1 是起步；2.2、2.4 是主干，讲清一轮怎么跑、状态怎么跳；2.3 依赖注入和实战练习标了进阶，初读可跳过，不妨碍跟上主线。"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02",
-      "kind": "paragraph",
-      "text": "---"
+      "text": "第一次先读 2.1、2.2 和 2.4，跟完一次事件交付与状态转换；需要替换依赖、验证不同分支时，再读 2.3 与章末练习。"
     },
     {
       "lang": "zh",
@@ -1785,21 +1834,14 @@
       "unit": "ch02",
       "section": "ch02-21-异步生成器对话循环的骨骼",
       "kind": "paragraph",
-      "text": "让 Agent 跑测试，它跑偏了，你按 Ctrl+C。界面停了。模型还在生成 token，子进程还在写文件，重试定时器已经排进队列。停掉的只是打印。"
+      "text": "异步生成器把事件交付组织成一条可逐步消费的链：界面取一个事件，处理完再取下一个。但把主循环写成 `async function*`，不会让模型请求、子进程和定时器自动响应取消。阅读本章时，要分别追踪事件往外走的路径和取消信号往内走的路径。"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-21-异步生成器对话循环的骨骼",
       "kind": "paragraph",
-      "text": "主循环做成异步生成器，就是为了这一刻：每个 `yield` 都是一个能插手的中转站，停得下来，清得干净，也扛得住生产快过消费。"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02-21-异步生成器对话循环的骨骼",
-      "kind": "paragraph",
-      "text": "Claude Code 的对话主循环是一个以 `async function*` 定义的异步生成器。普通函数跑完一次就结束；它是一个可暂停、可恢复、可取消的\"活\"的流程。每一次 `yield` 就像心跳的一次搏动，将流式事件推向调用方。",
+      "text": "Claude Code 的对话主循环是以 `async function*` 定义的异步生成器，用于逐步交付流式事件。它可以在 `yield` 处暂停，并在消费者再次取值时恢复；一次调用因此能逐步交出文本、工具进度和结果。",
       "block": "ch02.b-4fcb835b"
     },
     {
@@ -1807,7 +1849,7 @@
       "unit": "ch02",
       "section": "ch02-21-异步生成器对话循环的骨骼",
       "kind": "paragraph",
-      "text": "为什么非要用异步生成器？先看传统的编程模型：函数调用是同步的，调用者发起请求，被调用者执行计算，返回结果。但 Agent 的交互模式打破了这种同步假设。模型可能需要几十秒才能完成一次响应，而且响应是逐 token 到达的；工具执行可能耗时数分钟，期间需要实时反馈进度；用户可能随时中断操作，要求立即停止。"
+      "text": "一个只返回最终结果的函数，难以表达这些中间过程：模型逐步生成回复，工具可能长时间运行，用户还可能中断任务。回调、事件流和异步生成器都能组织这类交互；本章分析的是生成器方案。"
     },
     {
       "lang": "zh",
@@ -1865,7 +1907,7 @@
       "unit": "ch02",
       "section": "ch02-函数签名与-asyncgenerator-模式",
       "kind": "list",
-      "text": "1. **Yield 类型联合体（Union of yielded types）**：生成器可向外产出五种类型的事件：流式 token 到达事件、API 请求开始事件、用户/助手/系统消息、标记已废弃消息的墓碑消息、工具调用摘要消息。这五种事件覆盖了对话过程中所有需要传递给 UI 层的信息。使用联合类型而非多个独立的生成器，确保了事件的时序一致性，UI 看到的事件顺序与产生顺序完全一致。",
+      "text": "1. **Yield 类型联合体（Union of yielded types）**：接口把流式事件、请求开始、消息、墓碑消息和工具摘要放进同一事件序列，调用方按类型分别处理。单条生成器链保留其交付顺序；多个并发工具的完成顺序仍由调度器协调，联合类型本身不负责排序。",
       "block": "ch02.b-d91bdfd7"
     },
     {
@@ -1889,7 +1931,7 @@
       "unit": "ch02",
       "section": "ch02-函数签名与-asyncgenerator-模式",
       "kind": "paragraph",
-      "text": "为什么选择 AsyncGenerator 而非回调或 Promise？因为生成器天然适配\"流式生产-流式消费\"的模型。模型的响应是逐 token 到达的，工具的执行结果是逐步产出的，生成器的 `yield` 机制让每一层都可以做到\"有数据就推送，没数据就等待\"，而不需要回调地狱或 Promise 链。"
+      "text": "调用方通过 `next()` 拉取事件，生成器通过 `yield` 交付事件。这样可以沿调用链逐层追踪一次交付发生在哪里；外部操作的生命周期仍要另行管理。"
     },
     {
       "lang": "zh",
@@ -1975,7 +2017,7 @@
       "unit": "ch02",
       "section": "ch02-消息类型体系",
       "kind": "list",
-      "text": "- **UserMessage**：用户的输入消息，也承载工具执行结果（tool_result）。在 API 的视角里，工具结果总是以 user 角色发送。这个设计可能看起来违反直觉：为什么工具结果是\"user\"角色？原因是 API 协议只认三种角色（system/user/assistant），工具结果得让模型\"看到\"，所以必须以 user 角色发送。\n- **AssistantMessage**：模型返回的消息，可能包含文本块和 tool_use 块。当模型检测到需要调用工具时，响应中会包含 `type: 'tool_use'` 的内容块。AssistantMessage 的关键特性是它可能同时包含文本和工具调用：模型可能先输出一段解释（\"我需要查看你的文件\"），然后附加一个工具调用，Agent 的行为因此更加透明。\n- **SystemMessage**：系统级通知，如权限变更、模型回退提示等。不参与 API 通信，仅在 UI 展示。SystemMessage 是\"第四面墙\"：它不参与模型对话，但告诉用户系统内部正在发生什么。\n- **AttachmentMessage**：附件消息，承载文件变更通知、内存文件（CLAUDE.md）内容、任务通知等附加信息。\n- **ProgressMessage**：工具执行的进度消息，用于实时反馈工具运行状态（如 Bash 命令的输出流、文件读取进度等）。",
+      "text": "- **UserMessage**：承载用户输入，也承载客户端工具的执行结果。在 Anthropic Messages API 中，`messages` 的角色是 `user` 或 `assistant`；系统提示通过顶层 `system` 参数传入。工具结果放在 `user` 消息的 `tool_result` 块中，并用 `tool_use_id` 对应助手发出的调用 ID。这是该协议的约定，不是所有模型 API 的通用角色规则。\n- **AssistantMessage**：模型返回的消息，可能包含文本块和 tool_use 块。当模型检测到需要调用工具时，响应中会包含 `type: 'tool_use'` 的内容块。AssistantMessage 的关键特性是它可能同时包含文本和工具调用：模型可能先输出一段解释（\"我需要查看你的文件\"），然后附加一个工具调用，Agent 的行为因此更加透明。\n- **SystemMessage**：本书分析的内部事件类型，用于权限变更、模型回退等界面通知。它与 Messages API 的顶层 `system` 参数分属两个接口，不能因名称相近就当作同一种消息。\n- **AttachmentMessage**：附件消息，承载文件变更通知、内存文件（CLAUDE.md）内容、任务通知等附加信息。\n- **ProgressMessage**：工具执行的进度消息，用于实时反馈工具运行状态（如 Bash 命令的输出流、文件读取进度等）。",
       "block": "ch02.b-52497bfc"
     },
     {
@@ -2019,7 +2061,56 @@
       "unit": "ch02",
       "section": "ch02-22-一个完整-turn-的生命周期",
       "kind": "fence",
-      "text": "flowchart TD\n    input[\"用户输入: 帮我修复这个 bug\"]\n\n    phase1[\"阶段一：状态初始化<br/>从状态对象解构当前迭代所需的变量<br/>构建新的可变状态容器\"]\n\n    phase2[\"阶段二：上下文预处理（七步管线）<br/>① 工具结果预算 → ② Snip压缩 → ③ Microcompact<br/>④ Context Collapse → ⑤ 系统提示组装<br/>⑥ Autocompact → ⑦ Token阻断检查\"]\n\n    phase3[\"阶段三：API 调用（流式接收）<br/>发送系统提示 + 消息历史 + 工具定义<br/>流式接收响应事件<br/>收集 assistant 消息和工具调用块\"]\n\n    decision{\"有工具调用？\"}\n\n    phase4[\"阶段四：工具调用执行<br/>权限检查 · 并发分区调度<br/>流式/批量执行 · 进度即时产出\"]\n\n    terminal[\"终止路径<br/>检查 stop hooks · 检查 token 预算<br/>返回 Terminal 状态\"]\n\n    phase5[\"阶段五：工具结果回填与下一轮<br/>附件注入 · 打包新状态对象<br/>continue 回到阶段一\"]\n\n    input --> phase1 --> phase2 --> phase3 --> decision\n    decision -->|是| phase4 --> phase5\n    decision -->|否| terminal\n    phase5 -.->|下一轮迭代| phase1\n\n    classDef phase fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    classDef term fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    classDef dec fill:#fef9f0,stroke:#f59e0b,stroke-width:2px,color:#92400e\n    class input,phase1,phase2,phase3,phase4,phase5 phase\n    class terminal term\n    class decision dec"
+      "text": "flowchart TD\n    input[\"用户任务\"] --> phase1[\"① 读取状态\"]\n    phase1 --> phase2[\"② 准备上下文\"]\n    phase2 --> phase3[\"③ 请求模型\"]\n    phase3 --> decision{\"请求工具？\"}\n    decision -->|是| phase4[\"④ 校验与授权<br/>执行工具\"]\n    phase4 --> phase5[\"⑤ 回填结果\"]\n    phase5 --> phase1\n    decision -->|否| terminal[\"检查停止原因\"]\n    classDef phase fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    class input,phase1,phase2,phase3,phase4,phase5 phase"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02-先核对两次请求之间的消息",
+      "kind": "heading",
+      "text": "先核对两次请求之间的消息"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02-先核对两次请求之间的消息",
+      "kind": "paragraph",
+      "text": "下面沿用随书库存实验：用户要求预留两本书，初始库存为 5。模型只提出调用，运行时完成校验、授权与执行，然后把结果送回模型。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02-先核对两次请求之间的消息",
+      "kind": "table",
+      "text": "| 时点 | 消息或动作 | 应核对的字段 |\n| --- | --- | --- |\n| 请求 1 | 发送用户需求 | `role: user` |\n| 响应 1 | 助手请求 `reserve`，数量为 2 | `type: tool_use`，`id: call-1` |\n| 执行 | 校验参数、检查权限、预留库存 | 库存从 5 变为 3 |\n| 请求 2 | 保留助手调用，紧接用户工具结果 | `tool_use_id: call-1`，`is_error: false` |\n| 响应 2 | 模型结束这一轮 | `stop_reason: end_turn` |"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02-先核对两次请求之间的消息",
+      "kind": "paragraph",
+      "text": "请求 2 中新增的两条消息如下。省略的是此前的用户需求和请求级配置，不是调用与结果的对应关系："
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02-先核对两次请求之间的消息",
+      "kind": "fence",
+      "text": "[\n  {\n    \"role\": \"assistant\",\n    \"content\": [{\"type\": \"tool_use\", \"id\": \"call-1\", \"name\": \"reserve\",\n                 \"input\": {\"sku\": \"book\", \"quantity\": 2}}]\n  },\n  {\n    \"role\": \"user\",\n    \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"call-1\",\n                 \"is_error\": false, \"content\": \"{\\\"reserved\\\": 2, \\\"remaining\\\": 3}\"}]\n  }\n]"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02-先核对两次请求之间的消息",
+      "kind": "paragraph",
+      "text": "如果权限拒绝，仍需为 `call-1` 返回对应的错误结果；不要把“没有执行”写成“库存不足”。如果模型随后返回 `end_turn`，也只能说明这一轮结束，业务是否成功要查工具结果和库存记录。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch02",
+      "section": "ch02-先核对两次请求之间的消息",
+      "kind": "paragraph",
+      "text": "这里的角色与字段依据 [Anthropic Python SDK v0.75.0 的消息类型](https://github.com/anthropics/anthropic-sdk-python/blob/2eb941512885bdea844cb46e3f93b60ffa51973b/src/anthropic/types/message_param.py)及同提交的 `tool_result_block_param.py`、`message_create_params.py`。随书实验只模拟其中一个小子集，不是 SDK 的替代实现。"
     },
     {
       "lang": "zh",
@@ -2048,7 +2139,7 @@
       "unit": "ch02",
       "section": "ch02-阶段一状态初始化",
       "kind": "paragraph",
-      "text": "这个设计的关键洞察是：**状态在\"读\"和\"写\"之间有明确的分界线。** 在每次迭代的开始，函数通过解构一次性读取所有需要的状态字段（快照语义）；在迭代结束时，通过构造新对象一次性写入更新后的状态（原子更新语义）。这避免了迭代到一半只写进部分状态、前后对不上。",
+      "text": "构造新状态对象，使本轮读取与下轮交接的位置更容易检查。讨论原子更新时，必须限定它覆盖的操作与观察者。但对象赋值不等于事务：解构不会深拷贝嵌套的数组和对象，已执行的文件写入也不会随状态替换而回滚。若要获得稳定快照，需要明确哪些数据按轮次复制、哪些资源仍然共享。",
       "block": "ch02.b-3084d4d5"
     },
     {
@@ -2063,7 +2154,7 @@
       "unit": "ch02",
       "section": "ch02-阶段二上下文预处理",
       "kind": "paragraph",
-      "text": "在调用模型之前，循环执行一系列预处理步骤。这些步骤合起来是一条\"压缩管线\"，目的是在有限的上下文窗口中保留最有价值的信息："
+      "text": "在调用模型之前，循环执行一系列预处理步骤。这些步骤合起来是上下文预处理管线，目的是在有限的上下文窗口中保留最有价值的信息："
     },
     {
       "lang": "zh",
@@ -2122,7 +2213,7 @@
       "unit": "ch02",
       "section": "ch02-阶段二上下文预处理",
       "kind": "paragraph",
-      "text": "七步管线按代价从轻到重排：先用 Snip 裁剪历史消息序列，再用 Microcompact 减少缓存浪费，再用 Context Collapse 折叠冗余信息，最后才用 Autocompact 做全量摘要。每一步都会丢信息，最\"激进\"的那一步所以放在最后。"
+      "text": "这七步包含裁剪、摘要、提示组装与预算检查，不能都叫压缩，也不能按一条固定的轻重顺序理解。具体机制受开关、阈值和恢复状态控制，有些路径会相互抑制。压缩仍无法满足预算时，循环必须停止或报告错误；它不保证无限对话始终可用。"
     },
     {
       "lang": "zh",
@@ -2143,7 +2234,7 @@
       "unit": "ch02",
       "section": "ch02-阶段三api-调用",
       "kind": "list",
-      "text": "- 如果事件包含 assistant 消息，将其加入助手消息数组。\n- 如果事件包含工具调用块，将其收集起来，并标记需要后续工具执行。\n- 如果启用了流式工具执行，在收到工具调用块时立即开始执行工具，而不必等待整个响应完成。"
+      "text": "- 如果事件包含 assistant 消息，将其加入助手消息数组。\n- 如果事件包含工具调用块，将其收集起来，并标记需要后续工具执行。\n- 如果启用了流式工具执行，可在某个调用块完整、参数解析与校验通过且获得授权后启动工具，不必等待后续所有响应内容。收到 `partial_json` 片段还不满足执行条件。"
     },
     {
       "lang": "zh",
@@ -2192,7 +2283,7 @@
       "unit": "ch02",
       "section": "ch02-阶段四工具调用检测与执行",
       "kind": "paragraph",
-      "text": "这里拆开的是两件事：**\"结果收集\"和\"结果传递\"是解耦的。** 工具结果既收集到数组中用于下一轮 API 调用，又 yield 给 UI 用于实时展示。一个 yield 就把这两件事一起做完，不需要额外的状态同步逻辑。"
+      "text": "结果入历史与结果交给 UI 是两步操作。`yield` 只交出一个值，不会替你把它保存到下一轮消息中。应检查写入历史与交付事件的先后关系，并处理消费者中途停止的情况，否则界面看见的结果可能没有进入后续请求。"
     },
     {
       "lang": "zh",
@@ -2220,7 +2311,7 @@
       "unit": "ch02",
       "section": "ch02-阶段五工具结果回填与下一轮",
       "kind": "paragraph",
-      "text": "附件注入是最容易漏掉的一环，漏掉它就是在给模型喂残缺的上下文。想象这样一个场景：在工具执行期间，用户修改了 CLAUDE.md 文件；不注入这个变更，模型下一轮调用就可能拿着过时的配置做决策。有了附件注入，每轮循环开始时模型拿到的都是最新的环境信息。",
+      "text": "附件注入让下一轮有机会看到新增信息，例如工具运行期间用户修改了 CLAUDE.md。这里得到的是采集时的观察；采集结束后文件仍可能变化。需要依据文件版本做写入判断时，还应在实际执行前复核，不能把附件视作整个环境的事务快照。",
       "block": "ch02.b-1f451e2b"
     },
     {
@@ -2242,7 +2333,7 @@
       "unit": "ch02",
       "section": "ch02-终止条件判断",
       "kind": "table",
-      "text": "| 终止原因 | 触发条件 | 用户体验 | 设计意图 |\n|----------|----------|---------|---------|\n| `completed` | 模型正常回复且无工具调用 | Agent 给出最终回复 | 正常的\"成功完成\"路径 |\n| `aborted_streaming` | 用户中断（Ctrl+C） | 操作立即停止 | 用户主动中断，需要即时响应 |\n| `aborted_tools` | 工具执行期间中断 | 当前工具被取消，结果丢弃 | 工具执行可能耗时较长，需要中断支持 |\n| `max_turns` | 达到最大循环次数 | Agent 停止并说明原因 | 防止无限循环消耗 token |\n| `blocking_limit` | Token 数超过硬性限制 | Agent 报错退出 | 硬性安全边界，防止 API 错误 |\n| `prompt_too_long` | 上下文过长且恢复失败 | Agent 报错退出 | 所有压缩手段已用尽 |\n| `model_error` | API 调用异常 | Agent 报错并展示错误信息 | 网络或服务端问题的优雅降级 |\n| `stop_hook_prevented` | Stop hook 阻止继续 | Agent 停止并说明原因 | 用户配置的自动停止条件 |\n| `hook_stopped` | 工具 hook 阻止继续 | Agent 停止并说明原因 | 外部 Hook 脚本的决定 |\n| `image_error` | 图片尺寸/格式错误 | Agent 报错退出 | 输入数据格式问题 |",
+      "text": "| 终止原因 | 触发条件 | 用户体验 | 设计意图 |\n|----------|----------|---------|---------|\n| `completed` | 模型正常回复且无工具调用 | Agent 给出最终回复 | 表示循环正常结束，任务成效另行验收 |\n| `aborted_streaming` | 用户在响应期间中断 | 界面报告取消 | 取消请求还须由模型连接与底层操作响应 |\n| `aborted_tools` | 工具执行期间中断 | 工具进入取消与清理路径 | 核对实际退出与已发生的副作用 |\n| `max_turns` | 达到最大循环次数 | Agent 停止并说明原因 | 防止无限循环消耗 token |\n| `blocking_limit` | Token 数超过硬性限制 | Agent 报错退出 | 硬性安全边界，防止 API 错误 |\n| `prompt_too_long` | 上下文过长且恢复失败 | Agent 报错退出 | 所有压缩手段已用尽 |\n| `model_error` | API 调用异常 | Agent 报错并展示错误信息 | 网络或服务端问题的优雅降级 |\n| `stop_hook_prevented` | Stop hook 阻止继续 | Agent 停止并说明原因 | 用户配置的自动停止条件 |\n| `hook_stopped` | 工具 hook 阻止继续 | Agent 停止并说明原因 | 外部 Hook 脚本的决定 |\n| `image_error` | 图片尺寸/格式错误 | Agent 报错退出 | 输入数据格式问题 |",
       "block": "ch02.b-f796e356"
     },
     {
@@ -2265,21 +2356,21 @@
       "unit": "ch02",
       "section": "ch02-终止条件判断",
       "kind": "fence",
-      "text": "flowchart TD\n    subgraph normal[\"正常终止\"]\n        completed[\"completed<br/>Agent 完成了任务\"]\n    end\n\n    subgraph user_stop[\"用户主动终止\"]\n        aborted_s[\"aborted_streaming<br/>用户 Ctrl+C 中断\"]\n        aborted_t[\"aborted_tools<br/>工具执行期间中断\"]\n    end\n\n    subgraph error[\"异常终止\"]\n        max_turns[\"max_turns<br/>达到最大循环次数\"]\n        blocking[\"blocking_limit<br/>Token 超过硬性限制\"]\n        too_long[\"prompt_too_long<br/>上下文过长且恢复失败\"]\n        model_err[\"model_error<br/>API 调用异常\"]\n        stop_hook[\"stop_hook_prevented<br/>Stop hook 阻止\"]\n        hook_stop[\"hook_stopped<br/>工具 Hook 阻止\"]\n        img_err[\"image_error<br/>图片尺寸/格式错误\"]\n    end\n\n    classDef ok fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#166534\n    classDef user fill:#fef9f0,stroke:#f59e0b,stroke-width:2px,color:#92400e\n    classDef err fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    class completed ok\n    class aborted_s,aborted_t user\n    class max_turns,blocking,too_long,model_err,stop_hook,hook_stop,img_err err"
+      "text": "flowchart TD\n    subgraph normal[\"正常终止\"]\n        completed[\"completed<br/>循环正常结束\"]\n    end\n\n    subgraph user_stop[\"用户主动终止\"]\n        aborted_s[\"aborted_streaming<br/>用户 Ctrl+C 中断\"]\n        aborted_t[\"aborted_tools<br/>工具执行期间中断\"]\n    end\n\n    subgraph error[\"异常终止\"]\n        max_turns[\"max_turns<br/>达到最大循环次数\"]\n        blocking[\"blocking_limit<br/>Token 超过硬性限制\"]\n        too_long[\"prompt_too_long<br/>上下文过长且恢复失败\"]\n        model_err[\"model_error<br/>API 调用异常\"]\n        stop_hook[\"stop_hook_prevented<br/>Stop hook 阻止\"]\n        hook_stop[\"hook_stopped<br/>工具 Hook 阻止\"]\n        img_err[\"image_error<br/>图片尺寸/格式错误\"]\n    end\n\n    classDef ok fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#166534\n    classDef user fill:#fef9f0,stroke:#f59e0b,stroke-width:2px,color:#92400e\n    classDef err fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    class completed ok\n    class aborted_s,aborted_t user\n    class max_turns,blocking,too_long,model_err,stop_hook,hook_stop,img_err err"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-终止条件判断",
       "kind": "list",
-      "text": "- **正常终止**：`completed`——Agent 完成了任务\n- **用户主动终止**：`aborted_streaming`、`aborted_tools`——用户决定停止\n- **异常终止**：其余七种——系统遇到了无法继续的情况"
+      "text": "- **正常终止**：`completed`——循环完成，不代替任务验收\n- **用户主动终止**：`aborted_streaming`、`aborted_tools`——用户决定停止\n- **异常终止**：其余七种——系统遇到了无法继续的情况"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-终止条件判断",
       "kind": "paragraph",
-      "text": "对于异常终止，系统在返回终止状态之前会执行清理逻辑：取消正在执行的工具、释放资源引用、记录终止原因到日志。清理走完，即使 Agent 异常退出，也不会留下\"脏\"的状态。"
+      "text": "异常终止需要请求取消、释放资源并记录原因。清理也可能失败，外部副作用可能已经发生；日志应区分“发出取消”“确认退出”和“结果未知”。第 15 章的回执丢失实验会继续讨论最后一种情况。"
     },
     {
       "lang": "zh",
@@ -2300,7 +2391,7 @@
       "unit": "ch02",
       "section": "ch02-终止条件判断",
       "kind": "quote",
-      "text": "**交叉引用：** 想看这一圈在真实终端里第一次跑起来的样子，参见 omp 分册第 6 章《第一次对话》。"
+      "text": "**交叉引用：** 想看这一圈在真实终端里第一次跑起来的样子，参见 omp 分册[第 6 章《第一次对话》](../omp/ch06.md)。"
     },
     {
       "lang": "zh",
@@ -2386,7 +2477,7 @@
       "unit": "ch02",
       "section": "ch02-为什么对话循环采用函数式设计",
       "kind": "list",
-      "text": "1. **天然的状态隔离**：每次调用对话函数都创建一个全新的闭包，所有可变状态都是函数局部变量。没有跨调用的状态泄漏风险。对比 class 方案：如果对话循环是一个 class 的方法，那么多个并发的对话实例可能意外共享 class 实例上的属性，导致状态污染。",
+      "text": "1. **状态按会话归属**：每次调用都可以创建自己的局部变量，便于隔离消息和计数器。但闭包捕获的外部对象仍可能共享。每个会话独占一个 class 实例同样可以隔离状态；关键是对象由谁拥有、哪些引用跨会话复用。",
       "block": "ch02.b-017ed0a3"
     },
     {
@@ -2394,7 +2485,7 @@
       "unit": "ch02",
       "section": "ch02-为什么对话循环采用函数式设计",
       "kind": "list",
-      "text": "2. **生成器的背压语义**：`yield` 暂停执行直到消费者请求下一个值。UI 层跟不上产出速度时，生成器自己就停在那里等，不会把输出堆在内存里。这是生产级系统必须考虑的问题：当工具执行产生大量输出（如 `npm install` 的完整日志）时，没有背压控制的系统可能因为内存堆积而崩溃。",
+      "text": "2. **生成器的背压语义**：消费者请求下一个值之前，生成器停在 `yield`。这个约束作用于当前拉取链，不能限制后台子进程、网络库或日志队列的独立缓冲区。大量输出还需要容量上限、截断或落盘策略。",
       "block": "ch02.b-8967fb7d"
     },
     {
@@ -2417,7 +2508,7 @@
       "unit": "ch02",
       "section": "ch02-为什么对话循环采用函数式设计",
       "kind": "paragraph",
-      "text": "对话状态别放进全局变量，也别挂成 class 的实例属性。全局状态让并发测试无从下手，实例状态会让多个对话互相干扰；函数闭包是更安全的状态容器：天然隔离，天然不可共享。"
+      "text": "检查状态隔离时，用两个会话同时运行，再让其中一个取消或更新规则，观察另一个是否受影响。无论采用函数还是 class，都要标出共享连接、缓存和权限对象的归属，不能靠语法形式证明隔离成立。"
     },
     {
       "lang": "zh",
@@ -2467,7 +2558,7 @@
       "unit": "ch02",
       "section": "ch02-state-类型与-continueterminal",
       "kind": "paragraph",
-      "text": "这个三元模型（State + Continue + Terminal）用类型系统把循环的正确性变成了编译期约束："
+      "text": "这个三元模型（State + Continue + Terminal）让编译器检查字段和分支形状；转换是否符合业务语义，仍需测试："
     },
     {
       "lang": "zh",
@@ -2560,7 +2651,7 @@
       "unit": "ch02",
       "section": "ch02-状态转换的决策逻辑",
       "kind": "paragraph",
-      "text": "每条 continue 路径都精心构造了新的状态对象，确保不同的恢复策略之间不会冲突。`transition` 字段留着，后续迭代就认得出\"我是怎么来到这里的\"，往下的判断也就更有依据。",
+      "text": "`transition` 字段记录本轮为何继续，后续判断可以据此限制重复恢复。但记录原因不会自动排除冲突，仍需测试恢复次数、压缩状态和预算边界的组合。",
       "block": "ch02.b-f232a379"
     },
     {
@@ -2582,7 +2673,7 @@
       "unit": "ch02",
       "section": "ch02-状态转换的决策逻辑",
       "kind": "table",
-      "text": "| 常见翻车 | 正确做法 |\n|:--------:|------|\n| 循环只判断\"有没有工具调用\"，没有就退出 | 十种终止原因分开记，`completed` 与 `model_error` 走的不是同一条出口 |\n| 模型输出截断在半路，就原样重发同一份消息 | 先考虑抬高输出上限，仍截断再注入恢复消息，最多重试 3 次 |\n| Ctrl+C 只关掉界面，工具和定时器照跑 | 取消信号一路传到工具，`finally` 里做完清理再退 |\n| 上下文满了直接丢掉最早的几条消息 | 压缩手段按代价从轻到重排队，全量摘要留到最后 |\n| 轮次状态存进全局变量或实例属性 | 收进一个不可变 State，每轮整体换一份 |"
+      "text": "| 常见翻车 | 正确做法 |\n|:--------:|------|\n| 循环只判断\"有没有工具调用\"，没有就退出 | 十种终止原因分开记，`completed` 与 `model_error` 走的不是同一条出口 |\n| 模型输出截断在半路，就原样重发同一份消息 | 先考虑抬高输出上限，仍截断再注入恢复消息，最多重试 3 次 |\n| Ctrl+C 只关掉界面，工具和定时器照跑 | 取消信号一路传到工具，`finally` 里做完清理再退 |\n| 上下文满了直接丢掉最早的几条消息 | 按机制的触发条件和信息代价处理，仍超预算则停止 |\n| 多个会话意外共用可变状态 | 明确状态归属，检查嵌套引用，并测试会话隔离 |"
     },
     {
       "lang": "zh",
@@ -2603,70 +2694,49 @@
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "**练习 1：追踪一次完整的工具调用流**"
+      "text": "**练习 1：看见第二次模型请求**"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "在对话主循环的以下关键位置添加日志："
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02-实战练习",
-      "kind": "list",
-      "text": "- 请求开始时（stream_request_start 事件发出后）\n- 工具调用块检测时（第一个 tool_use 块到达时）\n- 工具执行开始时（runTools 或 StreamingToolExecutor 被调用时）\n- 下一轮状态构建时（continue 之前）"
+      "text": "在仓库根目录运行 `python examples/harness/tool_roundtrip.py`。这是标准库实现的离线实验，不需要 API 密钥。先预测 `allow` 行会发起几次请求，再阅读 [实验说明](../examples/harness/tool-roundtrip.md)，检查 `model.requests[1]`：助手的调用和用户的结果是否都保留了，两个 ID 是否对应。"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "向 Claude Code 发送一个需要调用工具的请求（如\"读取当前目录的 package.json\"），观察消息如何从 API 流经工具执行，再回填到下一轮 API 调用。"
+      "text": "**练习 2：预算耗尽时发生了什么**"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "**扩展思考：** 如果连续发送三个需要工具调用的请求，观察 turn 计数如何递增。尝试在工具执行期间按 Ctrl+C，观察 `aborted_tools` 终止路径的清理逻辑。"
+      "text": "比较 `allow` 与 `limit`：两者都只执行一次工具、都预留了库存，但后者只发起一次模型请求。解释为什么 `request_limit` 不能解读为“什么都没做”，并指出结果停在哪一层、模型是否看见了它。"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "**练习 2：模拟一个 max_output_tokens 恢复**"
+      "text": "**练习 3：给循环一个不能执行的响应**"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "在测试环境中注入自定义依赖，让模型调用函数返回一条输出截断的助手消息。观察循环如何跳过首次的 yield（withheld 机制），尝试提升 token 限制，并在重试次数耗尽后 finally surface 错误。"
+      "text": "把脚本响应的停止原因设为 `max_tokens`，再把完整 `input` 对象改成半截 JSON 字符串。两种情况都应抛出 `ProtocolError`，本轮工具不执行。这个小循环没有截断恢复逻辑；若要扩展它，应先设计恢复次数、参数完整性检查与副作用记录。"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "**扩展思考：** 修改截断次数的阈值，观察 escalate 和 recovery 两条路径的切换条件。如果截断恰好发生在工具调用块内部（工具名只输出了一半），系统会如何处理？"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02-实战练习",
-      "kind": "paragraph",
-      "text": "**练习 3：理解依赖注入的价值**"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02-实战练习",
-      "kind": "paragraph",
-      "text": "思考：如果模型调用函数是直接硬编码在循环中，测试需要多少 mock 才能覆盖主循环的各种分支？对比当前依赖注入方案，评估其对测试可维护性的影响。",
+      "text": "**练习 4：替换依赖，而不改循环**",
       "block": "ch02.b-0f67253c"
     },
     {
@@ -2674,35 +2744,14 @@
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "**具体估算：** 假设主循环有 7 种 Continue 路径和 10 种终止原因。如果没有依赖注入，测试每个分支都需要：(a) 拦截模块级别的 API 调用，(b) 控制压缩函数的行为，(c) 固定 UUID 生成。估算一下 mock 样板代码的总量，然后考虑当模块结构变化时这些 mock 需要多少维护工作。"
+      "text": "`ScriptedModel` 按预先编排的顺序返回响应，并保存每次请求的副本。把第一条响应改为直接 `end_turn`，库存应保持 5。再比较“循环结束”和“预留成功”两个断言：哪个断言检查协议，哪个断言检查业务？这个区别也是集成真实模型后设计评测的起点。"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-实战练习",
       "kind": "paragraph",
-      "text": "**练习 4：上下文压缩管线实战**"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02-实战练习",
-      "kind": "paragraph",
-      "text": "向 Claude Code 发送一系列需要大量上下文的请求（如\"读取这个大文件，然后基于它生成文档，再运行测试\"），观察压缩管线是如何触发的。注意以下线索："
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02-实战练习",
-      "kind": "list",
-      "text": "- 何时触发 Snip 压缩（消息级历史裁剪）\n- 何时触发 Autocompact（对话历史正在摘要的标志）\n- 压缩后模型的推理能力是否受到影响"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch02",
-      "section": "ch02-实战练习",
-      "kind": "paragraph",
-      "text": "**最小可运行案例：** 用生成器复刻一次「工具调用—结果回填」（Python 3.12 标准库，无第三方依赖；这是教学简化模型，不是 Claude Code 源码）。把代码存成 `case.py` 后运行 `python case.py`。"
+      "text": "**最小可运行案例：** 下面用生成器演示事件顺序（Python 3.12 标准库，无第三方依赖）。它没有模型请求、调用 ID、校验或权限检查；完整消息往返见上面的随书实验。把代码存成 `case.py` 后运行 `python case.py`。"
     },
     {
       "lang": "zh",
@@ -2744,21 +2793,21 @@
       "unit": "ch02",
       "section": "ch02-关键要点",
       "kind": "list",
-      "text": "2. **预处理管线是上下文管理的核心**：Snip、Microcompact、Context Collapse、Autocompact 四层压缩策略层层递进，从轻量裁剪到全量摘要，确保 Agent 在无限对话中始终保持在 token 预算内。理解这四层管线的设计原则（从轻量到重量排列），有助于你在自己的 Agent 系统中设计上下文管理策略。"
+      "text": "2. **上下文管理有失败出口**：裁剪、缓存编辑、折叠与摘要的作用范围不同，触发条件也不同。压缩后仍超过预算，就停止请求并保留原因。"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-关键要点",
       "kind": "list",
-      "text": "3. **状态不可变，转换可追踪**：每次 continue 都构造新的 `State`，配合 `transition` 字段，循环每一次跳转都有据可查。这是函数式设计在命令式循环中的折中。在实际调试中，transition 链是追踪 Agent 行为的\"面包屑\"。"
+      "text": "3. **状态交接需要明确边界**：每轮构造新 `State` 并记录 `transition`，有助于定位转换；还要核对嵌套引用和外部副作用，不能把对象替换当成事务。"
     },
     {
       "lang": "zh",
       "unit": "ch02",
       "section": "ch02-关键要点",
       "kind": "list",
-      "text": "4. **依赖注入使测试成为可能**：`QueryDeps` 的四个依赖（callModel、microcompact、autocompact、uuid）覆盖了循环的核心副作用，测试不碰 API 也能验证状态转换逻辑。这四个依赖的选择也很有讲究：它们正好是循环中所有\"与外部世界交互\"的边界点，把它们抽象成接口，循环内部就成了纯逻辑。",
+      "text": "4. **依赖注入便于验证分支**：用可控的模型、压缩函数和 UUID 生成器替换真实依赖，能稳定复现终止与恢复路径。工具执行、日志和持久化仍可能产生其他副作用，需按实际调用链检查。",
       "block": "ch02.b-cf88cfe0"
     },
     {
@@ -2836,7 +2885,7 @@
       "unit": "ch03",
       "section": "ch03",
       "kind": "paragraph",
-      "text": "先看一次翻车：你让 Agent 读三个文件，再改其中一个。三次读取排成串行，你等了三倍时间；改文件和读文件挤进同一批，读回来的还是旧内容；你按中断，正在跑的工具停了，排在后面的照样启动。三个毛病都在同一层：工具怎么定义、怎么排队、怎么收场。"
+      "text": "假设 Agent 要读三个文件，再改其中一个。独立读取可以并行；依赖修改结果的读取则必须等写入结束。用户中断时，调度器还要停止启动后续任务，并确认运行中的任务是否退出。本章围绕这些具体问题，追踪工具从定义到执行的过程。"
     },
     {
       "lang": "zh",
@@ -2864,7 +2913,7 @@
       "unit": "ch03",
       "section": "ch03-31-工具定义协议",
       "kind": "paragraph",
-      "text": "这个协议的核心思路是“接口即架构”：严格的类型接口让编译器把权限检查、并发控制、进度报告、UI 渲染这些架构约束逐条卡住。开发者无法漏掉必需方法，漏写就会在编译阶段报错。"
+      "text": "类型接口能要求开发者提供必要字段，并检查输入、输出和进度数据的形状。但权限方法是否放得过宽、并发标记是否正确，编译器无法代为判断。这些语义需要代码审查和执行测试。"
     },
     {
       "lang": "zh",
@@ -2893,7 +2942,7 @@
       "unit": "ch03",
       "section": "ch03-核心类型tool-tools-tooldef-buildtool",
       "kind": "paragraph",
-      "text": "三个泛型参数分开写，不是随手为之：如果输入和输出类型合并成一个，工具的签名会难读得多；如果省掉进度类型，工具就没法边执行边报进度。三者分开，每个关注点各占一块类型空间，编译器能分别检查。",
+      "text": "三个泛型参数分别约束输入、输出和进度事件，便于独立检查。省略专门的进度类型并不会让进度报告变得不可能，但会失去这一层针对事件数据的静态约束。",
       "block": "ch03.tool-generics"
     },
     {
@@ -2930,7 +2979,7 @@
       "unit": "ch03",
       "section": "ch03-核心类型tool-tools-tooldef-buildtool",
       "kind": "paragraph",
-      "text": "别名机制的存在揭示了一个工程实践原则：**在公开 API 中，重命名是\"只增不减\"的操作。** 即使某个工具的名称不再准确（如从 `SearchTool` 重命名为 `GrepTool`），旧名称也必须通过别名保持可用，否则依赖旧名称的配置、脚本和用户习惯全得散架。"
+      "text": "工具改名时，可以保留旧名作为兼容别名，并测试既有配置和历史消息仍能解析。如果要移除旧名，应规定弃用窗口与迁移方式；别名不必永久累积，但删除不能默默发生。"
     },
     {
       "lang": "zh",
@@ -2959,7 +3008,7 @@
       "unit": "ch03",
       "section": "ch03-核心类型tool-tools-tooldef-buildtool",
       "kind": "quote",
-      "text": "**交叉引用：** Zod schema 的验证发生在第 4 章权限管线的第一阶段（validateInput），这是\"安全边界内嵌\"设计原则的具体体现。"
+      "text": "**交叉引用：** 第 4 章把输入校验与权限判断分开：Schema 检查结构，工具验证还可检查业务约束；两者通过后，仍需判断调用是否被授权。"
     },
     {
       "lang": "zh",
@@ -2973,7 +3022,7 @@
       "unit": "ch03",
       "section": "ch03-核心类型tool-tools-tooldef-buildtool",
       "kind": "paragraph",
-      "text": "权限相关的三个方法构成了分层的权限检查管线："
+      "text": "与执行边界有关的检查分为三个层次："
     },
     {
       "lang": "zh",
@@ -2987,7 +3036,7 @@
       "unit": "ch03",
       "section": "ch03-核心类型tool-tools-tooldef-buildtool",
       "kind": "paragraph",
-      "text": "三层分离的设计哲学是\"关注点分离\"：数据验证不关心权限策略，权限策略不关心并发调度。每层只做一件事，但三层串联起来提供了完整的防护。",
+      "text": "关注点分离在这里体现为三个不同的问题：参数是否可用、动作是否被允许、调用之间是否会冲突。通过其中一层不能推导其他层通过；校验后的对象、批准的对象和真正执行的对象也必须保持一致。",
       "block": "ch03.b-00afc370"
     },
     {
@@ -3066,7 +3115,7 @@
       "unit": "ch03",
       "section": "ch03-buildtool-工厂函数",
       "kind": "paragraph",
-      "text": "机场安检就是这个原则的现场版：默认假设所有行李都要检查（fail-closed），只有经过特殊认证的旅客（如外交官）才能走快速通道。如果反过来——默认放行，只在发现问题时才拦截（fail-open）——那么任何一个漏检都可能造成安全事故。"
+      "text": "例如，新工具没有声明并发安全时，调度器先把它单独排队。这样会牺牲一些吞吐，却不会仅因开发者漏填字段就把它并入并发批次。这个默认值只约束调度，不代表工具已经通过权限审查。"
     },
     {
       "lang": "zh",
@@ -3130,7 +3179,7 @@
       "unit": "ch03",
       "section": "ch03-getallbasetools-完整工具清单",
       "kind": "quote",
-      "text": "**设计洞察：** 注意\"并发安全\"列：超过一半的工具标记为并发不安全。这反映了一个工程现实：在 Agent 系统中，大多数操作都有副作用（修改文件、执行命令、更改状态），真正可以安全并行执行的操作（纯读取、纯搜索）是少数。并发分区算法（3.4 节）的核心挑战正是在这个约束下最大化并行度。"
+      "text": "**读表方法：** 这里是按类别选出的工具表，不能据此估算所有调用中有多少可并行。并发标记是调度器消费的元数据；某次读取是否依赖前一次写入、是否争用缓存或配额，还需要结合具体任务判断。"
     },
     {
       "lang": "zh",
@@ -3145,7 +3194,7 @@
       "unit": "ch03",
       "section": "ch03-死代码消除在工具注册中的应用",
       "kind": "paragraph",
-      "text": "Claude Code 的工具注册大量依赖条件导入，在编译期就消掉死代码。当特定条件不满足时，对应工具的整个模块就进不了最终构建。功能开关控制的工具也是如此。",
+      "text": "死代码消除依赖编译期可判断的条件；工具注册还可能受运行期条件控制。构建器能够静态求值、且不存在其他可达引用时，未启用分支才可能被消除；运行时返回 `false` 只说明工具未注册，不能证明模块没有进入产物。",
       "block": "ch03.b-cfe9eded"
     },
     {
@@ -3153,7 +3202,7 @@
       "unit": "ch03",
       "section": "ch03-死代码消除在工具注册中的应用",
       "kind": "paragraph",
-      "text": "功能开关来自构建工具链，在编译时由 bundler 评估。开关一关，tree-shaking 就把对应工具的实现代码整段删掉。外部构建（面向第三方用户）里就没有内部工具的代码。",
+      "text": "功能开关不必然触发 tree-shaking。核对具体工具是否被排除，应查看固定版本的构建配置与输出文件。需要区分“未向模型暴露”“运行时禁用”和“构建中不存在”，三者的范围不同。",
       "block": "ch03.b-b5c7ce30"
     },
     {
@@ -3161,7 +3210,7 @@
       "unit": "ch03",
       "section": "ch03-死代码消除在工具注册中的应用",
       "kind": "paragraph",
-      "text": "这个设计的意义首先落在安全上：把内部工具（如 REPL 工具、调试工具）放进外部构建，哪怕谁都调不到，也可能泄露内部架构信息。死代码消除从源头上消除了这种信息泄漏的风险。"
+      "text": "减少未使用模块可以缩小产物和暴露面，但不能替代运行时鉴权。即便客户端没有某个工具，服务端接口仍须独立检查权限。"
     },
     {
       "lang": "zh",
@@ -3248,7 +3297,7 @@
       "unit": "ch03",
       "section": "ch03-工具过滤管线",
       "kind": "quote",
-      "text": "**交叉引用：** 模式过滤和拒绝规则过滤与第 4 章的权限管线紧密相关。工具过滤是权限系统的第一道防线（工具可见性过滤），确保模型甚至无法\"看到\"它不应该使用的工具。"
+      "text": "**交叉引用：** 第 4 章继续讨论执行时鉴权。过滤工具列表能减少模型可见的能力，但来自旧消息、外部客户端或伪造输入的调用仍须在执行入口检查。"
     },
     {
       "lang": "zh",
@@ -3290,14 +3339,14 @@
       "unit": "ch03",
       "section": "ch03-bashtool命令执行的瑞士军刀",
       "kind": "fence",
-      "text": "flowchart LR\n    bt[\"BashTool\"] --> err[\"错误传播<br/>一条命令失败<br/>同批并行的 Bash 调用全部取消\"]\n    bt --> cut[\"中断行为<br/>由工具自己定义<br/>立即停止，或阻塞到结束\"]\n    bt --> sem[\"语义分析<br/>先判断命令是搜索还是读取<br/>再决定界面怎么折叠\"]\n    bt --> box[\"沙盒集成<br/>bypass 权限模式下<br/>仍能限制文件系统访问\"]\n\n    classDef core fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    classDef leaf fill:#fff3cd,stroke:#f39c12,color:#664d03\n    class bt core\n    class err,cut,sem,box leaf"
+      "text": "flowchart LR\n    bt[\"BashTool\"] --> err[\"错误传播<br/>核对失败类别<br/>按策略取消相关任务\"]\n    bt --> cut[\"中断行为<br/>请求取消后<br/>确认退出与副作用\"]\n    bt --> sem[\"语义分析<br/>先判断命令是搜索还是读取<br/>再决定界面怎么折叠\"]\n    bt --> box[\"沙盒集成<br/>bypass 权限模式下<br/>仍能限制文件系统访问\"]\n\n    classDef core fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    classDef leaf fill:#fff3cd,stroke:#f39c12,color:#664d03\n    class bt core\n    class err,cut,sem,box leaf"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-bashtool命令执行的瑞士军刀",
       "kind": "list",
-      "text": "- **错误传播**：当 BashTool 执行失败时，会取消所有并行的 Bash 工具调用。这是因为 Bash 命令之间往往存在隐式依赖链（如 `mkdir` 失败后后续命令无意义）。这一条按\"快速失败\"办：与其让后续命令在一个已损坏的环境里继续跑、生出更多错误，不如立即停掉整个批次。",
+      "text": "- **错误传播**：执行器可以在一条命令失败后请求取消同组调用。这种快速失败策略不能证明所有 Bash 错误都意味着环境损坏。设计自己的执行器时，应区分输入错误、业务失败和共享基础设施故障，再决定取消哪些任务。",
       "block": "ch03.b-61c799a2"
     },
     {
@@ -3305,7 +3354,7 @@
       "unit": "ch03",
       "section": "ch03-bashtool命令执行的瑞士军刀",
       "kind": "list",
-      "text": "- **中断行为**：BashTool 可以自定义用户中断时的行为。某些长时间运行的命令（如测试套件）可能选择阻塞而非取消。这个设计分得清两种打断：中断一个正在运行的 `npm install` 应该立即停止（用户改了主意），但中断一个测试套件可能只是用户想看当前进度（测试完成后结果仍然有价值）。"
+      "text": "- **中断行为**：工具可以定义中断时的处理方式。需要检查取消信号是否传到子进程、是否等待退出，以及未完成的写入如何报告；不能从“这是测试”或“这是安装”直接推导立即停止还是继续运行。"
     },
     {
       "lang": "zh",
@@ -3333,28 +3382,28 @@
       "unit": "ch03",
       "section": "ch03-文件三件套filereadtool-fileedittool-filewritetool",
       "kind": "paragraph",
-      "text": "这三个工具构成了 Claude Code 文件操作的完整能力集。它们的分工反映了经典数据库操作的 CRUD 模式（Create/Read/Update），只是缺少了 Delete。这是有意为之的安全决策：\"删除文件\"是不可逆操作，通常走 BashTool 的 `rm` 命令，这会触发更严格的权限检查。"
+      "text": "这三个工具分别处理读取、片段替换和整文件写入。删除通常借助 Bash 等其他入口完成；这里的接口划分本身不能证明删除一定经过更严格的权限检查，仍要检查实际规则与执行路径。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-文件三件套filereadtool-fileedittool-filewritetool",
       "kind": "paragraph",
-      "text": "**FileReadTool** 负责读取文件内容。它维护了文件状态缓存，用于追踪哪些文件已经读过，避免重复注入内存附件。缓存是这里的关键：同一文件在多个轮次里反复读取时，只有第一次触发真实 I/O，之后都走缓存。"
+      "text": "**FileReadTool** 负责读取文件内容，并维护读取记录等状态。缓存能帮助判断哪些内容曾进入上下文，但“读过”不等于“之后永远不用再读”。分析缓存时，应查清命中条件、文件变化检测和失效路径。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-文件三件套filereadtool-fileedittool-filewritetool",
       "kind": "paragraph",
-      "text": "**FileEditTool** 负责精确编辑文件。它使用 `old_string -> new_string` 的精确替换模式，而非行号范围，确保编辑操作在文件变化时仍然正确。这个选择的影响如下："
+      "text": "**FileEditTool** 按 `old_string -> new_string` 替换内容。按内容定位可以避免单纯依赖行号，但仍要处理目标不唯一、内容已改变和读取后再次被修改的情况。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-文件三件套filereadtool-fileedittool-filewritetool",
       "kind": "list",
-      "text": "- **为什么不用行号？** 行号是脆弱的：如果在读取和编辑之间，另一个工具（或用户）动了文件，行号可能已经偏移，编辑就落到错误的位置。\n- **为什么用精确字符串匹配？** 字符串匹配是幂等的：只要目标片段还在文件里，编辑就能正确定位。即使文件改了一部分，只要目标片段没动，编辑就是安全的。",
+      "text": "- **为什么不用行号？** 行号是脆弱的：如果在读取和编辑之间，另一个工具（或用户）动了文件，行号可能已经偏移，编辑就落到错误的位置。\n- **为什么用精确字符串匹配？** 当行号移动而目标片段仍唯一存在时，编辑仍能找到位置。它不天然幂等：第一次替换后旧片段可能已消失，再执行一次可能报错；若旧片段还出现在别处，也可能改到另一处。",
       "block": "ch03.b-b075e65d"
     },
     {
@@ -3370,7 +3419,7 @@
       "unit": "ch03",
       "section": "ch03-文件三件套filereadtool-fileedittool-filewritetool",
       "kind": "paragraph",
-      "text": "**FileWriteTool** 负责创建或完全覆写文件。这是最\"重\"的文件操作，权限检查最为严格。FileWriteTool 与 FileEditTool 的区别在于作用范围：Edit 只修改文件中的特定片段，Write 可以完全覆盖文件内容。因此，Write 的权限检查标准更高。"
+      "text": "**FileWriteTool** 负责创建或完全覆写文件。与片段替换相比，它影响的范围更大，因此审核时应展示完整差异并核对目标版本。实际允许与否取决于权限模式、路径规则和上下文，不能概括成 Write 永远比 Edit 检查更严。"
     },
     {
       "lang": "zh",
@@ -3384,14 +3433,14 @@
       "unit": "ch03",
       "section": "ch03-文件三件套filereadtool-fileedittool-filewritetool",
       "kind": "fence",
-      "text": "flowchart LR\n    t0[\"文件三件套<br/>Create / Read / Update<br/>独缺 Delete\"] --> rd[\"FileReadTool<br/>记住哪些文件读过<br/>重复读取直接命中缓存\"]\n    t0 --> ed[\"FileEditTool<br/>old_string → new_string<br/>按内容定位，不怕行号偏移\"]\n    t0 --> wr[\"FileWriteTool<br/>整文件覆写<br/>权限检查最严\"]\n    t0 -.-> rm[\"删除不在三件套里<br/>改走 BashTool 的 rm\"]\n\n    classDef trio fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    classDef light fill:#f0fdf4,stroke:#22c55e,color:#166534\n    classDef heavy fill:#fef2f2,stroke:#ef4444,color:#991b1b\n    class t0 trio\n    class rd,ed light\n    class wr,rm heavy"
+      "text": "flowchart LR\n    t0[\"文件三件套<br/>Create / Read / Update<br/>独缺 Delete\"] --> rd[\"FileReadTool<br/>记住哪些文件读过<br/>核对读取记录与失效条件\"]\n    t0 --> ed[\"FileEditTool<br/>old_string → new_string<br/>按内容定位，不怕行号偏移\"]\n    t0 --> wr[\"FileWriteTool<br/>整文件覆写<br/>核对路径、权限与版本\"]\n    t0 -.-> rm[\"删除不在三件套里<br/>改走 BashTool 的 rm\"]\n\n    classDef trio fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    classDef light fill:#f0fdf4,stroke:#22c55e,color:#166534\n    classDef heavy fill:#fef2f2,stroke:#ef4444,color:#991b1b\n    class t0 trio\n    class rd,ed light\n    class wr,rm heavy"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-文件三件套filereadtool-fileedittool-filewritetool",
       "kind": "paragraph",
-      "text": "工具设计按最小权限来：能用 Edit 就别用 Write，能用 Read 就别用 Bash。这一条安全和效率两头占——精确的 Edit 比 Write 整个文件快，也更不容易出错。",
+      "text": "按最小权限原则，选择任务所需范围内的工具：改一个片段时优先使用可检查的局部编辑；只读文件时使用专门的读取接口。这样更容易描述权限和审核差异，但不保证每次都比其他接口更快。",
       "block": "ch03.b-275ecc1e"
     },
     {
@@ -3529,7 +3578,7 @@
       "unit": "ch03",
       "section": "ch03-runtools-函数与并发分区",
       "kind": "paragraph",
-      "text": "想象一条工厂流水线：有些工序独立（如同时检查多个零件），可以并行；有些必须按顺序（先组装再测试），不能跳跃。并发分区算法就是这条线的调度员，自动认出哪几道能并行、哪几道必须串行。下面的四格胶片把它跑了一遍：调用排成队、按安全性切成两批、安全的那批同时开工、结果按请求顺序报号。"
+      "text": "调度器按工具声明的并发属性分批，不会自动推导业务依赖。如果声明错误，或两个“只读”调用共享可变缓存，分批算法仍可能得到不合适的安排。多个并行读取也不构成同一时刻的快照。下面的图展示调用如何入队、分批、执行和交付。"
     },
     {
       "lang": "zh",
@@ -3571,7 +3620,7 @@
       "unit": "ch03",
       "section": "ch03-runtools-函数与并发分区",
       "kind": "quote",
-      "text": "**设计洞察：** 为什么 Read(c.ts) 不能和 Bash(ls) 放在同一个批次？因为 Bash 命令可能有副作用：它可能创建新文件、修改文件内容或改变目录结构。如果在 Bash 执行的同时读取文件，Read 可能读到执行前的旧数据或执行后的新数据，导致不可预测的行为。串行执行让 Read(c.ts) 看到的是 Bash(ls) 跑完之后的确定状态。"
+      "text": "**读例子的前提：** 这里假设 Bash 被保守标记为非并发安全，所以即使具体命令是 `ls`，调度器仍单独安排它。这不表示 `ls` 必然修改文件。批次之间的等待只建立本调度器的先后关系，不能阻止其他进程同时修改 `c.ts`。"
     },
     {
       "lang": "zh",
@@ -3585,7 +3634,7 @@
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
       "kind": "paragraph",
-      "text": "`StreamingToolExecutor` 是 `runTools` 的增强版本，它不等待模型响应完全结束就开始执行工具，而是在流式接收到工具调用块时就立即启动执行。",
+      "text": "`StreamingToolExecutor` 可以在完整模型响应到齐前启动已就绪的工具。这里的“就绪”包括：调用块完整、参数可解析、校验与权限检查通过、并发条件满足。SDK 的 `input_json_delta.partial_json` 只是片段，不能直接作为可执行参数。参见 [SDK v0.75.0 的增量类型](https://github.com/anthropics/anthropic-sdk-python/blob/2eb941512885bdea844cb46e3f93b60ffa51973b/src/anthropic/types/input_json_delta.py)。",
       "block": "ch03.b-0d31e19e"
     },
     {
@@ -3593,28 +3642,42 @@
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
       "kind": "paragraph",
-      "text": "收益可以算出来。假设模型在一个响应中请求了五个工具调用，每个工具执行需要 1 秒。传统模式下，模型生成完整响应需要 2 秒（流式输出时间），然后批量执行工具需要 5 秒，总计 7 秒。流式执行模式下，第一个工具在模型输出开始后约 0.4 秒（生成第一个 tool_use 块的时间）就开始执行，后续工具陆续启动，总计约 3 秒——速度提升超过 50%。"
+      "text": "先把比较条件固定，再谈快了多少。下面是一个手算示例：五个工具互不依赖，并发上限为 5，每个执行 1 秒；完整参数依次在 0.4、0.8、1.2、1.6、2.0 秒到齐，模型响应在 2.0 秒结束。忽略调度与鉴权开销。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-streamingtoolexecutor-流式执行",
+      "kind": "table",
+      "text": "| 调用 | 参数完整时刻 | 流式启动后的完成时刻 | 等响应结束再并发执行 |\n| --- | --- | --- | --- |\n| A | 0.4 秒 | 1.4 秒 | 3.0 秒 |\n| B | 0.8 秒 | 1.8 秒 | 3.0 秒 |\n| C | 1.2 秒 | 2.2 秒 | 3.0 秒 |\n| D | 1.6 秒 | 2.6 秒 | 3.0 秒 |\n| E | 2.0 秒 | 3.0 秒 | 3.0 秒 |"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
       "kind": "paragraph",
-      "text": "每个进入追踪的工具拥有四阶段状态机："
+      "text": "在这些假设下，首个可交付结果从 3.0 秒提前到 1.4 秒，全部完成仍是 3.0 秒。总时长由最后一条路径决定；若耗时最长的工具较早就绪，流式启动才可能缩短这条路径。串行工具、并发限额、权限等待与结果排序还会改变时间线。因此，报告性能时至少分别记录首个结果时间和整批完成时间，不把串行批处理与并发流式执行混为同一项优化。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
-      "kind": "fence",
-      "text": "stateDiagram-v2\n    [*] --> queued : 工具入队\n    queued --> executing : 执行条件满足\n    executing --> completed : 执行完成\n    completed --> yielded : 顺序轮到输出\n    yielded --> [*] : 生命周期结束\n\n    note_right of queued : 等待执行条件满足\n    note_right of executing : 检查并发条件<br/>无工具在执行或全部并发安全时启动\n    note_right of completed : 等待顺序轮到输出\n    note_right of yielded : 结果已产出"
+      "kind": "paragraph",
+      "text": "每个进入追踪的工具经历四个阶段。特别要分清“执行完成”和“结果已经交给上层”：前者只说明结果已收集，后者才说明接收方拿到了它。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
-      "kind": "list",
-      "text": "- **queued**：工具已入队，等待执行条件满足。\n- **executing**：正在执行。执行前会检查并发条件：只有当没有工具在执行，或所有执行中的工具都是并发安全时，才允许开始执行。\n- **completed**：执行完成，结果已收集。但尚未 yield 给上层（需要维持顺序）。\n- **yielded**：结果已产出，工具生命周期结束。"
+      "kind": "table",
+      "text": "| 阶段与状态名 | 当前状态与后续条件 |\n| --- | --- |\n| 排队<br/>`queued` | 调用已入队，尚未启动。参数与授权有效，且自身、在途调用满足并发条件并有剩余容量时，才进入执行。 |\n| 执行<br/>`executing` | 工具已启动，可持续报告进度。执行完成或失败后，形成输出或错误。 |\n| 完成<br/>`completed` | 已保存结果，等待调度器规定的交付位置。此时上层可能还未收到结果。 |\n| 已交付<br/>`yielded` | 结果已交给上层消费者，本次调用的交付流程结束。 |"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-streamingtoolexecutor-流式执行",
+      "kind": "paragraph",
+      "text": "例如 B 先执行完，但执行器要求按 A、B 的顺序交付，那么 B 仍停在 `completed`，直到 A 的结果先交出。这个等待不会改变 B 已发生的副作用，也不等于 B 尚未执行。"
     },
     {
       "lang": "zh",
@@ -3628,7 +3691,7 @@
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
       "kind": "list",
-      "text": "1. **顺序保证**：即使在流式执行中工具可以并行完成，结果的 yield 仍然保持与请求相同的顺序。结果收集函数在遍历工具列表时，遇到未完成的非安全工具就会停止，确保顺序约束始终成立。工具尽管并行跑，结果仍按请求顺序交出，上层处理逻辑因此简单。",
+      "text": "1. **顺序保证**：执行完成顺序、进度显示顺序和最终结果交付顺序是三件事。执行器可按请求顺序交付结果，代价是后完成的前序任务可能挡住已完成的后序结果。客户端工具协议通过 `tool_use_id` 关联调用与结果，不能把这种调度选择误读为所有 API 都按完成顺序匹配。",
       "block": "ch03.b-4e9dde41"
     },
     {
@@ -3636,28 +3699,28 @@
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
       "kind": "list",
-      "text": "2. **错误传播**：BashTool 执行失败会取消所有并行兄弟工具。非 Bash 工具的错误不会传播，因为读取和搜索操作通常彼此独立。这个区分很重要：Bash 命令的失败通常意味着环境出了问题（如磁盘满了、网络断了），此时继续执行其他命令很可能也会失败。而文件读取或搜索操作的失败通常是局部的（如文件不存在、模式不匹配），不影响其他操作。"
+      "text": "2. **错误传播**：是否取消同组任务取决于执行器的策略和任务依赖。Bash 返回非零可能只是一次业务失败，文件读取失败也可能来自整个磁盘不可用。工具类别可以提供默认策略，不能代替错误分类。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
       "kind": "list",
-      "text": "3. **进度即时产出**：工具执行中的进度消息绕过顺序约束，立即 yield 给上层。UI 能实时显示工具执行进度，不必等前面的工具完成。顺序上的取舍按消息性质分开：进度消息是\"提示性\"的，不需要严格的顺序保证；结果消息是\"事实性\"的，必须保持顺序。"
+      "text": "3. **进度即时产出**：进度消息可以先于最终结果显示，也可能在不同工具之间交错。两类消息都需要携带调用身份；界面不要靠屏幕上出现的先后来猜测归属。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
       "kind": "list",
-      "text": "4. **丢弃机制**：当流式回退发生时（模型切换到 fallback 模型），标记所有待执行和执行中的工具为废弃，避免过时的结果泄漏。这相当于一个\"紧急刹车\"：当模型决定改变策略时，旧策略下发出的工具调用结果，全都该丢掉。"
+      "text": "4. **丢弃机制**：回退时可以废弃旧响应的展示与待执行任务，并请求取消在途工具。但丢弃内存结果不会撤销已写入的文件或已提交的业务动作。重试前应核对执行记录；如何处理“已提交但回执丢失”，见第 15 章的故障恢复实验。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-streamingtoolexecutor-流式执行",
       "kind": "list",
-      "text": "5. **信号传播**：每个工具执行使用独立的子取消控制器，形成层级化的取消信号链。兄弟工具的错误或用户的 Ctrl+C 都会通过信号传播到正确的工具。这种层级化的信号传播确保了取消操作的精确性——取消一个工具不会意外影响不相关的其他工具。"
+      "text": "5. **信号传播**：子取消控制器可以表达任务归属，区分取消整轮与取消某个工具。仍须检查控制器的父子关系、取消处理器和清理路径，确认无关任务没有被意外连带取消。"
     },
     {
       "lang": "zh",
@@ -3707,14 +3770,14 @@
       "unit": "ch03",
       "section": "ch03-工具状态机在对话主循环中的集成",
       "kind": "list",
-      "text": "1. **流式执行路径**：当流式工具执行功能启用时，创建 StreamingToolExecutor。在流式接收工具调用块时，立即将工具加入执行队列，同时检查是否有已完成的结果可以立即 yield。这就是\"边接收边执行\"的流水线。"
+      "text": "1. **流式执行路径**：启用后，完整且通过检查的调用进入执行队列；调度器在满足并发条件时启动它，并逐步交出结果。后续模型内容可以同时继续到达。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-工具状态机在对话主循环中的集成",
       "kind": "list",
-      "text": "2. **批量执行路径**：当流式执行不可用时，使用传统的批量执行函数在模型响应完全结束后批量执行所有工具。这是流式执行的后备方案，保证了在流式功能关掉或出问题时系统仍然可以正常工作。"
+      "text": "2. **批量执行路径**：在完整响应到达后再分批执行工具，便于先做响应级检查。它可以作为流式执行的后备路径；若此前已有工具产生副作用，切换时仍须核对记录，避免重复执行。"
     },
     {
       "lang": "zh",
@@ -3749,35 +3812,28 @@
       "unit": "ch03",
       "section": "ch03-实战练习",
       "kind": "paragraph",
-      "text": "**练习 1：实现一个自定义工具**"
+      "text": "**练习 1：把工具契约落实到一个调用**"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-实战练习",
       "kind": "paragraph",
-      "text": "使用 `buildTool` 工厂函数创建一个简单的工具。要求："
-    },
-    {
-      "lang": "zh",
-      "unit": "ch03",
-      "section": "ch03-实战练习",
-      "kind": "list",
-      "text": "- 定义 Zod schema，包含一个 `path` 字段（字符串类型）\n- 实现 `call` 方法，返回指定路径的文件信息\n- 正确标记 `isReadOnly` 和 `isConcurrencySafe`\n- 实现 `renderToolUseMessage` 和 `renderToolResultMessage`"
+      "text": "打开随书 [工具往返实验](../examples/harness/tool-roundtrip.md)。`Inventory` 提供查询 `stock` 和预留 `reserve` 两个工具，`dispatch()` 依次负责查找、校验、策略判断和执行。先比较 `invalid` 与 `deny` 的输出：两者执行次数都为 0，但错误原因应不同。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-实战练习",
       "kind": "paragraph",
-      "text": "对比你的实现与 FileReadTool 的差异，理解 `buildTool` 默认值的作用。"
+      "text": "再把 `quantity` 设为 `true`、字符串 `\"2\"`、0，或增加未定义的 `admin` 字段，确认都在权限判断之前拒绝。Python 的 `bool` 是 `int` 的子类，这也是示例使用 `type(quantity) is int` 而非宽泛整数判断的原因。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-实战练习",
       "kind": "paragraph",
-      "text": "**思考题：** 你的自定义工具的 `isConcurrencySafe` 应该标记为 true 还是 false？如果标记错误（只读工具标记为 false，或写入工具标记为 true），分别会导致什么问题？"
+      "text": "**进阶：** 在同一响应里依次查询库存、预留两本、再次查询。当前实验按顺序执行，应得到 5、预留成功、3。若改成并发，这个结果还能保证吗？先写清数据依赖，再决定是否应加入 `isConcurrencySafe` 之类的标记。"
     },
     {
       "lang": "zh",
@@ -3812,7 +3868,7 @@
       "unit": "ch03",
       "section": "ch03-实战练习",
       "kind": "paragraph",
-      "text": "**详细分析：** 画出每个工具的安全标记，然后逐步模拟分区算法的决策过程。最终答案应该是："
+      "text": "**详细分析：** 画出每个工具的安全标记，然后逐步模拟分区算法的决策过程。在本节给定的并发标记下，批次为："
     },
     {
       "lang": "zh",
@@ -3840,7 +3896,7 @@
       "unit": "ch03",
       "section": "ch03-实战练习",
       "kind": "paragraph",
-      "text": "**扩展观察：** 在工具执行期间按 Ctrl+C，观察取消信号如何从用户传播到各个工具。注意层级化的取消控制器如何确保取消只落在正在执行的工具上，而已经 completed 的工具结果不受影响。"
+      "text": "**扩展观察：** 在工具执行期间按 Ctrl+C，记录哪些任务已完成、哪些收到取消、哪些尚未启动。再核对实际副作用；收到取消请求并不代表该任务从未执行。"
     },
     {
       "lang": "zh",
@@ -3917,14 +3973,14 @@
       "unit": "ch03",
       "section": "ch03-关键要点",
       "kind": "list",
-      "text": "2. **死代码消除保障构建安全**：环境变量和功能开关决定构建时导入哪些模块，内部工具就进不了外部构建。这是 Agent 系统在多租户环境下的重要工程实践。结合第 1 章的\"渐进式能力扩展\"原则，死代码消除让不同产品形态能共享同一份代码库。"
+      "text": "2. **区分构建排除与运行时禁用**：静态条件和可达性决定模块能否被消除，输出产物需要验证。工具列表过滤与服务端授权另有职责。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-关键要点",
       "kind": "list",
-      "text": "3. **并发分区是性能的关键**：`isConcurrencySafe` 的判断决定了工具能否并行执行。正确标记只读工具为并发安全，可以让 Agent 在单轮中同时执行多个搜索/读取操作，大幅减少响应时间。但标错的代价是数据竞争和不可预测的行为，值得谨慎权衡。",
+      "text": "3. **并发属性需要证据**：核对调用之间的读写依赖、共享状态和资源上限，再设置并发标记。只读不保证快照一致，也不保证没有资源争用。",
       "block": "ch03.b-86ccfc32"
     },
     {
@@ -3932,7 +3988,7 @@
       "unit": "ch03",
       "section": "ch03-关键要点",
       "kind": "list",
-      "text": "4. **StreamingToolExecutor 是零等待的工具调度器**：在模型还在生成 tool_use 块时就开始执行工具，靠四阶段状态机和顺序保证，工具并行跑，顺序一点不乱。它是\"异步流式优先\"这条设计原则落到工具系统上的样子。",
+      "text": "4. **流式启动需要完整参数**：四阶段状态机区分排队、执行、完成与交付。提前启动可能改善首个结果时间；总时长是否减少，要在相同并发与依赖条件下测量。",
       "block": "ch03.b-8108b397"
     },
     {
@@ -3997,7 +4053,7 @@
       "unit": "ch04",
       "section": "ch04",
       "kind": "paragraph",
-      "text": "先设想一通会在凌晨打来的电话。你对 Agent 说\"把构建产物清掉重来\"，它敲下 `rm -rf`，路径里的变量没展开，目录没了。你追问它怎么直接执行了，它确实弹过确认——上一周你的同事在那里选了\"全部允许\"。出事的原因不是模型胆大，是这一层没留关卡：谁能干活、干到什么程度、谁批的，都没记下来。"
+      "text": "用户要求“清理构建产物”，工具提出删除一个目录。运行时至少要确认三件事：目标路径是否明确且落在预期范围内，这次操作是否获得授权，执行时的目标是否仍与审批时一致。上周对另一个目录的允许，不能仅凭“都是清理”就推导为这次调用的权限。"
     },
     {
       "lang": "zh",
@@ -4012,7 +4068,7 @@
       "unit": "ch04",
       "section": "ch04",
       "kind": "paragraph",
-      "text": "用一个物理世界的类比来理解权限管线：一座现代化办公大楼的门禁系统在入口设了保安（单一检查点），但不同区域还各有不同级别的安全检查：大堂只需刷卡，会议室需要预约确认，服务器机房需要指纹验证加双人授权。每一层安全检查都是独立的，即使某一层失守，下一层仍然挡得住未授权的访问。Claude Code 的权限管线正是纵深防御思想在软件系统中的体现。",
+      "text": "权限管线把输入错误、规则拒绝和等待审批分开记录，便于定位一次调用为什么被拦下。但这些层不必互相独立：它们可能读取同一份配置，也可能共享路径解析逻辑。某层出错时，不能假设下一层一定能够补救。",
       "block": "ch04.b-88da0e24"
     },
     {
@@ -4035,21 +4091,28 @@
       "unit": "ch04",
       "section": "ch04-41-权限管线的四个阶段",
       "kind": "paragraph",
-      "text": "这四个阶段可以用一张流程图来直观展示："
+      "text": "下面按职责画出教学流程，用于检查自己的执行器；它不逐语句复刻某一版本的内部调用顺序。图中的“执行前复核”强调批准对象与执行对象一致，后面的架构分析再分别讨论各阶段的短路条件。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-41-权限管线的四个阶段",
       "kind": "fence",
-      "text": "flowchart TD\n    request[\"工具调用请求\"]\n\n    phase1[\"阶段一：validateInput<br/>Zod Schema 验证\"]\n    phase1_fail[\"失败 → ask（优雅降级为用户确认）\"]\n\n    phase2[\"阶段二：规则匹配<br/>deny > ask > allow 优先级铁律\"]\n    phase2_deny[\"deny → 拒绝（不可覆盖）\"]\n    phase2_ask[\"ask → 进入阶段四\"]\n    phase2_allow[\"allow → 放行\"]\n\n    phase3[\"阶段三：checkPermissions<br/>工具特定的上下文评估\"]\n    phase3_deny[\"deny → 拒绝\"]\n    phase3_ask[\"ask → 进入阶段四\"]\n    phase3_allow[\"allow → 放行\"]\n    phase3_pass[\"passthrough → 进入阶段四\"]\n\n    phase4[\"阶段四：交互式提示<br/>Hook → 分类器 → 用户<br/>多决策者竞争\"]\n    phase4_hook[\"hook 决策 → allow/deny\"]\n    phase4_classifier[\"classifier → allow/deny\"]\n    phase4_user[\"user → allow/deny/allow-once\"]\n\n    request --> phase1\n    phase1 -->|\"失败\"| phase1_fail\n    phase1 -->|\"通过\"| phase2\n\n    phase2 -->|\"deny\"| phase2_deny\n    phase2 -->|\"ask\"| phase2_ask\n    phase2 -->|\"allow\"| phase2_allow\n    phase2 -->|\"无匹配规则\"| phase3\n\n    phase3 -->|\"deny\"| phase3_deny\n    phase3 -->|\"ask\"| phase3_ask\n    phase3 -->|\"allow\"| phase3_allow\n    phase3 -->|\"passthrough\"| phase3_pass\n\n    phase2_ask --> phase4\n    phase3_ask --> phase4\n    phase3_pass --> phase4\n\n    phase4 --> phase4_hook\n    phase4 --> phase4_classifier\n    phase4 --> phase4_user\n\n    classDef phase fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    classDef allow fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#166534\n    classDef deny fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    classDef ask fill:#fef9f0,stroke:#f59e0b,stroke-width:2px,color:#92400e\n    class request,phase1,phase2,phase3,phase4 phase\n    class phase1_fail,phase2_ask,phase3_ask,phase3_pass ask\n    class phase2_deny,phase3_deny deny\n    class phase2_allow,phase3_allow,phase4_hook,phase4_classifier,phase4_user allow"
+      "text": "flowchart TD\n    request[\"工具调用\"] --> valid{\"① 参数有效？\"}\n    valid -->|否| invalid[\"返回参数错误\"]\n    valid -->|是| policy[\"② 匹配规则<br/>未决 → ③ 评估\"]\n    policy --> verdict{\"权限结果\"}\n    verdict -->|deny| denied[\"不执行\"]\n    verdict -->|ask| approval[\"④ 请求授权\"]\n    verdict -->|allow| execute[\"复核后执行\"]\n    approval -->|未授权| denied\n    approval -->|允许| execute\n    classDef check fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    classDef reject fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    class request,policy,approval,execute check\n    class invalid,denied reject"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-41-权限管线的四个阶段",
       "kind": "paragraph",
-      "text": "这四个阶段分别是：validateInput（输入验证）、hasPermissionsToUseTool（规则匹配）、checkPermissions（上下文评估）和交互式提示（用户确认）。它们共同构成了从\"数据合法性\"到\"人类授权\"的完整防线。"
+      "text": "执行前复核没有通过时，应返回错误或重新请求授权，不能继续执行。图中“未授权”包括明确拒绝，以及当前运行模式下无人能够确认的请求。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch04",
+      "section": "ch04-41-权限管线的四个阶段",
+      "kind": "paragraph",
+      "text": "四个职责分别对应输入验证、规则匹配、工具上下文评估和授权确认。并不是每次调用都经过全部阶段；尤其要区分“规则尚未决定”和“参数根本不可执行”。"
     },
     {
       "lang": "zh",
@@ -4063,21 +4126,21 @@
       "unit": "ch04",
       "section": "ch04-411-阶段一validateinput----zod-schema-验证",
       "kind": "paragraph",
-      "text": "权限管线的第一道关卡校验的是输入数据的合法性，权限判定排在后面。在权限检查函数中，工具的输入会先经过 Zod Schema 解析，使用严格的结构验证。如果输入不符合 Schema 定义（例如 Bash 工具缺少必需的 `command` 字段），解析会抛异常，管线当场拒掉这次工具调用。这种设计将\"数据不合法\"与\"权限不足\"区分开来：前者是编程错误，后者是策略决策。"
+      "text": "输入校验回答“这个调用是否有足够且有效的数据”。例如 Bash 缺少 `command`，或库存预留的 `quantity` 不是正整数，调用就不能进入执行。Schema 检查结构，工具自己的验证还可以检查业务约束；权限判断则回答“这个主体能否对这个对象做这件事”。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-411-阶段一validateinput----zod-schema-验证",
       "kind": "paragraph",
-      "text": "解析失败时 `toolPermissionResult` 保持默认的 `passthrough` 状态，随后转成 `ask` 行为：数据验证失败，系统也降级为请求用户确认，而不是直接崩溃。"
+      "text": "权限辅助函数在解析失败时返回 `passthrough` 或进入 `ask`，也不能据此推导“用户点允许即可执行无效参数”。要继续追踪执行入口是否完成校验。授权结果不会补齐缺失字段，也不会把半截 JSON 变成完整调用。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-411-阶段一validateinput----zod-schema-验证",
       "kind": "paragraph",
-      "text": "这个设计选择背后的原则只有一句：**在安全系统中，错误处理应该是\"安全的\"而非\"正确的\"。** 直接崩溃虽然暴露了问题，但在 Agent 运行时可能导致整个会话中断。优雅降级为用户确认是一种更安全的错误处理策略：它让用户有机会决定是否继续，而不是让系统替用户做决定。",
+      "text": "随书实验采用明确的边界：无效输入返回 `invalid_input`，不调用权限策略；合法输入才进入 `allow / ask / deny` 判断。用户修改参数后，应把修改后的输入重新校验、重新判定权限，不能沿用旧对象的批准结果。",
       "block": "ch04.b-9d20b03d"
     },
     {
@@ -4113,21 +4176,21 @@
       "unit": "ch04",
       "section": "ch04-412-阶段二haspermissionstousetool----规则匹配",
       "kind": "paragraph",
-      "text": "八种规则来源按\"就近原则\"排优先级：会话级规则（最近设置的）优先于命令行参数，命令行参数优先于项目配置，项目配置优先于全局用户配置。越具体、越近期的规则排得越靠前，覆盖掉更一般、更早期的规则。"
+      "text": "来源标签用于解释规则从哪里来；它们不等于“最近设置的 allow 可以覆盖所有 deny”。配置值的合并优先级与权限规则的行为优先级是两个问题。下表列出规则来源，具体生效关系需结合合并逻辑与 deny、ask、allow 的匹配顺序检查。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-412-阶段二haspermissionstousetool----规则匹配",
-      "kind": "fence",
-      "text": "flowchart BT\n    session[\"session<br/>会话级（最高优先级）\"]\n    command[\"command<br/>命令级\"]\n    cli[\"cliArg<br/>命令行参数\"]\n    policy[\"policySettings<br/>策略设置\"]\n    flag[\"flagSettings<br/>功能标志\"]\n    local[\"localSettings<br/>本地设置（不提交Git）\"]\n    project[\"projectSettings<br/>项目设置\"]\n    user[\"userSettings<br/>全局用户设置（最低优先级）\"]\n\n    user --> project --> local --> flag --> policy --> cli --> command --> session\n\n    classDef priority fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    class session,command,cli,policy,flag,local,project,user priority"
+      "kind": "table",
+      "text": "| 来源分组 | 标识 | 核对内容 |\n| --- | --- | --- |\n| 配置文件 | `userSettings`、`projectSettings`、`localSettings` | 文件位置、加载范围与修改者 |\n| 启动配置 | `policySettings`、`flagSettings`、`cliArg` | 策略约束、功能条件与启动参数 |\n| 运行期间 | `command`、`session` | 当前会话新增的规则及有效期限 |"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-412-阶段二haspermissionstousetool----规则匹配",
       "kind": "paragraph",
-      "text": "**步骤 1b：工具级 ask 检查。** 当工具配置为\"总是询问\"时，系统会强制弹出确认提示。但有一个例外：当 Bash 工具在沙箱模式下且配置了沙箱自动放行选项时，沙箱化命令可以跳过 ask 规则。这个例外的设计意图是：如果用户已经信任沙箱环境（沙箱中的命令无法影响沙箱外的系统），那么在沙箱内执行命令的风险已经降到可接受的水平。",
+      "text": "**步骤 1b：工具级 ask 检查。** “总是询问”规则把调用交给确认路径。部分沙箱配置可以为符合条件的命令提供自动放行策略，但要核对具体版本、沙箱范围和例外规则；不能从“在沙箱里”推导为“无法影响外部”。",
       "block": "ch04.b-78981e55"
     },
     {
@@ -4192,7 +4255,7 @@
       "unit": "ch04",
       "section": "ch04-413-阶段三checkpermissions----上下文评估",
       "kind": "quote",
-      "text": "**设计洞察：** 为什么需要 `passthrough` 而不是让没有特殊权限逻辑的工具直接返回 `ask`？区别在于\"意图\"：`passthrough` 表示\"我没有意见，交给后续阶段决定\"，而 `ask` 表示\"我认为这个操作需要用户确认\"。如果后续的 allow 规则匹配了，它会把 `passthrough` 覆盖为 `allow`，却动不了 `ask`。"
+      "text": "**读返回值时：** `passthrough` 表示这一阶段未作决定，`ask` 表示需要授权。后续处理可以继续匹配未决请求，但必须尊重已有的明确拒绝，以及当前策略中不可覆盖的检查。"
     },
     {
       "lang": "zh",
@@ -4230,7 +4293,7 @@
       "unit": "ch04",
       "section": "ch04-414-阶段四交互式提示----用户确认",
       "kind": "fence",
-      "text": "sequenceDiagram\n    participant 管线 as 权限管线\n    participant hook as Hook 脚本\n    participant classifier as AI 分类器\n    participant user as 用户界面\n\n    管线->>管线: 进入 ask 状态\n    管线->>hook: 触发权限确认 Hook\n    alt Hook 做出决策\n        hook-->>管线: allow / deny\n    else Hook 未处理\n        管线->>classifier: 投机性分类器检查\n        管线->>user: 渲染交互式提示\n        par 竞赛机制\n            classifier-->>管线: 分类器结果 (2秒超时)\n        and\n            user-->>管线: 用户选择\n        end\n        Note over 管线: ResolveOnce: 先到先得\n    end"
+      "text": "sequenceDiagram\n    participant 管线 as 权限管线\n    participant hook as Hook 脚本\n    participant classifier as AI 分类器\n    participant user as 用户界面\n\n    管线->>管线: 进入 ask 状态\n    管线->>hook: 触发权限确认 Hook\n    alt Hook 做出决策\n        hook-->>管线: allow / deny\n    else Hook 未处理\n        管线->>classifier: 投机性分类器检查\n        管线->>user: 渲染交互式提示\n        par 竞赛机制\n            classifier-->>管线: 分类器结果或超时\n        and\n            user-->>管线: 用户选择\n        end\n        Note over 管线: ResolveOnce: 先到先得\n    end"
     },
     {
       "lang": "zh",
@@ -4244,7 +4307,7 @@
       "unit": "ch04",
       "section": "ch04-414-阶段四交互式提示----用户确认",
       "kind": "paragraph",
-      "text": "一次工具调用要过四道门：格式、规则、上下文，最后才是人。"
+      "text": "四个阶段各有职责，已作出的终局决定会短路后续分支。读图时沿某一次调用走一遍，标出实际经过的检查。"
     },
     {
       "lang": "zh",
@@ -4280,14 +4343,14 @@
       "unit": "ch04",
       "section": "ch04-421-toolpermissioncontext-类型结构",
       "kind": "paragraph",
-      "text": "这种不可变性写进了类型里：所有字段均为 readonly。每次权限更新都会产生一个新的 `ToolPermissionContext` 对象，而非修改现有对象。这种不可变数据模式确保了在并发环境下的一致性——多个工具同时检查权限时，各自读取的上下文不会因其他工具的权限更新而意外变化。"
+      "text": "字段使用 `readonly` 表达不可直接赋值的接口约束，权限更新则构造新对象。这有利于按请求保留上下文，但 TypeScript 的 `readonly` 不等于运行时深冻结；嵌套列表、别名引用和外部可变状态仍需检查。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-421-toolpermissioncontext-类型结构",
       "kind": "paragraph",
-      "text": "一个具体场景就能说明不可变为什么必要：假设工具 A 和工具 B 同时开始权限检查。两边还在查的时候，工具 A 的用户确认触发了一次权限规则更新（用户选择\"始终允许\"）。如果 PermissionContext 是可变的，工具 B 会在自己那条检查还没跑完时看到规则已经变了，同一个请求前后两次检查依据就不一致了。不可变性确保了每个权限检查使用的都是确定性的快照。"
+      "text": "例如 A、B 两个工具同时检查权限，A 的确认触发了规则更新。若 B 保留独立快照，它不会在一次检查中途混用新旧规则；但快照也可能已过时。执行前是否需要按当前策略重新检查，必须明确规定，尤其是权限被撤销时。"
     },
     {
       "lang": "zh",
@@ -4308,28 +4371,28 @@
       "unit": "ch04",
       "section": "ch04-422-permissiondecision-的来源hook-user-classifier",
       "kind": "paragraph",
-      "text": "权限决策（PermissionDecision）有三个来源，每个来源都有不同的信任等级和行为特征："
+      "text": "权限决策（PermissionDecision）记录决策来自哪里。来源能帮助审计，但来源名称本身不构成可信程度的全序："
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-422-permissiondecision-的来源hook-user-classifier",
       "kind": "paragraph",
-      "text": "**hook 来源**：外部 Hook 脚本可以通过权限请求钩子在用户看到提示之前做出决策。这在 CI/CD 环境中特别有用——Hook 脚本可以根据自定义逻辑自动批准或拒绝特定操作。Hook 决策的信任等级最高，因为它代表了系统管理员的显式意图。"
+      "text": "**hook 来源**：脚本可以按配置处理权限请求。它是否可信，取决于脚本来自哪里、谁能修改、如何加载及运行；不能仅因它是 Hook 就认定它代表管理员。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-422-permissiondecision-的来源hook-user-classifier",
       "kind": "paragraph",
-      "text": "**user 来源**：用户在终端界面中的手动选择。`permanent` 标志表示用户是否选择将此决策持久化到配置文件。User 决策的信任等级居中——它代表了当前操作者的意图，但操作者可能不是系统管理员。"
+      "text": "**user 来源**：操作者在界面中作出选择，`permanent` 等字段记录是否打算持久化。审计还应保留批准范围与对应输入，区分本次允许和新增长期规则。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-422-permissiondecision-的来源hook-user-classifier",
       "kind": "paragraph",
-      "text": "**classifier 来源**：AI 分类器在 auto 模式下做出的自动决策，后面会详细讨论。Classifier 决策的信任等级最低——它是 AI 的判断，可能出错，因此某些安全检查类型是\"分类器免疫\"的。"
+      "text": "**classifier 来源**：分类器按当前策略给出判断。它可能出错，应明确哪些请求能交给它、哪些检查不能被它覆盖，以及超时或低置信度时如何处理。"
     },
     {
       "lang": "zh",
@@ -4351,7 +4414,7 @@
       "unit": "ch04",
       "section": "ch04-422-permissiondecision-的来源hook-user-classifier",
       "kind": "quote",
-      "text": "**设计洞察：** 三种决策来源的信任等级（hook > user > classifier）按\"信任与能力匹配\"排：Hook 脚本由系统管理员编写，具有最高的系统理解能力，因此信任等级最高；分类器是 AI 自动判断，虽然准确率很高但仍可能出错，因此信任等级最低。"
+      "text": "**审计时应记录：** 决策来源、适用规则、工具与目标、批准参数、有效范围和最终执行结果。仅有一个 `allow` 值，无法说明是谁允许了什么。"
     },
     {
       "lang": "zh",
@@ -4372,21 +4435,21 @@
       "unit": "ch04",
       "section": "ch04-423-resolveonce-模式原子化的竞争解决",
       "kind": "paragraph",
-      "text": "其实现使用了一个 `claimed` 标志确保原子性。`claim()` 方法是关键——它把\"先到先得\"做成一个原子操作。在 JavaScript 的单线程模型中，`claim()` 保证了即使两个异步回调几乎同时开跑，也只有一个能 claim 成功，另一个只能吃回绝。这是一种轻量级的互斥锁实现，避免了分布式系统中常见的锁开销。"
+      "text": "在同一个 JavaScript 执行上下文中，如果 `claim()` 同步完成“检查标志并置位”，中间没有 `await`，两个回调就不能同时领取这一请求。这里保证的是最多一个回调获胜，获胜者取决于实际调度顺序；它不是跨线程、跨进程或跨机器的锁。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-423-resolveonce-模式原子化的竞争解决",
       "kind": "quote",
-      "text": "**交叉引用：** ResolveOnce 模式与第 1 章的\"不可变状态流转\"原则一脉相承。两者都通过原子化的状态变更来保证并发安全性——状态要么是旧的，要么是新的，不存在\"一半新一半旧\"的中间态。"
+      "text": "**交叉引用：** 第 2 章讨论状态归属，`ResolveOnce` 则限制单个请求的决策提交次数。二者都需要明确作用域；闭包、`readonly` 或新对象赋值本身都不能证明所有并发访问安全。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-423-resolveonce-模式原子化的竞争解决",
       "kind": "paragraph",
-      "text": "这个设计可以用一个现实世界的类比来理解：想象一张\"单程机票\"——只要有人把它兑换了（claim），别人就再也用不上这张票。不需要锁、不需要等待、不需要协调——只需要一个简单的\"已兑换\"标志。ResolveOnce 的 `claim()` 方法就是这张机票的兑换操作。"
+      "text": "测试时可让用户与分类器以两种顺序分别完成，确认只接受第一次有效决策，并忽略迟到结果。还要验证取消和超时后的回调不会再次执行工具。请求去重只解决重复决策；业务副作用的跨进程去重属于第 15 章的另一层问题。"
     },
     {
       "lang": "zh",
@@ -4400,7 +4463,7 @@
       "unit": "ch04",
       "section": "ch04-43-权限模式谱系",
       "kind": "paragraph",
-      "text": "Claude Code 定义了五种内部权限模式，它们构成了一个从严格到宽松的谱系。",
+      "text": "本章分析的五种内部权限模式承担不同职责：日常交互、规划、自动审批、跳过部分确认和子任务委托。它们不是单一的安全等级刻度；配置与适用路径同样影响结果。",
       "block": "ch04.b-d6fea818"
     },
     {
@@ -4408,7 +4471,7 @@
       "unit": "ch04",
       "section": "ch04-43-权限模式谱系",
       "kind": "fence",
-      "text": "flowchart LR\n    subgraph spectrum[\"严格 ←────────────────────────────→ 宽松\"]\n        direction LR\n        A[\"default<br/>逐次确认<br/>每次工具调用<br/>都需用户确认\"]\n        B[\"plan<br/>只读为主<br/>写入工具被 deny<br/>只读放行\"]\n        C[\"auto<br/>AI分类器<br/>自动审批<br/>分类器替代人工审批\"]\n        D[\"bypassPermissions<br/>完全跳过<br/>除 deny 规则和<br/>safetyCheck 外全部自动放行\"]\n    end\n\n    A --> B --> C --> D\n\n    E[\"bubble（内部模式）<br/>子智能体权限冒泡回主智能体\"]\n\n    classDef strict fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    classDef moderate fill:#fef9f0,stroke:#f59e0b,stroke-width:2px,color:#92400e\n    classDef loose fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#166534\n    classDef internal fill:#f5f3ff,stroke:#8b5cf6,stroke-width:2px,color:#5b21b6\n    class A strict\n    class B moderate\n    class C moderate\n    class D loose\n    class E internal"
+      "text": "flowchart LR\n    subgraph spectrum[\"权限处理方式：具体结果还受规则约束\"]\n        direction LR\n        A[\"default<br/>按规则处理<br/>未决请求<br/>进入确认\"]\n        B[\"plan<br/>只读为主<br/>写入工具被 deny<br/>只读放行\"]\n        C[\"auto<br/>AI分类器<br/>自动审批<br/>分类器替代人工审批\"]\n        D[\"bypassPermissions<br/>完全跳过<br/>除 deny 规则和<br/>safetyCheck 外全部自动放行\"]\n    end\n\n    A ~~~ B ~~~ C ~~~ D\n\n    E[\"bubble（内部模式）<br/>子智能体权限冒泡回主智能体\"]\n\n    classDef strict fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#991b1b\n    classDef moderate fill:#fef9f0,stroke:#f59e0b,stroke-width:2px,color:#92400e\n    classDef loose fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#166534\n    classDef internal fill:#f5f3ff,stroke:#8b5cf6,stroke-width:2px,color:#5b21b6\n    class A strict\n    class B moderate\n    class C moderate\n    class D loose\n    class E internal"
     },
     {
       "lang": "zh",
@@ -4422,7 +4485,7 @@
       "unit": "ch04",
       "section": "ch04-431-default-模式逐次确认",
       "kind": "paragraph",
-      "text": "`default` 模式是最保守的模式。除了 allow 规则明确放行的工具，每次工具调用都要用户确认。这是普通用户启动 Claude Code 时的默认体验。在权限模式配置中，default 模式体现了其保守基调，UI 标识上无特殊标记，暗示这是\"标准状态\"。"
+      "text": "`default` 模式按规则与工具上下文处理请求，需要确认的调用再交给用户。已经被允许或拒绝的调用可能提前返回，不能概括为“每次调用都弹窗”，也不能用弹窗次数衡量全部安全性。"
     },
     {
       "lang": "zh",
@@ -4436,7 +4499,7 @@
       "unit": "ch04",
       "section": "ch04-431-default-模式逐次确认",
       "kind": "paragraph",
-      "text": "**用户体验权衡：** 最安全但最繁琐。对于一个大型重构任务，Agent 可能需要执行数十次文件编辑和命令运行，每次确认都会打断开发者的思路。"
+      "text": "**用户体验权衡：** 确认过多会打断工作，也可能使人忽略具体内容。应让提示清楚呈现目标、参数、影响范围和授权期限，再用有范围的规则覆盖重复操作。"
     },
     {
       "lang": "zh",
@@ -4520,7 +4583,7 @@
       "unit": "ch04",
       "section": "ch04-433-auto-模式自动审批带分类器",
       "kind": "list",
-      "text": "3. **拒绝追踪**：当分类器连续拒绝多次后，系统会自动回退到交互式提示，防止 Agent 在无意义的循环中浪费 token。这个机制相当于\"熔断器\"：当自动决策的准确率下降到某个阈值时，自动回退到人工确认。",
+      "text": "3. **拒绝追踪**：重复拒绝可以触发回退到人工路径，避免循环持续消耗预算。这类计数器与熔断器相似，但连续拒绝不证明分类准确率下降；也可能是请求确实持续越界。",
       "block": "ch04.b-654d2031"
     },
     {
@@ -4577,7 +4640,7 @@
       "unit": "ch04",
       "section": "ch04-434-bypasspermissions-模式完全跳过",
       "kind": "paragraph",
-      "text": "**适用场景：** CI/CD 管道、自动化测试、受控的执行环境。在这些场景下，容器隔离、网络隔离等其他手段已经替 Agent 的操作兜住安全，权限检查只会增加不必要的延迟。"
+      "text": "**适用场景：** 已明确隔离范围与操作权限的自动化环境。CI/CD 这个名称本身不说明隔离有效；是否跳过交互确认，应根据实际权限、凭据和执行边界判断。"
     },
     {
       "lang": "zh",
@@ -4626,7 +4689,7 @@
       "unit": "ch04",
       "section": "ch04-436-对照面没人答话时ask-去了哪里",
       "kind": "paragraph",
-      "text": "管线走完四步，`passthrough` 和没撞上规则的调用都收在 `ask` 上，而 `ask` 预设了一件事：终端前坐着人。把这条管线换进脚本，第 4 步就悬在半空。下面把本机装着的另外五套 Agent CLI 摆上同一张台面——版本号是本机实测，旗标语义取自各家官方文档当页，引号内的英文是原文、未译。"
+      "text": "当调用仍处于 `ask` 时，运行时需要一个能够回答授权请求的主体。在脚本环境里，不能假定终端前有人。下面比较本书记录的五套其他 Agent CLI：版本与旗标按各自来源日期固定，不作为所有后续版本的承诺。"
     },
     {
       "lang": "zh",
@@ -4648,7 +4711,7 @@
       "unit": "ch04",
       "section": "ch04-436-对照面没人答话时ask-去了哪里",
       "kind": "paragraph",
-      "text": "三条线索从这份清单里自己浮出来。第一，`ask` 不会凭空消失，只会挪个地方：挪进沙箱（Codex）、挪进服务端分类器（Cursor 的 `--auto-review`、Codex 的 `--approve-for-me`、本书的 auto 模式）、挪进启动档位（Kimi 的两档、Qoder 的 `dont_ask`），或者降成一份不落盘的提议（Cursor 的默认）。第二，六家里没有一个把「没人应答」读作「默认放行」——最激进的档位也只是把拒绝的条件收窄，把兜底换成隔离。第三，Cursor 的 \"unless explicitly denied\" 与 Qoder 决策顺序里排在第一位的 `deny`，和步骤 1a 是同一条规矩：显式拒绝是这一层唯一不给绕过去的入口，六套各自的设计在这里不约而同。"
+      "text": "这些 CLI 把交互确认、自动审批与执行隔离组合成不同接口。比较时分别记录“谁作决定”和“执行能触及什么”，再实际验证无人应答时的结果。某一版本显式拒绝规则的行为，不能直接外推为其他产品或所有模式的共同保证。"
     },
     {
       "lang": "zh",
@@ -4711,7 +4774,7 @@
       "unit": "ch04",
       "section": "ch04-441-命令分类与通配符匹配",
       "kind": "fence",
-      "text": "flowchart LR\n    subgraph types[\"BashTool 规则匹配谱系\"]\n        direction LR\n        exact[\"精确匹配<br/>Bash(npm test)<br/>精确匹配一条特定命令<br/>最安全/最窄<br/>零误放行风险<br/>适用：CI/CD 中的固定步骤\"]\n        prefix[\"前缀匹配<br/>Bash(npm:*)<br/>匹配所有以 npm 开头的命令<br/>中等/适中<br/>可能误放行<br/>适用：工具链前缀命令\"]\n        wildcard[\"通配符匹配<br/>Bash(git commit *)<br/>匹配 git commit 后跟任意参数<br/>最灵活/最宽<br/>需要仔细设计模式<br/>适用：版本控制等命令族\"]\n    end\n\n    exact --> prefix --> wildcard\n\n    arrow[\"表达能力递增 →\"]\n\n    classDef match fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    class exact,prefix,wildcard match"
+      "text": "flowchart LR\n    subgraph types[\"BashTool 规则匹配谱系\"]\n        direction LR\n        exact[\"精确匹配<br/>Bash(npm test)<br/>精确匹配一条特定命令<br/>最安全/最窄<br/>仍须检查执行上下文<br/>适用：CI/CD 中的固定步骤\"]\n        prefix[\"前缀匹配<br/>Bash(npm:*)<br/>匹配所有以 npm 开头的命令<br/>中等/适中<br/>可能误放行<br/>适用：工具链前缀命令\"]\n        wildcard[\"通配符匹配<br/>Bash(git commit *)<br/>匹配 git commit 后跟任意参数<br/>最灵活/最宽<br/>需要仔细设计模式<br/>适用：版本控制等命令族\"]\n    end\n\n    exact --> prefix --> wildcard\n\n    arrow[\"表达能力递增 →\"]\n\n    classDef match fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    class exact,prefix,wildcard match"
     },
     {
       "lang": "zh",
@@ -4747,14 +4810,14 @@
       "unit": "ch04",
       "section": "ch04-442-前缀提取规则",
       "kind": "paragraph",
-      "text": "当解析规则时，系统首先检查 `:*` 语法（前缀匹配），然后检查通配符，最后回退到精确匹配。这个优先级排序是\"从宽到窄\"的——先尝试匹配范围最广的规则，然后逐步缩小范围。"
+      "text": "解析器先识别 `:*`、再识别通配符，最后按精确规则处理，描述的是语法识别顺序，不是从危险到安全或从宽到窄的授权顺序。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-442-前缀提取规则",
       "kind": "paragraph",
-      "text": "BashTool 的权限规则用前缀匹配（`:*`），别用通配符。`Bash(npm:*)` 比 `Bash(npm *)` 更清楚地说明\"所有以 npm 开头的命令\"，也更不容易写岔。"
+      "text": "前缀与通配符表达不同的匹配范围，不能只换一种写法就认为更安全。比如允许整个 `npm` 前缀会覆盖远多于测试的操作；若只需要运行测试，应优先表达具体命令，并核对脚本本身会做什么。"
     },
     {
       "lang": "zh",
@@ -4775,14 +4838,14 @@
       "unit": "ch04",
       "section": "ch04-443-分类器自动审批机制",
       "kind": "paragraph",
-      "text": "这里的超时机制不靠等，而是让分类器检查与 2 秒定时器赛跑（Promise 竞争）。如果分类器在 2 秒内返回高置信度的匹配结果，则自动批准这个操作；否则用户就会看到交互式提示。分类器不会成为用户体验的瓶颈。"
+      "text": "分类器检查可以与定时器竞争，超时后进入既定的人工或拒绝路径。应从所分析版本核对超时参数，并区分“等待分类器的上限”和“整个权限流程的耗时”；网络、界面调度和用户应答都可能增加总时间。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-443-分类器自动审批机制",
       "kind": "paragraph",
-      "text": "2 秒的超时选择是经过权衡的：太短（如 500ms）可能因为网络延迟导致分类器来不及响应，太长（如 10 秒）会让用户感到等待时间过长。2 秒是一个\"甜蜜点\"——对于简单的命令，分类器通常在 1 秒内就能响应；对于复杂的命令，2 秒的超时确保用户不会等待太久。"
+      "text": "没有实测分布时，不应把某个超时值称作最佳值。评估时记录分类耗时、自动批准率、误判案例和转人工比例，并检查迟到结果是否还可能影响已结束的请求。"
     },
     {
       "lang": "zh",
@@ -4915,7 +4978,7 @@
       "unit": "ch04",
       "section": "ch04-练习-1配置项目级-claudesettingsjson",
       "kind": "list",
-      "text": "1. 运行 `npm test` 和 `npm run lint` 而不需要每次确认\n2. 允许执行所有 `git` 命令\n3. 禁止执行 `npm publish`\n4. 禁止删除 `node_modules` 之外的目录"
+      "text": "1. 运行 `npm test` 和 `npm run lint` 而不需要每次确认\n2. 允许查看 `git status`，其他 Git 操作按实际规则处理\n3. 拒绝匹配到的 `npm publish` 调用\n4. 拒绝下方列出的 `rm -rf` 命令形式；目录隔离另行配置"
     },
     {
       "lang": "zh",
@@ -4929,7 +4992,7 @@
       "unit": "ch04",
       "section": "ch04-练习-1配置项目级-claudesettingsjson",
       "kind": "fence",
-      "text": "{\n  \"permissions\": {\n    \"allow\": [\n      \"Bash(npm test)\",\n      \"Bash(npm run lint)\",\n      \"Bash(git:*)\",\n      \"Read\",\n      \"Glob\",\n      \"Grep\"\n    ],\n    \"deny\": [\n      \"Bash(npm publish)\",\n      \"Bash(rm -rf *)\"\n    ]\n  }\n}"
+      "text": "{\n  \"permissions\": {\n    \"allow\": [\n      \"Bash(npm test)\",\n      \"Bash(npm run lint)\",\n      \"Bash(git status)\",\n      \"Read\",\n      \"Glob\",\n      \"Grep\"\n    ],\n    \"deny\": [\n      \"Bash(npm publish *)\",\n      \"Bash(rm -rf *)\"\n    ]\n  }\n}"
     },
     {
       "lang": "zh",
@@ -4943,21 +5006,21 @@
       "unit": "ch04",
       "section": "ch04-练习-1配置项目级-claudesettingsjson",
       "kind": "list",
-      "text": "- `Bash(npm test)` -- 精确匹配，仅允许 `npm test` 这一条命令\n- `Bash(git:*)` -- 前缀匹配，允许所有 `git` 开头的命令（`git add`、`git commit` 等）\n- `Read` -- 无 `ruleContent`，表示允许所有 Read 工具调用\n- `Bash(npm publish)` -- deny 规则，精确拒绝发布操作"
+      "text": "- `Bash(npm test)` -- 精确匹配，仅允许 `npm test` 这一条命令\n- `Bash(git status)` -- 只描述这一条命令的允许范围，不授权 `push` 或其他 Git 操作\n- `Read` -- 无 `ruleContent`，表示允许所有 Read 工具调用\n- `Bash(npm publish *)` -- 覆盖本节匹配语义下的裸命令及带参数形式；仍要检查复合命令与其他发布入口"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-练习-1配置项目级-claudesettingsjson",
       "kind": "paragraph",
-      "text": "规则写错了不会报错，只会在最贵的那一刻生效。下面五条是配置里最常见的翻车："
+      "text": "这份配置演示命令规则，不能实现“只允许删除 node_modules”的路径策略。相同操作可以通过脚本、其他命令或不同写法完成，目录限制应由路径检查、沙箱或系统权限配合实现。规则要用允许样本和拒绝样本分别验证："
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-练习-1配置项目级-claudesettingsjson",
       "kind": "table",
-      "text": "| 常见翻车 | 正确做法 |\n|:--------:|------|\n| 先挑宽松的模式，再一条条补 allow，越补越宽 | 先写 deny 清单，再按场景挑模式（4.3） |\n| `Bash(npm *)` 一把梭，通配符到处补洞 | 改写成前缀匹配 `Bash(npm:*)`，语义更清楚（4.4.2） |\n| 嫌确认烦，整天挂 `bypassPermissions` 模式 | 真要 bypass，也得留 deny 规则和审计日志（4.3.4） |\n| 团队规则和个人偏好混写进同一份 `settings.json` | 团队的进 `.claude/settings.json`，个人的走 `.claude/settings.local.json`（4.5） |\n| 配完不验，出事全靠回忆 | 拿一条具体命令按四阶段走一遍，看是哪个阶段拍的板（4.1） |"
+      "text": "| 常见翻车 | 正确做法 |\n|:--------:|------|\n| 先挑宽松的模式，再一条条补 allow，越补越宽 | 先写 deny 清单，再按场景挑模式（4.3） |\n| 用整个 `npm` 前缀授权测试 | 缩到所需命令，并检查项目脚本及复合命令（4.4.2） |\n| 嫌确认烦，整天挂 `bypassPermissions` 模式 | 真要 bypass，也得留 deny 规则和审计日志（4.3.4） |\n| 团队规则和个人偏好混写进同一份 `settings.json` | 团队的进 `.claude/settings.json`，个人的走 `.claude/settings.local.json`（4.5） |\n| 配完不验，出事全靠回忆 | 拿一条具体命令按四阶段走一遍，看是哪个阶段拍的板（4.1） |"
     },
     {
       "lang": "zh",
@@ -4999,7 +5062,7 @@
       "unit": "ch04",
       "section": "ch04-练习-2更精细的通配符控制",
       "kind": "paragraph",
-      "text": "`Bash(npm run *)` 会匹配 `npm run build`、`npm run test:coverage` 等所有子命令。而 `Bash(* > /etc/*)` 使用多个通配符来拦截任何尝试写入 `/etc` 目录的命令。"
+      "text": "`Bash(npm run *)` 扩大到多个项目脚本，脚本可以执行任意项目代码。`Bash(* > /etc/*)` 只能覆盖相应的文本形式，不能拦住经由 `tee`、脚本或其他接口完成的所有写入。不要把命令文本匹配当成文件系统隔离。"
     },
     {
       "lang": "zh",
@@ -5041,7 +5104,7 @@
       "unit": "ch04",
       "section": "ch04-练习-3企业级安全配置模板",
       "kind": "paragraph",
-      "text": "**提示：** 抓住 deny 规则优先级高于 allow 规则这一点，先用宽泛的 allow 规则授权基本操作，再用精确的 deny 规则排除危险操作。"
+      "text": "**提示：** 先确定实际需要的操作，再逐项授权。为路径、命令和项目脚本分别设计测试；检查不同入口是否能完成同一受限操作。团队可修改的项目配置也不能单独承担管理员强制策略的职责。"
     },
     {
       "lang": "zh",
@@ -5095,28 +5158,56 @@
     {
       "lang": "zh",
       "unit": "ch04",
-      "section": "ch04-练习-4权限决策流的情景分析",
-      "kind": "paragraph",
-      "text": "**最小可运行案例：** 用两条前缀规则复刻 allow / deny / ask（Python 3.12 标准库，无第三方依赖；这是教学简化模型，不是 Claude Code 源码）。把代码存成 `case.py` 后运行 `python case.py`。"
+      "section": "ch04-随书实验拒绝与待确认都不执行",
+      "kind": "heading",
+      "text": "随书实验：拒绝与待确认都不执行"
     },
     {
       "lang": "zh",
       "unit": "ch04",
-      "section": "ch04-练习-4权限决策流的情景分析",
+      "section": "ch04-随书实验拒绝与待确认都不执行",
+      "kind": "paragraph",
+      "text": "运行 `python examples/harness/tool_roundtrip.py`，检查 `deny`、`ask` 和 `invalid` 三行：执行次数和预留数都应为 0。`ask` 返回 `permission_required`，表示这个无交互实验尚未取得授权；它没有等待一段时间后自动放行的逻辑。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch04",
+      "section": "ch04-随书实验拒绝与待确认都不执行",
+      "kind": "paragraph",
+      "text": "接着检查 [实验中的权限边界](../examples/harness/tool-roundtrip.md)：非法数量在策略函数之前被拒绝，策略收到的是校验参数的副本。若策略尝试偷偷把预留数量从 2 改成 5，实际执行仍应使用 2。这个限制方便观察“批准对象与执行对象一致”，但没有实现生产系统的身份鉴别、权限撤销或持久审批队列。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch04",
+      "section": "ch04-随书实验拒绝与待确认都不执行",
+      "kind": "paragraph",
+      "text": "下面的短例只比较字符串，不会执行任何 Shell 命令。它会把 `git status; ...` 之类的复合字符串误当作允许，因此不能接在真实命令执行器前作为鉴权代码。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch04",
+      "section": "ch04-随书实验拒绝与待确认都不执行",
+      "kind": "paragraph",
+      "text": "**最小可运行案例：** 用两条前缀规则演示 allow / deny / ask（Python 3.12 标准库，无第三方依赖；这是教学简化模型，不是 Claude Code 源码）。把代码存成 `case.py` 后运行 `python case.py`。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch04",
+      "section": "ch04-随书实验拒绝与待确认都不执行",
       "kind": "paragraph",
       "text": "**版本锁：** Python 3.12 标准库，无第三方依赖。\n**预期结果：** 三行，分别以 `allow`、`deny`、`ask` 收尾\n**前置：** 第 3 章的工具调用；**回链：** 第 2 章的 `ask` 分支（无人应答即拒绝）"
     },
     {
       "lang": "zh",
       "unit": "ch04",
-      "section": "ch04-练习-4权限决策流的情景分析",
+      "section": "ch04-随书实验拒绝与待确认都不执行",
       "kind": "fence",
       "text": "# exercise: ch04\n# expected:\n# Bash(git status) -> allow\n# Bash(rm -rf /) -> deny\n# Bash(npm test) -> ask\nRULES = {\"git \": \"allow\", \"rm \": \"deny\"}\ndef decide(call):\n    inner = call[5:-1]\n    for prefix, verdict in RULES.items():\n        if inner.startswith(prefix):\n            return verdict\n    return \"ask\"\nfor call in (\"Bash(git status)\", \"Bash(rm -rf /)\", \"Bash(npm test)\"):\n    print(f\"{call} -> {decide(call)}\")"
     },
     {
       "lang": "zh",
       "unit": "ch04",
-      "section": "ch04-练习-4权限决策流的情景分析",
+      "section": "ch04-随书实验拒绝与待确认都不执行",
       "kind": "paragraph",
       "text": "---"
     },
@@ -5132,7 +5223,7 @@
       "unit": "ch04",
       "section": "ch04-关键要点总结",
       "kind": "list",
-      "text": "1. **四阶段管线**：权限检查按 validateInput、规则匹配、checkPermissions、交互式提示的顺序推进。各阶段有自己的分支和短路条件；例如输入校验失败会转为 ask，规则匹配则可以直接 allow 或 deny。分析一次调用时，应沿流程图确认它实际经过了哪些检查。"
+      "text": "1. **分开数据校验与授权**：参数不合法就返回错误，授权不能修复参数。合法请求按规则与上下文判定，有终局决定就短路；未决请求进入确认路径。"
     },
     {
       "lang": "zh",
@@ -5146,21 +5237,21 @@
       "unit": "ch04",
       "section": "ch04-关键要点总结",
       "kind": "list",
-      "text": "3. **PermissionContext 的不可变性**：每次权限更新产生新的上下文对象，确保并发安全。这与第 1 章的\"不可变状态流转\"原则和第 3 章的工具上下文管理一脉相承。"
+      "text": "3. **权限快照有作用范围**：新对象和 `readonly` 有助于约束更新方式，但仍需检查嵌套引用、规则版本与执行前复核。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-关键要点总结",
       "kind": "list",
-      "text": "4. **ResolveOnce 原子竞争**：用户交互和分类器自动审批抢同一个 `claim()`，谁先抢到谁定，决策者只有一个。这个轻量级的互斥机制避免了复杂的锁管理，结果也是确定的。"
+      "text": "4. **ResolveOnce 保证一次领取**：在同一执行上下文中同步检查并置位，最多一个回调获胜；谁获胜取决于调度。它不承担跨进程去重。"
     },
     {
       "lang": "zh",
       "unit": "ch04",
       "section": "ch04-关键要点总结",
       "kind": "list",
-      "text": "5. **五模式谱系**：从最严格的 `default` 到最宽松的 `bypassPermissions`，中间有 `plan`（只读）、`auto`（AI 分类器）、`bubble`（子智能体冒泡）三种特殊模式，覆盖从交互开发到自动化的完整场景。"
+      "text": "5. **模式代表不同处理路径**：`default`、`plan`、`auto`、`bypassPermissions` 与内部 `bubble` 各有职责，不能只按一个从严到宽的刻度选择。核对当前版本、配置和实际决策记录。"
     },
     {
       "lang": "zh",
@@ -5174,7 +5265,7 @@
       "unit": "ch04",
       "section": "ch04-关键要点总结",
       "kind": "list",
-      "text": "7. **双层更新机制**：`applyPermissionUpdates` 即时修改内存上下文，`persistPermissionUpdates` 异步写入文件系统，两者分离确保了响应速度和数据持久化。内存优先、持久化异步在高性能系统中很常见。"
+      "text": "7. **区分生效与持久化**：内存更新影响当前会话，文件写入影响重启后的配置。需要分别报告两者是否成功，避免界面声称“永久允许”而规则没有落盘。"
     },
     {
       "lang": "zh",
@@ -19406,15 +19497,8 @@
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15",
-      "kind": "quote",
-      "text": "\"The rules of thinking are lengthy and fortuitous. They require plenty of thinking of most long duration and deep meditation for a wizard to wrap one's noggin around.\" -- Claude Code 中的注释"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15",
       "kind": "paragraph",
-      "text": "**难度定位：**进阶。15.1 原则回顾与 15.2 六步路线图是主干，照 Step 1–6 动手即可；15.3 架构教训值得通读，15.4 生产化、15.5 未来展望初读可跳过，上线前再回来。"
+      "text": "**难度定位：**进阶。先读第 2—4 章，再按 15.2 的 Step 1–6 理解组件怎样接起来。代码片段是设计骨架，需补齐依赖和错误处理；15.4 的回执丢失实验可独立运行，适合检查自己是否理解恢复边界。15.5 的扩展方向可按需选读。"
     },
     {
       "lang": "zh",
@@ -19505,28 +19589,28 @@
       "unit": "ch15",
       "section": "ch15-五大设计原则在实际项目中的应用",
       "kind": "paragraph",
-      "text": "**原则二：Schema 驱动而非硬编码。** 每个工具都通过 Zod Schema 定义输入参数，`buildTool` 工厂函数从部分定义中自动填充默认行为。工具的验证逻辑、权限检查与描述生成都从同一份 Schema 派生，三者不会各说各话。"
+      "text": "**原则二：用 Schema 约束输入。** 工具的参数定义应同时服务于输入校验和模型可见的接口描述，减少字段变化时的重复维护。`buildTool` 可以补齐工具定义中的默认行为，但权限策略仍需要显式实现。"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-五大设计原则在实际项目中的应用",
       "kind": "paragraph",
-      "text": "Schema 驱动的深层价值在于\"单一真相源\"（Single Source of Truth）。考虑一个没有 Schema 驱动的替代方案：工具的输入验证写在一处，权限检查写在另一处，API 文档又是手动编写的。当参数需要修改时，三处都需要同步更新，遗漏任何一处都会导致不一致。Schema 驱动确保了验证逻辑、权限逻辑和文档都是从同一个定义派生的，修改一处即全局生效。"
+      "text": "例如，Schema 可以确认 `path` 是字符串，却不能凭类型断定该路径允许写入。执行前还要解析实际目标、检查授权范围，并处理符号链接和目录变化等条件。参数合法、操作获准、实际执行成功，是三个分别需要证据的判断。"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-五大设计原则在实际项目中的应用",
       "kind": "paragraph",
-      "text": "**原则三：渐进式权限。** 权限系统分为四个阶段：`validateInput`（输入校验）、`hasPermissionsToUseTool`（规则匹配）、`checkPermissions`（上下文评估）、交互式提示（钩子、分类器、用户三方竞争）。每个阶段都可以短路返回，未通过前一阶段的请求不会进入下一阶段。"
+      "text": "**原则三：分层检查权限。** 第 4 章区分输入校验、规则匹配、上下文评估与必要时的确认。下面是供自建系统参考的教学管线：拒绝立即停止，允许进入执行入口，尚不能判定时才交给下一层。具体工具还需处理自己的校验与执行条件；不能把每次调用都画成必经四次询问。"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-五大设计原则在实际项目中的应用",
       "kind": "fence",
-      "text": "flowchart LR\n    INPUT[\"工具调用请求\"] --> S1[\"阶段 1: validateInput<br/>输入校验\"]\n    S1 -->|\"通过\"| S2[\"阶段 2: hasPermissionsToUseTool<br/>规则匹配\"]\n    S1 -->|\"失败\"| REJECT1[\"拒绝: 输入不合法\"]\n\n    S2 -->|\"通过\"| S3[\"阶段 3: checkPermissions<br/>上下文评估\"]\n    S2 -->|\"失败\"| REJECT2[\"拒绝: 规则拒绝\"]\n\n    S3 -->|\"通过\"| S4[\"阶段 4: 交互式提示<br/>hook · 分类器 · 用户\"]\n    S3 -->|\"拒绝\"| REJECT3[\"拒绝: 上下文评估不通过\"]\n\n    S4 -->|\"允许\"| EXEC[\"执行工具\"]\n    S4 -->|\"拒绝\"| REJECT4[\"拒绝: 用户拒绝\"]\n\n    classDef stageNode fill:#e8f4f8,stroke:#2980b9,stroke-width:1px\n    classDef passNode fill:#d4edda,stroke:#27ae60,stroke-width:1px\n    classDef rejectNode fill:#f8d7da,stroke:#c0392b,stroke-width:1px\n\n    class S1,S2,S3,S4 stageNode\n    class EXEC passNode\n    class REJECT1,REJECT2,REJECT3,REJECT4 rejectNode"
+      "text": "flowchart LR\n    INPUT[\"工具调用请求\"] --> S1[\"阶段 1: validateInput<br/>输入校验\"]\n    S1 -->|\"通过\"| S2[\"阶段 2: hasPermissionsToUseTool<br/>规则匹配\"]\n    S1 -->|\"失败\"| REJECT1[\"拒绝: 输入不合法\"]\n\n    S2 -->|\"未决\"| S3[\"阶段 3: checkPermissions<br/>上下文评估\"]\n    S2 -->|\"允许\"| EXEC[\"进入执行入口\"]\n    S2 -->|\"失败\"| REJECT2[\"拒绝: 规则拒绝\"]\n\n    S3 -->|\"需确认\"| S4[\"阶段 4: 交互式确认\"]\n    S3 -->|\"允许\"| EXEC\n    S3 -->|\"拒绝\"| REJECT3[\"拒绝: 上下文评估不通过\"]\n\n    S4 -->|\"允许\"| EXEC\n    S4 -->|\"拒绝\"| REJECT4[\"拒绝: 用户拒绝\"]\n\n    classDef stageNode fill:#e8f4f8,stroke:#2980b9,stroke-width:1px\n    classDef passNode fill:#d4edda,stroke:#27ae60,stroke-width:1px\n    classDef rejectNode fill:#f8d7da,stroke:#c0392b,stroke-width:1px\n\n    class S1,S2,S3,S4 stageNode\n    class EXEC passNode\n    class REJECT1,REJECT2,REJECT3,REJECT4 rejectNode"
     },
     {
       "lang": "zh",
@@ -19547,7 +19631,7 @@
       "unit": "ch15",
       "section": "ch15-五大设计原则在实际项目中的应用",
       "kind": "paragraph",
-      "text": "**原则五：可插拔扩展。** 钩子系统在二十多个生命周期节点提供扩展点，从 `SessionStart` 到 `PostToolUse`，从 `PreCompact` 到 `Stop`。每个钩子都是独立的 Shell 命令或 HTTP 端点，通过标准化的 JSON 输入输出协议与 Harness 交互。"
+      "text": "**原则五：可插拔扩展。** 把会话启动、工具调用前后、压缩前后等时机定义为扩展点，并明确每个事件允许返回什么、超时后怎样处理。钩子类型和结果语义随宿主而异，第 8 章分别说明；不能把所有钩子都当成 Shell 命令，也不能假设事后钩子能够撤回已发生的副作用。"
     },
     {
       "lang": "zh",
@@ -19576,7 +19660,7 @@
       "unit": "ch15",
       "section": "ch15-何时使用-agent-harness-模式-vs-简单-llm-api-调用",
       "kind": "table",
-      "text": "| 维度 | 简单 API 调用 | Agent Harness |\n|------|---------------|---------------|\n| 交互轮次 | 单次请求-响应 | 多轮自主循环 |\n| 工具需求 | 无或仅 Function Calling | 多种工具、权限控制 |\n| 上下文管理 | 手动拼接 Prompt | 自动压缩、记忆提取 |\n| 错误恢复 | 重试 | 多层恢复（断路器、降级、压缩） |\n| 成本敏感度 | 低（单次调用） | 高（长会话累积） |\n| 安全要求 | 低（无副作用） | 高（文件操作、命令执行） |"
+      "text": "| 维度 | 简单 API 调用 | Agent Harness |\n|------|---------------|---------------|\n| 交互轮次 | 单次请求-响应 | 多轮自主循环 |\n| 工具需求 | 无或仅 Function Calling | 多种工具、权限控制 |\n| 上下文管理 | 手动拼接 Prompt | 自动压缩、记忆提取 |\n| 错误恢复 | 重试 | 按错误类型选择重试、压缩或停止 |\n| 成本敏感度 | 低（单次调用） | 高（长会话累积） |\n| 安全要求 | 低（无副作用） | 高（文件操作、命令执行） |"
     },
     {
       "lang": "zh",
@@ -19611,36 +19695,29 @@
       "unit": "ch15",
       "section": "ch15-运行时选择bun-vs-nodejs-vs-python",
       "kind": "paragraph",
-      "text": "Claude Code 选择 Bun 作为运行时，主要出于三个考量："
+      "text": "先列部署条件，再比较运行时。已有的依赖、团队调试经验、目标操作系统和发布方式，通常比一张“快、中、慢”的评分表更有用。"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-运行时选择bun-vs-nodejs-vs-python",
-      "kind": "list",
-      "text": "- **启动速度：** Bun 的冷启动时间约为 Node.js 的三分之一，对 CLI 工具来说是硬指标\n- **原生 TypeScript：** 无需预编译步骤，直接运行 `.ts` 文件\n- **Bundle 特性：** `bun:bundle` 提供编译时特性开关（`feature('X')`），可以在构建阶段消除不需要的代码路径",
+      "kind": "paragraph",
+      "text": "冷启动需要在相同机器、相同入口与依赖规模下测量，分别记录进程启动、配置加载和首次模型请求。没有这些条件，不能把某次启动快几倍当成运行时的固定属性。",
       "block": "ch15.b-3a821d52"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-运行时选择bun-vs-nodejs-vs-python",
-      "kind": "paragraph",
-      "text": "如果你的项目主要运行在服务器端且已有 Node.js 基础设施，Node.js 完全可行。Python 适合数据科学和 ML 场景，但在类型安全和工具生态上弱于 TypeScript。本书的代码示例以 TypeScript 编写，可在 Bun 或 Node.js 上运行。"
+      "kind": "table",
+      "text": "| 选择 | 优先核对 | 最小验证 |\n| --- | --- | --- |\n| Bun | 使用到的运行时接口、依赖兼容性与打包方式 | 在目标系统运行启动、子进程取消和打包后的冒烟用例 |\n| Node.js | 目标版本的 TypeScript 执行限制、模块解析与原生依赖 | 用实际发布入口执行同一组测试，明确是否需要编译 |\n| Python | 解释器版本、异步库、类型检查与环境分发 | 在干净环境安装依赖，运行工具超时、恢复和类型检查 |"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-运行时选择bun-vs-nodejs-vs-python",
       "kind": "paragraph",
-      "text": "**运行时选型的权衡矩阵：**"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-运行时选择bun-vs-nodejs-vs-python",
-      "kind": "fence",
-      "text": "+------------------+--------+---------+---------+\n| 考量维度          | Bun    | Node.js | Python  |\n+------------------+--------+---------+---------+\n| 启动速度          | 极快   | 中等    | 慢      |\n| TypeScript 原生  | 是     | 需编译  | 否      |\n| 包生态成熟度      | 中等   | 极高    | 极高    |\n| 特性开关支持      | 内置   | 需工具  | 需工具  |\n| 部署普遍性        | 新兴   | 广泛    | 广泛    |\n| 类型安全          | 强     | 强      | 弱      |\n| 异步模型          | 原生   | 原生    | asyncio |\n+------------------+--------+---------+---------+"
+      "text": "类型声明不能替代外部输入校验，异步语法也不能保证子进程收到取消信号。本章的 TypeScript 片段说明接口与控制流；涉及运行时专有接口时，需要适配。后面的恢复实验只使用 Python 3.12 标准库，可直接执行。"
     },
     {
       "lang": "zh",
@@ -19775,7 +19852,7 @@
       "unit": "ch15",
       "section": "ch15-step-1对话循环",
       "kind": "list",
-      "text": "- **最大轮次限制**：防止无限循环消耗 token。Claude Code 使用 `maxTurns` 参数控制。\n- **中止机制**：通过 `AbortController` 支持用户取消正在进行的对话。\n- **错误重试**：模型调用失败时的重试逻辑，包括指数退避和降级策略。\n- **Usage 追踪**：记录每轮的 token 消耗，支持预算上限检查。"
+      "text": "- **最大轮次限制**：防止无限循环消耗 token。Claude Code 使用 `maxTurns` 参数控制。\n- **中止机制**：通过 `AbortController` 支持用户取消正在进行的对话。\n- **错误重试**：模型调用失败时的重试逻辑，包括指数退避和备用模型策略；切换模型后需要重新核对能力与预算。\n- **Usage 追踪**：记录每轮的 token 消耗，支持预算上限检查。"
     },
     {
       "lang": "zh",
@@ -20217,56 +20294,42 @@
       "unit": "ch15",
       "section": "ch15-错误处理与断路器模式",
       "kind": "paragraph",
-      "text": "Claude Code 的错误处理展示了一个多层防御体系："
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-错误处理与断路器模式",
-      "kind": "fence",
-      "text": "flowchart TD\n    ERROR[\"模型/工具错误\"] --> L1{\"第一层: 流式错误拦截\"}\n    L1 -->|\"API 错误\"| WRAP[\"包装为 AssistantMessage<br/>(isApiErrorMessage 标记)\"]\n    L1 -->|\"可恢复错误\"| L2[\"第二层: 延迟显示<br/>暂时扣留 (withheld)\"]\n    L2 --> L3{\"恢复尝试成功?\"}\n    L3 -->|\"是\"| DISPLAY[\"正常展示\"]\n    L3 -->|\"否\"| L4[\"第三层: 断路器<br/>consecutiveFailures++\"]\n    L4 -->|\"连续失败 < 3\"| RETRY[\"重试\"]\n    L4 -->|\"连续失败 >= 3\"| L5[\"第四层: 降级策略<br/>切换 fallback 模型\"]\n    L5 --> CLEAN[\"清理状态后重试\"]\n\n    classDef layerNode fill:#e8f4f8,stroke:#2980b9,stroke-width:1px\n    classDef errorNode fill:#f8d7da,stroke:#c0392b,stroke-width:1px\n    classDef successNode fill:#d4edda,stroke:#27ae60,stroke-width:1px\n    classDef decisionNode fill:#fff3cd,stroke:#f39c12,stroke-width:1px\n\n    class ERROR errorNode\n    class WRAP,L2,RETRY,CLEAN layerNode\n    class DISPLAY successNode\n    class L1,L3,L4 decisionNode"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-错误处理与断路器模式",
-      "kind": "list",
-      "text": "1. **流式错误拦截：** 模型返回的错误会包装成 `AssistantMessage`（`isApiErrorMessage` 标记），而非抛出异常\n2. **延迟显示：** 系统会暂时扣留（withheld）可恢复错误（如 prompt-too-long），尝试恢复后再决定是否展示\n3. **断路器：** 断路器追踪压缩失败次数（`consecutiveFailures`），达到阈值后停止重试\n4. **降级策略：** 模型不可用时自动切换到 fallback 模型，清理状态后重试"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-错误处理与断路器模式",
-      "kind": "paragraph",
-      "text": "断路器的实现很直接。源码中 `autoCompactTracking` 的 `consecutiveFailures` 字段在每次压缩失败后递增，并在成功后重置。当连续失败次数超过阈值，循环直接退出而非无限重试。"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-错误处理与断路器模式",
-      "kind": "fence",
-      "text": "stateDiagram-v2\n    [*] --> Closed : 正常运行\n\n    Closed --> Closed : 操作成功\n    Closed --> Open : 连败 >= 3 次\n\n    Open --> Fallback : 切换到 fallback 模型<br/>清理状态后重试\n\n    state Open {\n        [*] --> 退出循环\n        退出循环 : 不再无限重试\n    }\n\n    state Fallback {\n        [*] --> 降级执行\n        降级执行 : 确保系统在部分故障时仍可用\n    }\n\n    note right of Closed : 正常状态<br/>consecutiveFailures = 0\n    note right of Open : 失败状态<br/>consecutiveFailures >= 3<br/>大概率是系统性问题"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-错误处理与断路器模式",
-      "kind": "paragraph",
-      "text": "**断路器模式的设计维度：** 实现断路器时需要决定以下参数："
+      "text": "重试前先判断两个问题：错误发生在哪里，刚才的操作是否可能已经生效。一个统一的 `catch` 后再调用一次，无法同时处理无效参数、模型限流和外部写入后的超时。"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-错误处理与断路器模式",
       "kind": "table",
-      "text": "| 参数 | Claude Code 的选择 | 考量 |\n|------|-------------------|------|\n| 失败阈值 | 3 次连续失败 | 太低会过早放弃，太高浪费资源 |\n| 恢复策略 | 成功时重置计数器 | 比半开（half-open）状态更简单 |\n| 降级方案 | 切换到 fallback 模型 | 确保系统在部分故障时仍可用 |\n| 超时时间 | 无固定超时 | 由循环级别的最大轮次限制控制 |"
+      "text": "| 观察到的失败 | 优先动作 | 不应作出的推断 |\n| --- | --- | --- |\n| 参数校验失败、权限拒绝 | 返回原因，等待修改输入或授权 | 原样重试会自行恢复 |\n| 模型限流或暂时不可用 | 按服务提示退避，限制次数、总耗时与费用 | 换模型后行为和预算保持不变 |\n| 输入超过上下文预算 | 检查工具结果体积与压缩策略 | 对同一超长请求重发就会成功 |\n| 外部写入后连接中断 | 查询业务状态，或按接收方幂等协议重试 | 没拿到回执说明没有执行 |\n| 用户取消 | 停止发起新操作，并处理在途任务 | 界面停止输出说明副作用已撤销 |"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-错误处理与断路器模式",
       "kind": "paragraph",
-      "text": "断路器别设成永远不会触发——比如阈值拍 100 次。它的价值就是快速失败，阈值过高等于没有。Claude Code 取 3 次：观测显示连续 3 次压缩失败基本是系统性问题（如 API 降级），再重试也不会成。"
+      "text": "重试预算决定一次任务最多再尝试几次；断路器决定某个持续失败的依赖是否暂时停止接收新调用。两者可以配合，但失败计数器本身不等于完整的断路器。采用半开探测时，还需规定等待多久、允许多少探测请求以及什么结果能够恢复服务。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-错误处理与断路器模式",
+      "kind": "fence",
+      "text": "stateDiagram-v2\n    direction LR\n    [*] --> Closed\n    Closed --> Open : 失败达到配置阈值\n    Open --> HalfOpen : 冷却后探测\n    HalfOpen --> Closed : 探测成功\n    HalfOpen --> Open : 探测失败"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-错误处理与断路器模式",
+      "kind": "paragraph",
+      "text": "这是通用的教学状态机。阈值、冷却期和统计窗口要结合依赖服务的错误率、任务时限与恢复成本决定；本书没有数据支持“连续三次必然是系统性故障”。压缩失败的计数也不能直接用作所有工具的重试策略。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-错误处理与断路器模式",
+      "kind": "paragraph",
+      "text": "记录错误时，至少关联任务、业务操作和本次尝试。对外部写入，还需保留 `unknown` 这类结果待核对的状态；15.4 用一个实际可运行的反例说明原因。"
     },
     {
       "lang": "zh",
@@ -20345,6 +20408,174 @@
       "section": "ch15-154-生产化考量",
       "kind": "heading",
       "text": "15.4 生产化考量"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-回执丢失检查点之外还有一次提交",
+      "kind": "heading",
+      "text": "回执丢失：检查点之外还有一次提交"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-回执丢失检查点之外还有一次提交",
+      "kind": "paragraph",
+      "text": "假设工具要为订单 `order-42` 预留 3 件商品。服务端已经提交预留，但回执在途中丢失；Harness 的检查点里只剩“准备调用”。此时重新执行，可能多占 3 件库存；直接跳过，又可能漏掉一个实际上没有到达服务端的请求。两种情况在调用方都可能表现为超时。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-回执丢失检查点之外还有一次提交",
+      "kind": "paragraph",
+      "text": "先把三种标识分开：会话 ID 用来串起对话，调用尝试 ID 用来追踪每一次传输，**业务操作键**用来识别“这次订单预留”。重试会产生新的尝试，仍须沿用已经保存的业务操作键。只对参数取哈希也不够：两张不同订单都预留 3 件，并不代表同一项业务。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-先预测再运行",
+      "kind": "heading",
+      "text": "先预测，再运行"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-先预测再运行",
+      "kind": "paragraph",
+      "text": "随书提供了一个[标准库实验](../examples/harness/README.md)。调用方检查点和接收方预留记录各在一个 SQLite 文件里；故障发生在接收方提交之后、调用方保存回执之前。两份数据库没有共同的事务。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-先预测再运行",
+      "kind": "fence",
+      "text": "python examples/harness/recovery.py"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-先预测再运行",
+      "kind": "paragraph",
+      "text": "运行前写下两种方案各会预留多少件：普通重试只看本地检查点；幂等重试要求接收方按业务键查重。然后核对实际结果："
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-先预测再运行",
+      "kind": "table",
+      "text": "| 方案 | 丢失回执后的本地状态 | 恢复后的调用尝试 | 最终预留记录 / 件数 |\n| --- | --- | --- | --- |\n| 普通重试 | `unknown` | 2 次 | 2 条 / 6 件 |\n| 接收方按同一业务键去重 | `unknown` | 2 次 | 1 条 / 3 件 |"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-先预测再运行",
+      "kind": "paragraph",
+      "text": "两组实验都写了检查点，差别在接收方是否识别重复业务。`unknown` 只描述调用方的知识状态，不能据此认定外部操作失败。实验的故障是可控异常；回归测试还会启动新 Python 进程恢复，检查关键状态确实保存在数据库里。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-同键重试怎样找回原回执",
+      "kind": "heading",
+      "text": "同键重试怎样找回原回执"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-同键重试怎样找回原回执",
+      "kind": "fence",
+      "text": "ch15-lost-receipt"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-同键重试怎样找回原回执",
+      "kind": "paragraph",
+      "text": "从上往下看：接收方先把业务键和预留记录一起提交，回执随后丢失。恢复时，同一个业务键查到旧记录，返回原回执；调用方这才补记成功。图中横跨两条线的空隙，就是本地检查点不能独自覆盖的故障窗口。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-同键重试怎样找回原回执",
+      "kind": "paragraph",
+      "text": "实验的 `reserve()` 用一个接收方事务完成查重和写入。相同键配相同数量，返回原回执；相同键配不同数量，拒绝执行。`execute()` 则在调用前持久化业务键与参数，成功后保存回执。先写业务数据、再另写去重标记，会在两次写入之间重新留下窗口。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-同键重试怎样找回原回执",
+      "kind": "paragraph",
+      "text": "这个设计只证明示例中的去重语义。接到真实服务时，还要核对键的租户与接口作用域、参数比较方式、记录保留期和并发行为。若去重记录已过期，旧请求仍可能再次生效。没有幂等接口的工具，应先按业务标识查询结果；查不清时进入人工核对或补偿流程。对任意 Shell 命令，不能承诺通用的“恰好执行一次”。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-在开源实现里核对什么",
+      "kind": "heading",
+      "text": "在开源实现里核对什么"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-在开源实现里核对什么",
+      "kind": "paragraph",
+      "text": "LangGraph [0.2.76 的 durable execution 文档](https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/docs/docs/concepts/durable_execution.md)说明，恢复从相应节点或入口重新执行；已经记录结果的 task 可以复用结果，开始后未成功完成的 task 仍可能重跑。因此，划分 task、保存检查点和让副作用可幂等处理，需要一起考虑。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-在开源实现里核对什么",
+      "kind": "paragraph",
+      "text": "读其他 Harness 时也可以顺着这条线查：恢复入口在哪里，哪些结果已经持久化，重复调用由谁识别，参数变了怎样拒绝。本节实验是原创的故障模型，没有调用 LangGraph，也不代表 Claude Code 的内部实现。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-从反例走到验收",
+      "kind": "heading",
+      "text": "从反例走到验收"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-从反例走到验收",
+      "kind": "paragraph",
+      "text": "把实验中的重试业务键换成新键，再运行一次。接收方会把它当成新预留。这说明幂等性依赖完整协议，不能只靠在函数名上加 `safe` 或 `retry`。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-从反例走到验收",
+      "kind": "paragraph",
+      "text": "为自己的工具至少留下下面几种用例。表中的副作用指业务写入，允许保留必要的拒绝与错误审计记录。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-从反例走到验收",
+      "kind": "table",
+      "text": "| 故障或输入 | 必须保持的性质 | 检查什么 |\n| --- | --- | --- |\n| 非法参数、权限拒绝 | 不执行业务写入 | 接收方调用计数与业务记录 |\n| 已提交、回执丢失 | 恢复不重复同一业务 | 业务键、调用尝试数、实际记录数 |\n| 相同键、不同参数 | 拒绝键被误用 | 错误类型与原记录仍未改变 |\n| 已保存成功回执 | 再次恢复复用结果 | 接收方没有新增调用 |\n| 取消时工具仍在运行 | 区分取消请求与动作终态 | 子进程退出、外部记录或人工核对结果 |"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-从反例走到验收",
+      "kind": "paragraph",
+      "text": "前四类中的输入与恢复行为由随书测试覆盖；权限和取消需在真实宿主另测。这个实验没有模拟并发调用方、网络和断电。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-从反例走到验收",
+      "kind": "paragraph",
+      "text": "更换模型或提示词后，用相同任务集再次验收。确定性故障实验检查协议是否守约，真实模型评测检查任务质量与波动，不能相互替代。每条记录保留任务版本、模型与配置、允许的操作、成功判据、实际副作用、耗时与费用；样本少时写明成功次数和总次数，不把一次跑通写成稳定能力。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch15",
+      "section": "ch15-从反例走到验收",
+      "kind": "paragraph",
+      "text": "Chip Huyen 的 [AI Engineering 作者仓库](https://github.com/chiphuyen/aie-book/blob/f375e0065ef19e4f411b809a2f9a2d65582db287/README.md)把评测、延迟、成本和反馈列为应用工程问题。本书将这些问题落实为上述检查；评测设计可继续读[提示词工程第 15 章](../prompt/ch15.md)与[大模型第 14 章](../llm/ch14.md)。"
     },
     {
       "lang": "zh",
@@ -20652,70 +20883,21 @@
       "unit": "ch15",
       "section": "ch15-未来架构的前瞻性分析",
       "kind": "paragraph",
-      "text": "把 Claude Code 的架构拆开看过，也看过行业往哪走，Agent Harness 接下来的演进方向大致是这几条："
+      "text": "后续扩展可以从现有瓶颈出发，而不是把所有系统都推向同一种架构。"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-未来架构的前瞻性分析",
-      "kind": "fence",
-      "text": "flowchart TD\n    subgraph 当前\n        C1[\"单体工具系统<br/>单进程内模块集合\"]\n        C2[\"被动执行模式<br/>等待用户指令\"]\n        C3[\"单技能 Agent<br/>擅长一类任务\"]\n        C4[\"隐式文本记忆<br/>片段式记忆\"]\n    end\n\n    subgraph 未来\n        F1[\"微服务工具系统<br/>独立进程，标准化协议通信\"]\n        F2[\"主动 Daemon 模式<br/>监听环境变化并主动行动\"]\n        F3[\"多技能编排器<br/>动态组合技能模块\"]\n        F4[\"显式知识图谱<br/>结构化记忆与推理\"]\n    end\n\n    C1 -->|\"MCP 驱动\"| F1\n    C2 -->|\"Daemon 模式\"| F2\n    C3 -->|\"技能编排\"| F3\n    C4 -->|\"知识图谱\"| F4\n\n    classDef currentStyle fill:#e8f4f8,stroke:#2980b9,stroke-width:1px\n    classDef futureStyle fill:#d4edda,stroke:#27ae60,stroke-width:1px\n\n    class C1,C2,C3,C4 currentStyle\n    class F1,F2,F3,F4 futureStyle"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-未来架构的前瞻性分析",
-      "kind": "paragraph",
-      "text": "**1. 从单体到微服务**"
+      "kind": "table",
+      "text": "| 遇到的问题 | 可以尝试的改动 | 新增的代价 |\n| --- | --- | --- |\n| 一个工具崩溃拖住整个会话 | 把该工具移到独立进程或服务 | 进程管理、鉴权、网络失败与跨边界恢复 |\n| 任务需要持续响应外部事件 | 加入调度器与持久任务记录 | 去重、重入、补跑和无人值守时的授权范围 |\n| 不同子任务需要不同工具和上下文 | 明确分工并编排多个执行单元 | 交接内容、共享状态、等待与失败汇总 |\n| 文本记忆难以限定项目与时效 | 为记忆加入来源、范围和过期条件 | 写入规则、冲突处理与检索评测 |"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-未来架构的前瞻性分析",
       "kind": "paragraph",
-      "text": "当前 Claude Code 的工具系统是一个单进程内的模块集合。随着 MCP 的成熟，未来的 Agent Harness 可能采用微服务架构 -- 每个工具或工具组运行在独立的进程中，通过标准化的协议通信。这样隔离更好，每个工具或工具组也能单独扩展、单独部署。"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-未来架构的前瞻性分析",
-      "kind": "paragraph",
-      "text": "**2. 从被动到主动**"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-未来架构的前瞻性分析",
-      "kind": "paragraph",
-      "text": "当前 Agent 的执行模式是被动的 -- 等待用户指令后才行动。Daemon 模式将使 Agent 变为主动的 -- 它可以监听环境变化并主动采取行动。这对 Prompt 设计提出了新的要求：Agent 需要判断\"这个变化是否需要通知用户\"以及\"这个问题我是否可以自主处理\"。"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-未来架构的前瞻性分析",
-      "kind": "paragraph",
-      "text": "**3. 从单技能到多技能编排**"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-未来架构的前瞻性分析",
-      "kind": "paragraph",
-      "text": "当前一个 Agent 通常擅长一类任务。未来的 Agent Harness 可能是一个\"技能编排器\"，根据任务类型动态组合不同的技能模块。例如，一个代码变更的 Agent 自动编排代码分析、测试生成、代码审查、文档更新四个技能模块。"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-未来架构的前瞻性分析",
-      "kind": "paragraph",
-      "text": "**4. 从隐式记忆到显式知识图谱**"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-未来架构的前瞻性分析",
-      "kind": "paragraph",
-      "text": "当前的记忆系统把记忆存成一段段文本，谈不上结构。未来的记忆可能是结构化的知识图谱 -- Agent 不仅记住\"用户喜欢 Jest\"，还能记住\"项目 A 使用 Jest，项目 B 使用 Vitest，因为...\"。这样的记忆能让检索和推理都更精确。"
+      "text": "MCP 能提供通信接口，但不会自动解决工具隔离和事务问题。结构化记忆也不必立即变成知识图谱。每次扩展先确定要改善哪一种失败，再用同一组任务比较改动前后的结果。"
     },
     {
       "lang": "zh",
@@ -20869,7 +21051,7 @@
       "unit": "ch15",
       "section": "ch15-延伸练习实现一个最小-agent-harness",
       "kind": "paragraph",
-      "text": "**最小可运行案例：** 把模型、工具与回填串成一个最小 harness（Python 3.12 标准库，无第三方依赖；这是教学简化模型，不是 Claude Code 源码）。把代码存成 `case.py` 后运行 `python case.py`。"
+      "text": "**最小可运行案例：** 用固定输入观察请求、工具执行和结果三步（Python 3.12 标准库，无第三方依赖）。这里的调用是写死的，没有连接模型，也没有实现通用调度。把代码存成 `case.py` 后运行 `python case.py`；掌握三步关系后，再完成 15.4 的恢复实验。"
     },
     {
       "lang": "zh",
@@ -20911,7 +21093,7 @@
       "unit": "ch15",
       "section": "ch15-关键要点",
       "kind": "list",
-      "text": "2. **工厂函数 + Fail-closed 默认值：** `buildTool` 模式让工具定义保持精简，默认值选择最保守的策略（不安全、有副作用、需确认），工具显式覆盖以声明安全性。这种 fail-closed 策略确保了新工具在安全审查通过之前不会产生危险行为。"
+      "text": "2. **工具契约与默认拒绝：** 工厂函数统一工具定义，输入 Schema 检查参数，权限策略决定是否执行。默认拒绝能减少漏配时的暴露，但仍需测试路径解析、授权范围和执行入口。"
     },
     {
       "lang": "zh",
@@ -20932,7 +21114,7 @@
       "unit": "ch15",
       "section": "ch15-关键要点",
       "kind": "list",
-      "text": "5. **断路器保护：** 连续失败计数、最大恢复次数、降级策略 -- 这些机制确保智能体在面对持续错误时优雅降级，而非无限循环。Claude Code 把阈值定在连续失败 3 次，这个数字来自实际观测：超过 3 次通常是系统性问题，重试无意义。"
+      "text": "5. **恢复先分类：** 区分输入错误、暂时不可用与结果未知。限制重试预算；需要断路器时明确冷却与探测规则。外部副作用的去重由接收方协议保证，本地检查点不能单独完成这件事。"
     },
     {
       "lang": "zh",
@@ -20988,7 +21170,7 @@
       "unit": "ch15",
       "section": "ch15-156-搭建-agent-harness常见翻车-正确做法",
       "kind": "table",
-      "text": "| 常见翻车 | 正确做法 |\n|---------|---------|\n| 用手写递归实现对话循环，状态一多就没法调 | 循环优于递归：`while(true)` + `continue`，状态在固定位置重赋值（15.1 原则一） |\n| 工具参数校验、权限检查、说明文案各写各的，改一处漏两处 | Schema 驱动：Zod 一份定义同时派生三者（15.1 原则二） |\n| 权限做成一道总开关，要么全放要么全拦 | 渐进式四阶段：前一段拒了，后一段不必跑（15.1 原则三） |\n| 先跑通再补权限，结果第一次真跑就删了不该删的东西 | 安全线先立：Step 3 权限管线排在工具系统之后、上下文管理之前（15.2） |\n| 全量加载所有工具、所有记忆，启动慢、上下文也大 | 渐进披露：用到才加载（15.2 Step 2/5） |\n| 钩子写成常驻进程，跟主流程捆在一起 | 钩子只做扩展点：独立命令或 HTTP 端点，按标准 JSON 进出（15.1 原则五） |\n| 循环依赖缠在一起，改一处崩一片 | 打破循环依赖：把共享状态抽成独立模块（15.3） |\n| 直接照搬 Claude Code 的每个设计，不管自己场景 | 学原则不学形状：先问这个决策在自己的约束下还成立吗（15.1） |"
+      "text": "| 常见翻车 | 正确做法 |\n|---------|---------|\n| 用手写递归实现对话循环，状态一多就没法调 | 循环优于递归：`while(true)` + `continue`，状态在固定位置重赋值（15.1 原则一） |\n| 工具字段变化后，输入校验与接口描述不一致 | 共用参数定义，权限策略另行实现并测试（15.1 原则二） |\n| 权限做成一道总开关，要么全放要么全拦 | 渐进式四阶段：前一段拒了，后一段不必跑（15.1 原则三） |\n| 先跑通再补权限，结果第一次真跑就删了不该删的东西 | 安全线先立：Step 3 权限管线排在工具系统之后、上下文管理之前（15.2） |\n| 全量加载所有工具、所有记忆，启动慢、上下文也大 | 渐进披露：用到才加载（15.2 Step 2/5） |\n| 假设事后钩子能撤销已经发生的操作 | 写明事件时机、返回语义与失败处理；补偿需要额外设计（15.1 原则五） |\n| 循环依赖缠在一起，改一处崩一片 | 打破循环依赖：把共享状态抽成独立模块（15.3） |\n| 直接照搬 Claude Code 的每个设计，不管自己场景 | 学原则不学形状：先问这个决策在自己的约束下还成立吗（15.1） |"
     },
     {
       "lang": "zh",
@@ -21016,28 +21198,14 @@
       "unit": "ch15",
       "section": "ch15-156-搭建-agent-harness常见翻车-正确做法",
       "kind": "paragraph",
-      "text": "工业级 Harness 长什么样，Claude Code 是一个现成答案：对话管理、工具编排、权限控制、上下文工程、记忆系统、可观测性，装进同一个架构。"
+      "text": "回到章首的冷启动问题：取消后子进程是否退出，工具报错能否归类，换环境后配置是否可追溯。这些都需要运行记录和测试来回答。增加一个模块，还要确认它怎样影响已有的权限、状态与恢复路径。"
     },
     {
       "lang": "zh",
       "unit": "ch15",
       "section": "ch15-156-搭建-agent-harness常见翻车-正确做法",
       "kind": "paragraph",
-      "text": "Agent Harness 换掉的是决策位置：程序员不再规定每一步，只搭好框架，由机器在框架内自己决定下一步。框架的质量，就是智能体能力上限和安全下限。"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-156-搭建-agent-harness常见翻车-正确做法",
-      "kind": "paragraph",
-      "text": "全书反复回到同一组取舍：**在每一个决策点上，Claude Code 都选了更安全、更可控、更可观测的方案。** 循环优于递归（更易调试）、fail-closed 默认值（更安全）、渐进式压缩（更可控）、断路器保护（更稳健）。单看每一条都偏保守，合起来才是生产环境能信赖的系统。"
-    },
-    {
-      "lang": "zh",
-      "unit": "ch15",
-      "section": "ch15-156-搭建-agent-harness常见翻车-正确做法",
-      "kind": "paragraph",
-      "text": "未来的开发者要备两套本事：确定性编程，和为 AI 智能体搭 Harness 的\"元编程\"。Harness 的功夫在顺序上——先把安全守住，再放开能力。"
+      "text": "下一步可以选一个真实但范围有限的任务，留下输入、预期副作用和失败用例。先验证正常执行，再制造一次拒绝、一次中断和一次回执丢失。能说明每次操作发生了什么、哪些结果仍不确定，以及下一步该如何核对，这套 Harness 才有了继续扩展的依据。"
     },
     {
       "lang": "zh",

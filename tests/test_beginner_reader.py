@@ -147,6 +147,23 @@ class StationNavigation(unittest.TestCase):
                 self.assertEqual(set(self.HREF.findall(nav)), want,
                                  f"{path}: station {index + 1}")
 
+    def test_progress_counts_numbered_stations_not_dividers(self):
+        for lang, (path, _og, _label) in EDITIONS.items():
+            page = (ROOT / path).read_text(encoding="utf-8")
+            total = reader.LANGS[lang]["total"]
+            navs = self.NAVS.findall(page)
+            marks = [re.search(r'<span class="st-non">(.*?)</span>', nav).group(1)
+                     for nav in navs]
+            numbered = [mark for mark in marks
+                        if re.fullmatch(r"\d+ / \d+", mark)]
+            self.assertEqual(numbered,
+                             [f"{n} / {total}" for n in range(1, total + 1)],
+                             path)
+            t = reader.LANGS[lang]
+            self.assertEqual(set(marks) - set(numbered),
+                             {t["hero_progress"], t["part_progress"],
+                              t["keeper_progress"]}, path)
+
     def test_the_rows_are_not_written_by_a_script(self):
         for lang, (path, _og, _label) in EDITIONS.items():
             page = (ROOT / path).read_text(encoding="utf-8")

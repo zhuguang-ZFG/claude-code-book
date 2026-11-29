@@ -12,6 +12,8 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import bookctl
 import build_reports
+sys.path.insert(0, str(bookctl.VENDOR))
+from yuyu_book import checkpoint
 
 
 class EditionBuild(unittest.TestCase):
@@ -21,6 +23,62 @@ class EditionBuild(unittest.TestCase):
                       no_plain=False, regen_index=False)
         values.update(overrides)
         return argparse.Namespace(**values)
+
+    def test_epub_only_reuses_receipted_html_without_assembly_or_pdf(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            html = folder / "yuyu-pi-zh.html"
+            html.write_text("<html/>")
+            with mock.patch.object(checkpoint, "source_snapshot", return_value={"chapter.md": "sha"}):
+                checkpoint.write_html_checkpoint(html, {"chapter.md": "sha"})
+                with mock.patch.object(bookctl, "run") as run:
+                    result = bookctl.build(self.arguments(folder, epub_only=True, pdf=False))
+            self.assertEqual(result, 0)
+            self.assertEqual(run.call_count, 1)
+            self.assertIn("scripts/build_epub.py", run.call_args.args[0])
+            self.assertNotIn("yuyu_book", run.call_args.args[0])
+
+    def test_epub_only_without_evidence_never_runs_a_converter(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            (Path(temporary) / "yuyu-pi-zh.html").write_text("stale")
+            with mock.patch.object(bookctl, "run") as run:
+                self.assertEqual(bookctl.build(self.arguments(
+                    temporary, epub_only=True, pdf=False)), 1)
+                run.assert_not_called()
+
+    def test_epub_only_propagates_converter_failure_without_success_report(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            html = folder / "yuyu-pi-zh.html"
+            html.write_text("<html/>")
+            with mock.patch.object(checkpoint, "source_snapshot", return_value={"chapter.md": "sha"}):
+                checkpoint.write_html_checkpoint(html, {"chapter.md": "sha"})
+                with mock.patch.object(bookctl, "run", side_effect=subprocess.CalledProcessError(7, "epub")), \
+                        mock.patch.object(build_reports, "write_reports") as writer:
+                    self.assertEqual(bookctl.build(self.arguments(folder, epub_only=True, pdf=False)), 7)
+                    writer.assert_not_called()
+
+    def test_epub_only_rejects_changed_html_before_conversion(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            html = folder / "yuyu-pi-zh.html"
+            html.write_text("<html/>")
+            with mock.patch.object(checkpoint, "source_snapshot", return_value={"chapter.md": "sha"}):
+                checkpoint.write_html_checkpoint(html, {"chapter.md": "sha"})
+                html.write_text("modified HTML")
+                with mock.patch.object(bookctl, "run") as run:
+                    self.assertEqual(bookctl.build(self.arguments(folder, epub_only=True, pdf=False)), 1)
+                    run.assert_not_called()
+
+    def test_epub_only_rejects_ambiguous_or_conflicting_options(self):
+        for options in ({"out_dir": None}, {"pdf": True}, {"check": True},
+                        {"no_plain": True}, {"regen_index": True}, {"product": "site"}):
+            values = dict(epub_only=True, pdf=False)
+            values.update(options)
+            with self.subTest(options=options), mock.patch.object(bookctl, "run") as run, \
+                    mock.patch.object(build_reports, "write_reports"):
+                self.assertEqual(bookctl.build(self.arguments("unused", **values)), 2)
+                run.assert_not_called()
 
     def test_chinese_only_product_builds_one_epub_and_reports_it(self):
         with tempfile.TemporaryDirectory() as temporary:

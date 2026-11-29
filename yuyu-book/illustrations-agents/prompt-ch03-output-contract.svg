@@ -1,16 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="One set of facts is rendered for a reader and checked by a program before semantic review">
-  <path d="M72 310C230 300 478 315 650 304" opacity="0.18"/>
-  <circle cx="360" cy="74" r="38"/>
-  <path d="M343 74H377M360 57V91" opacity="0.6"/>
-  <text x="394" y="83" font-size="29" fill="currentColor" stroke="none">same facts</text>
-  <path d="M344 111C310 146 238 147 194 178M376 111C410 146 482 147 526 178"/>
-  <path d="M82 178H306V270H82Z"/>
-  <path d="M414 178H638V270H414Z"/>
-  <text x="112" y="222" font-size="28" fill="currentColor" stroke="none">reader note</text>
-  <text x="444" y="222" font-size="28" fill="currentColor" stroke="none">field check</text>
-  <path d="M112 244H266M444 244H596" opacity="0.4"/>
-  <path d="M194 270V294M526 270V294M194 294H526"/>
-  <circle cx="360" cy="294" r="24"/>
-  <path d="M349 294L358 303L373 284"/>
-  <text x="300" y="344" font-size="28" fill="currentColor" stroke="none">meaning review</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="One set of facts leaves as a reader note and as checked fields; prompt, schema, and program constrain shape only, so both paths still end in semantic review">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">prompt, schema and program shape the output</text>
+  <circle cx="360" cy="96" r="34"/>
+  <path d="M347 96H373M360 83V109" opacity="0.6"/>
+  <text x="404" y="106" font-size="28" fill="currentColor" stroke="none">same facts</text>
+  <path d="M340 128C300 148 240 156 172 170M380 128C420 148 480 156 528 170"/>
+  <rect x="40" y="170" width="264" height="92" rx="8"/>
+  <text x="172" y="210" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">reader note</text>
+  <text x="172" y="246" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">short and ordered</text>
+  <rect x="390" y="170" width="270" height="92" rx="8"/>
+  <text x="525" y="210" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">field check</text>
+  <text x="525" y="246" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">keys, types, quotes</text>
+  <path d="M172 262V318H332M525 262V318H388"/>
+  <path d="M344 308L332 318L344 328M388 328L376 318L388 308"/>
+  <circle cx="360" cy="318" r="26"/>
+  <path d="M350 318L358 326L372 309"/>
+  <text x="400" y="328" font-size="28" fill="currentColor" stroke="none">meaning review</text>
+  <text x="360" y="398" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">mechanical_ok is not correctness</text>
 </svg>

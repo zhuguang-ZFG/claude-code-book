@@ -21,6 +21,13 @@ class StructureGateTests(unittest.TestCase):
             path.write_text(text, encoding="utf-8")
             return audit_structure.audit(path)
 
+    def test_shipped_chapters_pass_strict_structure_gate(self):
+        output = io.StringIO()
+        with patch("sys.argv", ["audit_structure.py", "--check"]):
+            with redirect_stdout(output), redirect_stderr(output):
+                result = audit_structure.main()
+        self.assertEqual(result, 0, output.getvalue())
+
     def test_empty_manuscript_tree_fails_strict_mode(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(audit_structure, "ROOT", Path(directory)):
@@ -68,6 +75,29 @@ class StructureGateTests(unittest.TestCase):
         row = self.audit_text("# Chapter\n\n~~~mermaid\nflowchart LR\n  FIRST --> SECOND\n~~~\n")
         self.assertEqual(row["e2_principle_figure"], "Y")
         self.assertEqual(row["mermaid"], 1)
+
+    def test_illustration_blocks_count_as_real_figures(self):
+        for fence in ("```", "~~~"):
+            with self.subTest(fence=fence):
+                row = self.audit_text(
+                    f"# Chapter\n\n{fence}ill\nomp-ch02-counts\n{fence}\n")
+                self.assertEqual(row["e2_principle_figure"], "Y")
+                self.assertEqual(row["mermaid"], 0)
+
+    def test_invalid_illustration_blocks_do_not_supply_figures(self):
+        for info, body in (("Ill", "drawing"), ("ill example", "drawing"),
+                           ("ill", ""), ("ill", "../drawing"),
+                           ("ill", "first\nsecond")):
+            with self.subTest(info=info, body=body):
+                row = self.audit_text(f"# Chapter\n\n```{info}\n{body}\n```\n")
+                self.assertEqual(row["e2_principle_figure"], "n")
+
+    def test_hidden_illustration_blocks_do_not_supply_figures(self):
+        drawing = "```ill\nomp-ch02-counts\n```\n"
+        for text in (f"<!--\n{drawing}-->\n", f"````markdown\n{drawing}````\n"):
+            with self.subTest(text=text):
+                row = self.audit_text("# Chapter\n\n" + text)
+                self.assertEqual(row["e2_principle_figure"], "n")
 
     def test_versioned_binary_observation_is_a_verification_marker(self):
         row = self.audit_text("# Chapter\n\n本机 18.16.0 回「在线」且 exit 0（facts/print-mode-online.txt）。\n")

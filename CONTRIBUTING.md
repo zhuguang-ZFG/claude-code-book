@@ -49,6 +49,15 @@ python scripts/bookctl.py build --lang zh             # 只出中文版 HTML
 python scripts/bookctl.py build --regen-index         # 重建索引后继续完整构建
 ```
 
+长 PDF 构建会报告导航、测量打印、最终打印、索引扫描、页眉页码、校验和保存的进度；阻塞阶段每 15 秒报告已用时间。若 EPUB 转换失败，可以复用同目录中已经审计的 HTML，无须重打 PDF：
+
+```bash
+python scripts/bookctl.py build --product collected --out-dir .scratch/collected --pdf --epub
+python scripts/bookctl.py build --product collected --out-dir .scratch/collected --epub-only
+```
+
+`--epub-only` 必须明确指定输出目录，不能与 `--pdf` 或 `--check` 合用。HTML 审计完成后会生成同名 `.html.checkpoint.json`，记录 HTML 及构建输入的 SHA-256。恢复会核对文件及源码；缺少断点记录、HTML 被修改或构建输入变化时，需要重新构建 HTML。输入检查保守地覆盖所有册的清单、正文、配置、插图和构建代码，因此修改其他册也可能要求重新构建。PDF 阶段失败会恢复已审计的 HTML；进程被强制终止时，若 HTML 与断点不符，也会拒绝恢复。
+
 仓库根 `Makefile` 只是上面命令的薄包装；Windows 没有 make 时直接跑 `python scripts/bookctl.py ...`：
 
 ```bash

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 594" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="工具调用分为请求、执行与结果回填">
+<desc>模型提出读取 src/app.ts 的请求。宿主检查请求与权限后调用工具，返回文件内容或错误。结果成为后续模型请求的输入；只提出请求不代表读到了文件。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">请求发出后，还差哪几步</text>
+<rect x="40" y="70" width="480" height="90" rx="10"/>
+<text x="280" y="108" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">① 模型提出调用请求</text>
+<text x="280" y="144" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">read · src/app.ts</text>
+<path d="M280 160V202m-8-12 8 12 8-12"/>
+<rect x="40" y="204" width="480" height="90" rx="10"/>
+<text x="280" y="244" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">② 宿主处理请求</text>
+<text x="280" y="278" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">检查参数、权限，调用工具</text>
+<path d="M280 294V336m-8-12 8 12 8-12"/>
+<rect x="40" y="338" width="480" height="90" rx="10"/>
+<text x="280" y="378" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">③ 工具返回结果</text>
+<text x="280" y="412" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">文件内容，或失败原因</text>
+<path d="M280 428V470m-8-12 8 12 8-12"/>
+<rect x="40" y="472" width="480" height="70" rx="10"/>
+<text x="280" y="516" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">④ 后续模型请求带上结果</text>
+<text x="280" y="584" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">提出 read 请求 ≠ 已读到文件</text>
+</svg>

@@ -1,14 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A socket handshake establishes identity but every RPC still passes its own scope check">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <path d="M84 180H204M516 180H636"/>
-  <circle cx="136" cy="180" r="52"/>
-  <path d="M116 180H156M136 160V200" opacity="0.5"/>
-  <circle cx="584" cy="180" r="52"/>
-  <path d="M564 180H604M584 160V200" opacity="0.5"/>
-  <rect x="238" y="112" width="244" height="136" rx="8"/>
-  <text x="266" y="156" font-size="28" fill="currentColor" stroke="none">handshake</text>
-  <path d="M266 178H454" opacity="0.35"/>
-  <text x="272" y="216" font-size="28" fill="currentColor" stroke="none">RPC scope check</text>
-  <path d="M360 248V300M320 300H400"/>
-  <text x="274" y="338" font-size="28" fill="currentColor" stroke="none">connected != authorized</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A socket handshake only proves the connection; every RPC declares its own scope, checked centrally before the method runs, so a listed tool is still not an authorized tool">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">a socket is a connection, not a permission</text>
+  <circle cx="100" cy="190" r="48"/>
+  <text x="100" y="200" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">client</text>
+  <path d="M148 190H170"/>
+  <path d="M160 180L172 190L160 200"/>
+  <rect x="170" y="110" width="300" height="110" rx="8"/>
+  <text x="320" y="150" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">handshake</text>
+  <text x="320" y="186" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">short ticket, no grant</text>
+  <rect x="170" y="256" width="300" height="100" rx="8"/>
+  <text x="320" y="292" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">RPC scope check</text>
+  <text x="320" y="328" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">RpcAuthorization.ts</text>
+  <path d="M320 220V256"/>
+  <path d="M310 246L320 258L330 246"/>
+  <path d="M470 256H488"/>
+  <path d="M478 246L490 256L478 266"/>
+  <rect x="488" y="196" width="220" height="120" rx="8"/>
+  <text x="598" y="246" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">method runs</text>
+  <text x="598" y="282" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">declared only</text>
+  <text x="360" y="400" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">a listed tool is not an authorized tool</text>
 </svg>

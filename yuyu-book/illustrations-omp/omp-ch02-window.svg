@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 598" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="磁盘保存的记录不等于模型本轮收到的内容">
+<desc>磁盘上保存项目文件和会话记录。宿主选择相关内容放进本轮请求；规则、当前问题、文件片段和工具结果共同占窗口。旧记录被保存不保证每轮都被发送。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">文件还在，输入未必还带着</text>
+<rect x="42" y="72" width="476" height="100" rx="10"/>
+<text x="280" y="112" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">磁盘上的项目与会话</text>
+<text x="280" y="151" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">可以保存完整记录</text>
+<path d="M280 173V252m-8-12 8 12 8-12"/>
+<text x="152" y="221" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">选择内容</text>
+<rect x="42" y="254" width="476" height="240" rx="10"/>
+<text x="280" y="298" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">模型的本轮输入</text>
+<rect x="66" y="320" width="428" height="63" rx="10"/>
+<text x="280" y="361" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">规则 · 当前问题</text>
+<rect x="66" y="400" width="428" height="63" rx="10"/>
+<text x="280" y="441" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">文件片段 · 工具结果</text>
+<text x="280" y="533" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">这些内容共同占用窗口</text>
+<text x="280" y="571" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">保存过 ≠ 本轮已发送</text>
+</svg>

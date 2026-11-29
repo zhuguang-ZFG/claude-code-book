@@ -41,10 +41,11 @@ Omp 默认加载自己的通俗层登记表，包括术语标注、档位芯片�
   按 manifest 的 `product` 键算出（缺省或 `book` → 裸名，`omp` → `-omp` 兄弟），`revisions` 与主题索引
   两个由 manifest 的 `revisions_registry` / `subject_index_registry` 键给出（后者为 `null`，所以 omp
   不排书末索引），骨架与来源则由命令行 `--manifest` / `--sources` 给出
+- 2026-11-29：第 1、2 章的 11 张文字 JPEG 已退出书稿引用；其信息重整为 6 张中文 SVG 和可复制正文，旧图源仍保留。
 - 插画双轨：章节内 `images/*.jpg` 相对路径嵌入；正文有 13 张 Mermaid，覆盖全部七篇，
   已达到每篇 ≥1、全书 ≥12 的要求。16 张已知问题图的替换记录见 `overhaul/ILLUST-CHECKLIST.md`。
-- 第三轨：`yuyu-book/illustrations-omp/` 的内联 SVG，47 份 = 39 枚单元章徽（64×64，每单元一枚）
-  + 7 幅篇题刻（200×140，每篇一幅）+ 1 幅正文插图（`omp-session-disk.svg`，第 7 章），走御舆同一个 `art._read()` 门禁；
+- 第三轨：`yuyu-book/illustrations-omp/` 的内联 SVG，64 份 = 39 枚单元章徽（64×64，每单元一枚）
+  + 7 幅篇题刻（200×140，每篇一幅）+ 18 幅正文插图（第 1–6 章十七张中文机制图及第 7 章的 `omp-session-disk.svg`），走御舆同一个 `art._read()` 门禁；
   进度与字节账在 `docs/yuyu-overhaul/ILLUST-SYNC.md` 第九、十节
 
 ## 本机已验证（America/Adak 对应机器本地时间 2026-11-04）
@@ -94,3 +95,5 @@ powershell -File omp/overhaul/ci-local.ps1
 `python scripts/draw_omp_illustrations.py` 默认先写预览；确认后加 `--out-dir omp/images` 更新六张正文插图。
 脚本用项目已有 Pillow 与本机中文字体绘制；字体选择、单图生成和语义约束见
 `omp/overhaul/PYTHON-ILLUSTRATIONS.md`。重新生成后需构建 Omp 并检查 HTML/PDF 中的字与箭头。
+
+- 2026-11-29 续：第 3、4 章退出 11 处文字 JPEG 引用，改为 5 张中文 SVG 与正文表格；前四章共退出 22 处 JPEG 引用，旧图源保留。

@@ -150,6 +150,7 @@ def chapter_article(lang: str, unit_id: str = CHAPTER) -> str:
     notes = plain.load_notes(manifest)
     layer = plain.Layer(glosses, lang)
     mapping = {u["id"]: u["id"] for u, _k, _p in unit_stream(manifest)}
+    local_targets = {u[lang]: u["id"] for u, _k, _p in unit_stream(manifest)}
     for unit_def, kind, part in unit_stream(manifest):
         unit = load_unit(unit_def, kind, lang, REPO_ROOT)
         unit.part = part
@@ -161,10 +162,13 @@ def chapter_article(lang: str, unit_id: str = CHAPTER) -> str:
             diagrams = mermaid.source_fallback(unit.blocks, {})
         payload = render.render_unit(
             unit, mapping, diagrams=diagrams, gloss=layer,
-            tiers=paths.get(unit.id))
+            tiers=paths.get(unit.id), local_targets=local_targets)
         if unit.id == unit_id:
             article = _article(payload, manifest, sources, lang, notes=notes)
-            return _INTERNAL.sub(rf'href="{BOOK}#\1"', article)
+            local_ids = set(re.findall(r'\bid="([^"]+)"', article))
+            return _INTERNAL.sub(
+                lambda match: (match.group(0) if match.group(1) in local_ids else
+                               f'href="{BOOK}#{match.group(1)}"'), article)
     raise ValueError(f"sample chapter: missing source for {unit_id}")
 
 

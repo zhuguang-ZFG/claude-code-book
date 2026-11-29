@@ -1,16 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Disk changes and module cache changes diverge until the host process restarts">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <path d="M74 74H250V238H74Z"/>
-  <path d="M74 74L98 50H250" opacity="0.55"/>
-  <text x="106" y="132" font-size="28" fill="currentColor" stroke="none">DISK</text>
-  <path d="M108 166H208M108 196H184" opacity="0.4"/>
-  <rect x="354" y="92" width="292" height="146" rx="8"/>
-  <text x="388" y="144" font-size="28" fill="currentColor" stroke="none">MODULE CACHE</text>
-  <path d="M388 178H608M388 206H566" opacity="0.4"/>
-  <path d="M250 158H354" stroke-dasharray="8 8"/>
-  <path d="M338 148L352 158L338 168"/>
-  <text x="270" y="136" font-size="28" fill="currentColor" stroke="none">cache</text>
-  <path d="M500 238V284H220V246"/>
-  <path d="M210 237L220 249L230 237"/>
-  <text x="292" y="326" font-size="28" fill="currentColor" stroke="none">restart reloads the module</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Editing a file on disk changes the source, but the imported module keeps the old text; recreating the instance re-runs initialization without dropping the module cache, and only a new host process reads the edit">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">re-init runs, the module stays</text>
+  <path d="M74 84H280V248H74Z"/>
+  <path d="M74 84L98 60H280" opacity="0.55"/>
+  <text x="177" y="128" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">DISK</text>
+  <text x="177" y="166" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">prompt edited</text>
+  <rect x="390" y="84" width="280" height="164" rx="8"/>
+  <text x="530" y="128" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">MODULE CACHE</text>
+  <text x="530" y="166" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">old text in memory</text>
+  <path d="M280 166H390" stroke-dasharray="8 8"/>
+  <path d="M374 156L388 166L374 176"/>
+  <text x="335" y="146" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">import</text>
+  <rect x="40" y="292" width="320" height="96" rx="8"/>
+  <text x="200" y="326" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">instance dispose</text>
+  <text x="200" y="362" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">new init, old text</text>
+  <rect x="380" y="292" width="300" height="96" rx="8"/>
+  <text x="530" y="326" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">host restart</text>
+  <text x="530" y="362" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">module re-imported</text>
+  <path d="M530 248V292"/>
+  <path d="M177 248V292"/>
+  <path d="M360 340H380"/>
+  <path d="M366 330L380 340L366 350"/>
+  <text x="360" y="424" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">the same process keeps the imported module</text>
+  <text x="360" y="456" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">only a new process reads the edit</text>
 </svg>

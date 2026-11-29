@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 518" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="内置搜索与项目命令需要分别检查">
+<desc>文件搜索可以走 omp 的进程内原生实现。项目测试可能调用外部的 Python、Node 等程序，仍需安装运行时、项目依赖并设置正确工作目录。搜索成功不能证明测试环境齐备。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">同样叫工具，依赖不相同</text>
+<rect x="40" y="74" width="480" height="158" rx="10"/>
+<text x="280" y="114" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">找文件 / 搜文本</text>
+<text x="280" y="164" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">omp → 进程内原生实现</text>
+<text x="280" y="206" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">不必单独启动系统 rg</text>
+<rect x="40" y="260" width="480" height="158" rx="10"/>
+<text x="280" y="300" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">运行项目测试</text>
+<text x="280" y="350" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">omp → 项目命令与运行时</text>
+<text x="280" y="392" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">核对依赖、目录、退出结果</text>
+<text x="280" y="474" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">搜索能用 ≠ 测试环境已齐</text>
+</svg>

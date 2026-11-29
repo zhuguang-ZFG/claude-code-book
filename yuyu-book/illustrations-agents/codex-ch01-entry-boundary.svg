@@ -1,17 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Interactive CLI, exec, and app-server entries share a runtime but expose different completion evidence">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <rect x="54" y="54" width="164" height="64" rx="7"/>
-  <rect x="54" y="148" width="164" height="64" rx="7"/>
-  <rect x="54" y="242" width="164" height="64" rx="7"/>
-  <text x="104" y="94" font-size="28" fill="currentColor" stroke="none">CLI</text>
-  <text x="99" y="188" font-size="28" fill="currentColor" stroke="none">exec</text>
-  <text x="82" y="282" font-size="28" fill="currentColor" stroke="none">server</text>
-  <path d="M218 86C278 104 292 148 320 168M218 180H320M218 274C278 256 292 212 320 192"/>
-  <rect x="320" y="132" width="170" height="96" rx="8"/>
-  <text x="348" y="188" font-size="28" fill="currentColor" stroke="none">runtime</text>
-  <path d="M490 180H554"/>
-  <path d="M544 170L556 180L544 190"/>
-  <rect x="556" y="132" width="112" height="96" rx="8"/>
-  <text x="582" y="174" font-size="28" fill="currentColor" stroke="none">OS</text>
-  <text x="584" y="205" font-size="28" fill="currentColor" stroke="none">I/O</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Interactive CLI, exec, and app-server all reach the same runtime and operating-system boundary, but each entry has a different completion condition">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">one runtime, three completion conditions</text>
+  <rect x="20" y="84" width="240" height="76" rx="7"/>
+  <rect x="20" y="182" width="240" height="76" rx="7"/>
+  <rect x="20" y="280" width="240" height="76" rx="7"/>
+  <text x="140" y="114" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">CLI</text>
+  <text x="140" y="150" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">process + diff</text>
+  <text x="140" y="212" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">exec</text>
+  <text x="140" y="248" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">exit + events</text>
+  <text x="140" y="310" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">app-server</text>
+  <text x="140" y="346" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">request + end</text>
+  <path d="M260 118C278 130 288 144 300 158M260 216H300M260 314C278 302 288 288 300 274"/>
+  <rect x="300" y="150" width="200" height="132" rx="8"/>
+  <text x="400" y="202" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">runtime</text>
+  <text x="400" y="238" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">sessions</text>
+  <path d="M500 216H530"/>
+  <path d="M520 206L532 216L520 226"/>
+  <rect x="530" y="150" width="170" height="132" rx="8"/>
+  <text x="615" y="202" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">OS</text>
+  <text x="615" y="238" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">files</text>
+  <text x="360" y="406" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">each entry has its own completion evidence</text>
 </svg>

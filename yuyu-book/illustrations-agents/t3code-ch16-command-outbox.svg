@@ -1,22 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A command, event, projection, receipt, and outbox effect commit together before the worker performs side effects">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <rect x="44" y="136" width="126" height="88" rx="7"/>
-  <text x="58" y="188" font-size="28" fill="currentColor" stroke="none">command</text>
-  <path d="M170 180H224"/>
-  <path d="M212 170L226 180L212 190"/>
-  <rect x="226" y="72" width="238" height="216" rx="8"/>
-  <text x="278" y="112" font-size="28" fill="currentColor" stroke="none">transaction</text>
-  <rect x="254" y="136" width="82" height="44" rx="5"/>
-  <rect x="352" y="136" width="82" height="44" rx="5"/>
-  <rect x="254" y="204" width="82" height="44" rx="5"/>
-  <rect x="352" y="204" width="82" height="44" rx="5"/>
-  <text x="270" y="165" font-size="28" fill="currentColor" stroke="none">evt</text>
-  <text x="370" y="165" font-size="28" fill="currentColor" stroke="none">view</text>
-  <text x="266" y="233" font-size="28" fill="currentColor" stroke="none">rct</text>
-  <text x="374" y="233" font-size="28" fill="currentColor" stroke="none">fx</text>
-  <path d="M464 180H524"/>
-  <path d="M514 170L528 180L514 190"/>
-  <circle cx="596" cy="180" r="58"/>
-  <path d="M572 180H620M596 156V204" opacity="0.55"/>
-  <text x="526" y="278" font-size="28" fill="currentColor" stroke="none">after commit</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A command event, projection, receipt, and outbox effect commit in one transaction; the worker runs external side effects only after the commit, so an accepted command is not finished work">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">commit the intent, then run the side effect</text>
+  <rect x="24" y="150" width="140" height="92" rx="7"/>
+  <text x="94" y="190" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">command</text>
+  <text x="94" y="222" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">decision</text>
+  <path d="M164 196H180"/>
+  <path d="M170 186L182 196L170 206"/>
+  <rect x="180" y="76" width="270" height="248" rx="8"/>
+  <text x="315" y="114" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">one transaction</text>
+  <rect x="196" y="140" width="110" height="52" rx="5"/>
+  <rect x="326" y="140" width="110" height="52" rx="5"/>
+  <rect x="196" y="210" width="110" height="52" rx="5"/>
+  <rect x="326" y="210" width="110" height="52" rx="5"/>
+  <text x="251" y="174" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">event</text>
+  <text x="381" y="174" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">view</text>
+  <text x="251" y="244" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">receipt</text>
+  <text x="381" y="244" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">outbox</text>
+  <path d="M450 196H544"/>
+  <path d="M532 186L546 196L532 206"/>
+  <text x="497" y="172" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">commit</text>
+  <circle cx="600" cy="196" r="60"/>
+  <text x="600" y="206" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">worker</text>
+  <text x="600" y="344" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">retire, not replay</text>
+  <text x="360" y="408" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">subscribers are notified after the commit</text>
+  <text x="360" y="446" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">confirmation is not completion</text>
 </svg>

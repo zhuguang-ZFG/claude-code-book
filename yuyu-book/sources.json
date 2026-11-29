@@ -947,5 +947,55 @@
     "license_en": "MIT (SPDX: MIT); linked, never republished",
     "scope": "第 4 章 §4.3.6、第 7 章 §7.5 与第 14 章 §14.1.1 的对照面之一：本机装有 omp 18.15.0，--approval-mode 四值与 --auto-approve、三角色模型与 --prewalk、--plan-yolo，以及 compress、find、toks 子命令都取自本机该版本 --help。只作对照，不作依据。",
     "scope_en": "One of the cross-checks in Chapter 4 §4.3.6, Chapter 7 §7.5, and Chapter 14 §14.1.1: omp 18.15.0 runs on this machine; the four --approval-mode values plus --auto-approve, the three model roles with --prewalk and --plan-yolo, and the compress, find, and toks subcommands all come from that build's --help. Cross-check only, never evidence."
+  },
+  "gh-langgraph-durable": {
+    "title": "LangGraph durable execution",
+    "authority": "LangChain (langchain-ai/langgraph)",
+    "kind": "github",
+    "url": "https://github.com/langchain-ai/langgraph/blob/2e36189c165c1100d65dce52d3c43e084fc27a9f/docs/docs/concepts/durable_execution.md",
+    "pinned": {
+      "tag": "0.2.76",
+      "commit": "2e36189c165c1100d65dce52d3c43e084fc27a9f"
+    },
+    "snapshot": "2026-11-28 读取固定提交下 durable_execution.md 与 LICENSE；核对 tag 指向。",
+    "snapshot_en": "2026-11-28: Read durable_execution.md and LICENSE at the pinned commit on 2026-11-28; resolved the tag to that commit.",
+    "accessed": "2026-11-28",
+    "license": "MIT；仅链接引用，随书实验为原创",
+    "license_en": "MIT; linked only. The accompanying experiment is original.",
+    "scope": "第 15 章：恢复起点、task 结果复用、未完成任务重跑与副作用幂等；不作为 Claude Code 内部实现证据。",
+    "scope_en": "Chapter 15: replay boundaries, stored task results, unfinished tasks and idempotent effects; not evidence of Claude Code internals."
+  },
+  "gh-aie-book": {
+    "title": "AI Engineering author resources",
+    "authority": "Chip Huyen (chiphuyen/aie-book)",
+    "kind": "github",
+    "url": "https://github.com/chiphuyen/aie-book/blob/f375e0065ef19e4f411b809a2f9a2d65582db287/README.md",
+    "pinned": {
+      "commit": "f375e0065ef19e4f411b809a2f9a2d65582db287"
+    },
+    "snapshot": "2026-11-28 读取作者仓库固定提交的 README，核对评测、成本、延迟和反馈的内容范围。",
+    "snapshot_en": "2026-11-28: Read the pinned author README on 2026-11-28, checking its scope on evaluation, cost, latency and feedback.",
+    "accessed": "2026-11-28",
+    "license": "作者保留权利；仅链接引用，不转载书籍或仓库资产",
+    "license_en": "Rights retained by the author; linked only, with no book text or repository assets republished.",
+    "scope": "第 15 章：把评测、延迟、成本和反馈作为应用工程问题；不把书目简介当作章节实测证据。",
+    "scope_en": "Chapter 15: evaluation, latency, cost and feedback as application concerns; catalogue descriptions are not experimental evidence."
+  },
+  "gh-messages-sdk": {
+    "title": "Anthropic Python SDK: Messages protocol types",
+    "authority": "Anthropic (anthropics/anthropic-sdk-python)",
+    "kind": "github",
+    "url": "https://github.com/anthropics/anthropic-sdk-python/tree/2eb941512885bdea844cb46e3f93b60ffa51973b",
+    "pinned": {
+      "tag": "v0.75.0",
+      "commit": "2eb941512885bdea844cb46e3f93b60ffa51973b"
+    },
+    "snapshot": "2026-11-28 读取固定提交的消息角色、工具结果、请求参数、停止原因、JSON 增量类型、helpers.md 与 MIT LICENSE；核对 tag 指向。",
+    "snapshot_en": "2026-11-28: Read the pinned message roles, tool-result and request parameters, stop reasons, JSON delta types, helpers.md and MIT LICENSE; resolved the tag.",
+    "accessed": "2026-11-28",
+    "license": "MIT；链接引用字段契约，随书实验为原创",
+    "license_en": "MIT; linked for field contracts. The accompanying experiment is original.",
+    "scope": "第 2、3 章：Messages 的 user/assistant 角色、顶层 system、tool_use_id、end_turn 和 partial_json；不作为 Claude Code 内部调度实现的证据。",
+    "scope_en": "Chapters 2 and 3: user/assistant roles, top-level system, tool_use_id, end_turn and partial_json; not evidence of Claude Code internal scheduling."
   }
 }

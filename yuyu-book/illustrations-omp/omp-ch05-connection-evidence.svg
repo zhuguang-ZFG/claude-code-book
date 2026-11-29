@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 554" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="连接检查的三份证据">
+<desc>模型目录里有条目，只证明可以找到型号；选择具体模型并确认凭证来源，仍不能证明远端接受了请求。最后向指定模型请求，核对完整回复与退出状态。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">通讯录、拨号、收到回复</text>
+<rect x="30" y="70" width="500" height="110" rx="10"/>
+<text x="280" y="111" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">① 目录里能找到</text>
+<text x="280" y="153" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">有条目，尚未证明密钥有效</text>
+<path d="M280 180V214m-8-12 8 12 8-12"/>
+<rect x="30" y="216" width="500" height="110" rx="10"/>
+<text x="280" y="257" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">② 选定型号与凭证来源</text>
+<text x="280" y="299" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">有来源，尚未证明服务接受</text>
+<path d="M280 326V360m-8-12 8 12 8-12"/>
+<rect x="30" y="362" width="500" height="110" rx="10"/>
+<text x="280" y="403" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">③ 指定目标发一次请求</text>
+<text x="280" y="445" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">核对完整回复与退出状态</text>
+<text x="280" y="520" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">三步结果分开记，才能定位失败</text>
+</svg>

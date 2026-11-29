@@ -1,17 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A repair is reviewed through baseline failure, one-line patch, passing tests, and final diff evidence">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <rect x="50" y="126" width="138" height="108" rx="8"/>
-  <rect x="218" y="126" width="138" height="108" rx="8"/>
-  <rect x="386" y="126" width="138" height="108" rx="8"/>
-  <rect x="554" y="126" width="116" height="108" rx="8"/>
-  <text x="62" y="174" font-size="28" fill="currentColor" stroke="none">baseline</text>
-  <text x="86" y="208" font-size="28" fill="currentColor" stroke="none">fail</text>
-  <text x="264" y="174" font-size="28" fill="currentColor" stroke="none">patch</text>
-  <text x="252" y="208" font-size="28" fill="currentColor" stroke="none">one line</text>
-  <text x="428" y="174" font-size="28" fill="currentColor" stroke="none">tests</text>
-  <text x="438" y="208" font-size="28" fill="currentColor" stroke="none">pass</text>
-  <text x="572" y="174" font-size="28" fill="currentColor" stroke="none">diff</text>
-  <text x="572" y="208" font-size="28" fill="currentColor" stroke="none">review</text>
-  <path d="M188 180H218M356 180H386M524 180H554"/>
-  <path d="M208 170L220 180L208 190M376 170L388 180L376 190M544 170L556 180L544 190"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A repair is reviewed through a failing baseline, a minimal patch, passing tests, and the final diff; a baseline may already carry uncommitted changes, tests prove behavior rather than diff size, and tool-call counts do not equal changed files">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">a green test is one link, not the audit</text>
+  <rect x="10" y="96" width="160" height="160" rx="8"/>
+  <text x="90" y="140" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">baseline</text>
+  <text x="90" y="176" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">fail first</text>
+  <text x="90" y="212" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">note state</text>
+  <rect x="190" y="96" width="160" height="160" rx="8"/>
+  <text x="270" y="140" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">patch</text>
+  <text x="270" y="176" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">one line</text>
+  <text x="270" y="212" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">may miss</text>
+  <rect x="370" y="96" width="160" height="160" rx="8"/>
+  <text x="450" y="140" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">tests</text>
+  <text x="450" y="176" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">pass</text>
+  <text x="450" y="212" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">not scope</text>
+  <rect x="550" y="96" width="160" height="160" rx="8"/>
+  <text x="630" y="140" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">diff</text>
+  <text x="630" y="176" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">review</text>
+  <text x="630" y="212" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">final scope</text>
+  <path d="M170 176H190M350 176H370M530 176H550"/>
+  <path d="M180 166L192 176L180 186M360 166L372 176L360 186M540 166L552 176L540 186"/>
+  <text x="360" y="300" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">a baseline may carry uncommitted changes</text>
+  <text x="360" y="342" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">tests prove behavior, not the size of the diff</text>
+  <text x="360" y="384" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">tool calls do not equal changed files</text>
+  <text x="360" y="426" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">read git diff --cached before committing</text>
 </svg>

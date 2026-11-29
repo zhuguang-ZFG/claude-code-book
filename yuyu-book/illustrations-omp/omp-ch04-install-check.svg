@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 524" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="安装验收要检查命令路径、版本、活动目录">
+<desc>先用当前 shell 定位命令，再检查版本和帮助，最后查询活动 agent 目录。命令路径对应运行程序，活动目录对应配置和数据；这些检查尚不证明模型请求成功。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">先找程序，再找它读的配置</text>
+<rect x="38" y="70" width="484" height="96" rx="10"/>
+<text x="280" y="109" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">① 当前 shell 找到谁</text>
+<text x="280" y="148" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">Get-Command / command -v</text>
+<path d="M280 166V202m-8-12 8 12 8-12"/>
+<rect x="38" y="204" width="484" height="96" rx="10"/>
+<text x="280" y="243" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">② 运行的版本与帮助</text>
+<text x="280" y="282" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">omp --version / --help</text>
+<path d="M280 300V336m-8-12 8 12 8-12"/>
+<rect x="38" y="338" width="484" height="96" rx="10"/>
+<text x="280" y="377" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">③ 活动 agent 目录</text>
+<text x="280" y="416" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">omp config path</text>
+<text x="280" y="486" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">安装验收后，再接模型</text>
+</svg>

@@ -1,16 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A run can contain several turns and only settles after retries, recovery, and queued work finish">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <rect x="54" y="138" width="142" height="84" rx="8"/>
-  <text x="94" y="188" font-size="28" fill="currentColor" stroke="none">start</text>
-  <rect x="246" y="54" width="142" height="70" rx="8"/>
-  <rect x="246" y="154" width="142" height="70" rx="8"/>
-  <rect x="246" y="254" width="142" height="70" rx="8"/>
-  <text x="278" y="98" font-size="28" fill="currentColor" stroke="none">turn 1</text>
-  <text x="278" y="198" font-size="28" fill="currentColor" stroke="none">turn 2</text>
-  <text x="278" y="298" font-size="28" fill="currentColor" stroke="none">turn 3</text>
-  <path d="M196 180H246M196 180C220 180 218 89 246 89M196 180H246M196 180C220 180 218 289 246 289"/>
-  <path d="M388 89H454V289H388M454 180H538"/>
-  <circle cx="600" cy="180" r="52"/>
-  <text x="568" y="190" font-size="28" fill="currentColor" stroke="none">settled</text>
-  <text x="224" y="342" font-size="28" fill="currentColor" stroke="none">retry / recovery / queue</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A run can contain several turns, each of which is one reply plus its tools; agent_end closes a single run while agent_settled is the only signal that Pi will not retry, recover, or drain a queued message">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">one run, several turns, one settle signal</text>
+  <rect x="40" y="150" width="150" height="92" rx="8"/>
+  <text x="115" y="190" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">input</text>
+  <text x="115" y="222" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">command</text>
+  <rect x="250" y="60" width="160" height="70" rx="8"/>
+  <rect x="250" y="180" width="160" height="70" rx="8"/>
+  <rect x="250" y="300" width="160" height="70" rx="8"/>
+  <text x="330" y="104" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">turn 1</text>
+  <text x="330" y="224" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">turn 2</text>
+  <text x="330" y="344" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">turn 3</text>
+  <path d="M190 196C220 196 220 95 250 95M190 196H250M190 196C220 196 220 335 250 335"/>
+  <path d="M410 95H450V215H504"/>
+  <path d="M410 215H450M410 335H450V215"/>
+  <path d="M494 205L506 215L494 225"/>
+  <circle cx="560" cy="215" r="56"/>
+  <text x="560" y="225" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">settled</text>
+  <text x="360" y="408" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">a turn is one reply plus the tools it called</text>
+  <text x="360" y="446" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">only agent_settled says Pi will not continue</text>
 </svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A lost receipt leaves the caller uncertain after the receiver commits. Retrying the same operation key returns the original receipt.">
+<g fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle">
+<text class="il-big" x="132" y="42" font-size="32">CALLER</text>
+<text class="il-big" x="588" y="42" font-size="32">RECEIVER</text>
+<text class="il-big" x="132" y="80" font-size="28">checkpoint</text>
+<text class="il-big" x="588" y="80" font-size="28">ledger</text>
+</g>
+<path d="M132 102v12m0 90v221m0 86v11M588 102v142m0 96v135m0 40v7" stroke-dasharray="5 9" opacity=".5"/>
+<rect x="30" y="114" width="204" height="90" rx="8"/>
+<g fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="28">
+<text class="il-big" x="132" y="146">persist key</text><text class="il-big" x="132" y="186">order-42</text>
+</g>
+<path d="M234 180L580 230m-18-15 18 15-23 6"/>
+<text class="il-big" x="392" y="185" fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="28">reserve 3</text>
+<rect x="486" y="244" width="204" height="96" rx="8"/>
+<g fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="28">
+<text class="il-big" x="588" y="279">key + effect</text><text class="il-big" x="588" y="319">one commit</text>
+</g>
+<path d="M486 312L385 345M325 360L140 407m14-20-14 20 24 3" stroke-dasharray="6 7"/>
+<path class="il-cinnabar" d="M341 337l28 32m0-32-28 32" stroke-width="4"/>
+<text class="il-big" x="346" y="407" fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="30">receipt lost</text>
+<rect x="30" y="425" width="204" height="86" rx="8"/>
+<g fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="28">
+<text class="il-big" x="132" y="456">unconfirmed</text><text class="il-big" x="132" y="496">unknown</text>
+</g>
+<path d="M234 463h344m-18-10 18 10-18 10"/>
+<text class="il-big" x="389" y="451" fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="28">same key</text>
+<g fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="28">
+<text class="il-big" x="588" y="502">reuse result</text>
+</g>
+<path d="M588 527H142m18-10-18 10 18 10"/>
+<text class="il-big" x="361" y="567" fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="28">original receipt; record success</text>
+<path d="M36 594h648" opacity=".35"/>
+<text class="il-big" x="360" y="641" fill="currentColor" stroke="none" font-family="sans-serif" text-anchor="middle" font-size="30">2 attempts / 1 reservation</text>
+</svg>

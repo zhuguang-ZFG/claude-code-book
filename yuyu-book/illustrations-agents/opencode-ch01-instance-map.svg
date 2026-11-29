@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="An OpenCode instance connects project configuration, sessions, tools, and server state">
-  <path d="M68 314C240 304 472 316 650 306" opacity="0.18"/>
-  <circle cx="360" cy="180" r="66"/>
-  <text x="326" y="172" font-size="28" fill="currentColor" stroke="none">instance</text>
-  <text x="334" y="204" font-size="28" fill="currentColor" stroke="none">state</text>
-  <rect x="64" y="66" width="176" height="72" rx="7"/>
-  <rect x="480" y="66" width="176" height="72" rx="7"/>
-  <rect x="64" y="238" width="176" height="72" rx="7"/>
-  <rect x="480" y="238" width="176" height="72" rx="7"/>
-  <text x="94" y="111" font-size="28" fill="currentColor" stroke="none">project</text>
-  <text x="522" y="111" font-size="28" fill="currentColor" stroke="none">session</text>
-  <text x="104" y="283" font-size="28" fill="currentColor" stroke="none">config</text>
-  <text x="532" y="283" font-size="28" fill="currentColor" stroke="none">tools</text>
-  <path d="M240 102C286 112 304 136 322 150M480 102C434 112 416 136 398 150M240 274C286 264 304 240 322 214M480 274C434 264 416 240 398 214"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="An OpenCode instance combines the project directory, its configuration file, session state, and the tool registry; upgrading means checking disk configuration and live state separately">
+  <text x="360" y="44" text-anchor="middle" font-size="30" fill="currentColor" stroke="none">an instance is disk configuration plus live state</text>
+  <circle cx="360" cy="196" r="72"/>
+  <text x="360" y="206" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">instance</text>
+  <rect x="40" y="64" width="210" height="72" rx="7"/>
+  <text x="145" y="110" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">project</text>
+  <rect x="470" y="64" width="210" height="72" rx="7"/>
+  <text x="575" y="110" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">opencode.json</text>
+  <rect x="40" y="256" width="210" height="72" rx="7"/>
+  <text x="145" y="302" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">session state</text>
+  <rect x="470" y="256" width="210" height="72" rx="7"/>
+  <text x="575" y="302" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">tool registry</text>
+  <path d="M250 110C292 122 300 146 312 162M470 110C428 122 420 146 408 162M250 286C292 274 300 250 312 234M470 286C428 274 420 250 408 234"/>
+  <text x="360" y="384" text-anchor="middle" font-size="28" fill="currentColor" stroke="none">upgrade: check disk config and live state separately</text>
 </svg>

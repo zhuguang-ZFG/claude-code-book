@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 572" class="omp-explainer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="按结果接收者选择四种入口">
+<desc>人在终端前用 TUI，脚本收结果用 print，Node 程序嵌入用 SDK，编辑器或外部宿主按协议用 RPC 或 ACP。它们复用核心能力，但交互与生命周期不同。</desc>
+<text x="280" y="42" font-size="32" text-anchor="middle" fill="currentColor" stroke="none">谁来接收这次结果？</text>
+<rect x="24" y="72" width="244" height="118" rx="10"/>
+<rect x="292" y="72" width="244" height="118" rx="10"/>
+<text x="146" y="112" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">人在终端前</text>
+<text x="146" y="158" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">TUI · omp</text>
+<text x="414" y="112" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">脚本收结果</text>
+<text x="414" y="158" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">print · omp -p</text>
+<rect x="24" y="214" width="244" height="118" rx="10"/>
+<rect x="292" y="214" width="244" height="118" rx="10"/>
+<text x="146" y="254" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">Node 程序嵌入</text>
+<text x="146" y="300" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">SDK</text>
+<text x="414" y="254" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">外部宿主 / 编辑器</text>
+<text x="414" y="300" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">RPC 或 ACP</text>
+<path d="M146 190V202H280V364M414 190V202H280M146 332V350H280M414 332V350H280"/>
+<path d="M280 364V394m-8-12 8 12 8-12"/>
+<rect x="42" y="396" width="476" height="82" rx="10"/>
+<text x="280" y="430" font-size="30" text-anchor="middle" fill="currentColor" stroke="none">复用会话、循环与工具</text>
+<text x="280" y="465" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">协议与交互仍需分别验收</text>
+<text x="280" y="526" font-size="28" text-anchor="middle" fill="currentColor" stroke="none">print 成功 ≠ ACP 已接通</text>
+</svg>

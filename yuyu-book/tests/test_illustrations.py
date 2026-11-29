@@ -221,24 +221,26 @@ class ShippedPlates(unittest.TestCase):
     def test_shared_drawings_stay_language_neutral_and_zh_only_labels_are_named(self):
         """Shared artwork must stay usable in the English edition.
 
-        The separately registered Chinese-only LLM volume can use Chinese
-        explanations in its own named figures. Derive that scope from its
+        The separately registered Chinese-only LLM, T3 and Omp volumes can use
+        Chinese explanations in their own named figures. Derive that scope from their
         actual chapter slots rather than exempting the whole agent art tray.
         """
-        llm_manifest, _sources = load_configs("manifest-llm.json", "sources-llm.json")
         localized = set()
-        if llm_manifest.get("langs") == ["zh"]:
-            for unit_def, kind, _part in unit_stream(llm_manifest):
-                unit = load_unit(unit_def, kind, "zh", REPO_ROOT)
-                localized.update(block.name for block in unit.ills
-                                 if block.name.startswith("llm-"))
+        for product in ("llm", "t3code", "omp"):
+            manifest, _sources = load_configs(f"manifest-{product}.json",
+                                              f"sources-{product}.json")
+            if manifest.get("langs") == ["zh"]:
+                for unit_def, kind, _part in unit_stream(manifest):
+                    unit = load_unit(unit_def, kind, "zh", REPO_ROOT)
+                    localized.update(block.name for block in unit.ills
+                                     if block.name.startswith(product + "-"))
         han = re.compile(r"[\u3400-\u9fff]")
         for d in (art.ART_DIR, art.OMP_ART_DIR, art.PI_ART_DIR,
                   art.AGENT_ART_DIR):
             for path in sorted(d.glob("*.svg")):
                 with self.subTest(drawing=path.name):
                     text = path.read_text(encoding="utf-8")
-                    if d == art.AGENT_ART_DIR and path.stem in localized and han.search(text):
+                    if d in (art.AGENT_ART_DIR, art.OMP_ART_DIR) and path.stem in localized and han.search(text):
                         root = text.split(">", 1)[0]
                         self.assertRegex(root, r'aria-label="[^"\s][^"]*"')
                         self.assertIn('role="img"', root)

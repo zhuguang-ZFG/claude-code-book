@@ -47,7 +47,7 @@
 
 两条命令各编各的书，不再是「尚未接入」：`make book` / `make book-pdf` 仍只构建御舆，`make book-omp` / `make book-omp-pdf` 构建 omp 中文版（后者多出 A4 PDF），等价命令是 `python scripts/bookctl.py build --product omp --lang zh [--pdf]`。两边产物同名不同前缀，都落在 `yuyu-book/dist/`，编一本不会盖掉另一本。站点上御舆在根目录，Omp 在 `/omp/yuyu-omp-zh.html`；它由 Pages 的独立 job 构建，失败只让门户那张卡不带链接，不挡御舆部署。构建口径与本机实测的体积/页数见 [omp/BUILD.md](omp/BUILD.md)，双产品的机制与边界见 [STRUCTURE.md](STRUCTURE.md) 的 §3.6。
 
-`make check` / `make check-full`（即 `bookctl check --fast` / `--full`）负责御舆装配、共享测试与全仓内容检查。Omp 的结构和交付门禁由 `omp/overhaul/audit_structure.py --check`、`audit_delivery.py` 单独检查；内容 CI 还会装配 Omp 中文源稿，Book CI 的独立 `omp` job 则构建中文 HTML/PDF。Windows 本地可运行 `powershell -File omp/overhaul/ci-local.ps1`，同时验证御舆中文 HTML 与 Omp 中文 HTML/PDF。
+`make check` / `make check-full`（即 `bookctl check --fast` / `--full`）负责御舆装配、共享测试与全仓内容检查。Omp 的结构和交付门禁可通过 `omp/overhaul/audit_structure.py --check`、`audit_delivery.py` 独立运行；通用测试也会对当前书稿执行这两项审计，因此快速检查能发现结构和交付问题。Book CI 的独立 `omp` job 另行装配 Omp 中文源稿并构建中文 HTML/PDF。Windows 本地可运行 `powershell -File omp/overhaul/ci-local.ps1`，同时验证御舆中文 HTML 与 Omp 中文 HTML/PDF。
 
 ## 第三分册 · Pi（初稿完成）
 
@@ -155,7 +155,7 @@ Claude Code 为 Anthropic 产品，本书是独立的技术分析作品，并非
 
 ## 离线整书
 
-`yuyu-book/` 把 20 个单元装配成**一本可离线阅读的书**：单文件 HTML（6.4 MB）与 A4 排版的 PDF（548 页 / 27.6 MB），产物在 `yuyu-book/dist/`。PDF 页数与体积随构建机的中文字体变化；上述数字来自 CI 的 Noto CJK 排版，不代替 Windows 本机实测。构建日志会报告每份 PDF 的实际页数与体积。
+`yuyu-book/` 把 20 个单元装配成**一本可离线阅读的书**：单文件 HTML（6.3 MB）与 A4 排版的 PDF（546 页 / 27.7 MB），产物在 `yuyu-book/dist/`。PDF 页数与体积随构建机的中文字体变化；上述数字来自 CI 的 Noto CJK 排版，不代替 Windows 本机实测。构建日志会报告每份 PDF 的实际页数与体积。
 
 HTML 体积与 PDF 页数以[最近一次 Full 构建](https://github.com/zhuguang-ZFG/claude-code-book/actions/workflows/book.yml)为准。2026-11-27 本轮 CI 实测：中文 HTML 舍入为 6.4 MB，Noto CJK 排版为 548 页。已发布的 `v0.3.7` 标签与资产保持不变。
 
@@ -163,7 +163,7 @@ HTML 体积与 PDF 页数以[最近一次 Full 构建](https://github.com/zhugua
 |------|
 | `yuyu-agent-harness-zh.html` / `.pdf` |
 
-整书包含封面、版本与许可页、修订史、阅读路线、带页码的目录和**全书线路图**。线路图在目录后独占一页：前言是路头的辐轮，十五章沿四段蛇形道路排站，附录走虚线岔线。每章的「本章问题 / 读完交付 / 本章边界」罗盘与来源锚点，帮助读者先判断这一章能解决什么。每版 160 张 Mermaid 图与 31 张解释性手绘组成 191 张编号图版，全部随书内联。书中另有代码块语言角标、脚注、来源与许可页、主题索引；索引在 A–Z 后另列中文词条。
+整书包含封面、版本与许可页、修订史、阅读路线、带页码的目录和**全书线路图**。线路图在目录后独占一页：前言是路头的辐轮，十五章沿四段蛇形道路排站，附录走虚线岔线。每章的「本章问题 / 读完交付 / 本章边界」罗盘与来源锚点，帮助读者先判断这一章能解决什么。每版 156 张 Mermaid 图与 32 张解释性手绘组成 188 张编号图版，全部随书内联。书中另有代码块语言角标、脚注、来源与许可页、主题索引；索引在 A–Z 后另列中文词条。
 
 插图采用混合格式：章徽、驿卒与解释图保留自绘动画 SVG，第一、二篇题刻使用生成后审阅的透明墨版 PNG；封面与其余篇题仍是 SVG。章眉手绘走线按单元 id 生成，章末车辙与分部道路呼应阅读路线。宽屏（≥1360px）提供常驻侧栏目录。全部图像随离线文件打包，深色屏幕反色不影响纸面的黑墨。
 
@@ -173,7 +173,7 @@ PDF 另有侧边书签、页脚页码、奇偶页眉，以及带目标页码的�
 
 每章末的驿卒用一行按语回看这一段路，20 行内容存在 `yuyu-book/notes.json`，书末按阅读顺序收齐并链回原章。按语受术语锁约束：必须含有本章正文真正使用的注册词形，中文不超过 36 字。当前按语只有中文。它不是另一份正文。
 
-全书另有 57 份手写线描图——扉页一幅四马古车、20 枚章徽配在章名右侧、4 幅题刻，另有 1 位驿卒与 31 幅解释图，SVG 源稿完整保留。解释图分别承担关系或状态的读图任务，例如暂停与取消的差别、权限门、记忆漏斗、Fork 四格、状态表盘、消息桥与并发闸，以及插件清单与缓存书签。除已采用墨版的两幅篇题外，这些图继续使用 `currentColor` SVG，保留暗色、减动效与打印下的同一含义。通俗层可用 `--no-plain` 整块关闭。
+全书另有 59 份手写线描图——扉页一幅四马古车、20 枚章徽配在章名右侧、4 幅题刻，另有 1 位驿卒、32 幅解释图与 1 幅合集封面，SVG 源稿完整保留。解释图分别承担关系或状态的读图任务，例如暂停与取消的差别、权限门、记忆漏斗、Fork 四格、状态表盘、消息桥与并发闸，以及插件清单与缓存书签。除已采用墨版的两幅篇题外，这些图继续使用 `currentColor` SVG，保留暗色、减动效与打印下的同一含义。通俗层可用 `--no-plain` 整块关闭。
 
 ```bash
 npm ci                                              # 图版渲染需要 Mermaid 11.17.2
@@ -212,7 +212,7 @@ python scripts/bookctl.py release --version 0.3.7 --out-dir ../book-release --ep
 
 本书文字采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)：须署名、非商业使用，并以相同协议共享改编内容。第三方资料保留其原有权利与许可条件。
 
-正文的技术叙述以 Claude Code `2.1.310` 与官方文档、Anthropic 研究博客、MCP 规范和社区讨论为核对基线。全部外部来源、钉到的 tag/commit、访问日期与许可姿态登记在 [CREDITS.md](CREDITS.md) 与 `yuyu-book/sources.json`（55 条，其中 22 条是 GitHub 开源仓库），也可从整书的「来源与许可」页逐条跳转。这些仓库条目按用途分两类：一类是**依据**（Claude Code 本体、官方 SDK、MCP 规范、Anthropic 研究博客），另一类是**对照面**（同一层边界在别人手里长成什么形状——可换的模型路由、另一种上下文路线、第二份协议、无人值守时的权限退化、能力封装单位能长多大）。对照面不支撑任何技术论断，只用来检验本书给出的边界是否真的存在。感谢 [Linux.Do](https://linux.do/) 社区，本书的讨论与修订主要发生在 [【开源千星】《御舆：解码 Agent Harness》](https://linux.do/t/topic/1870593) 一帖。
+正文的技术叙述以 Claude Code `2.1.310` 与官方文档、Anthropic 研究博客、MCP 规范和社区讨论为核对基线。全部外部来源、钉到的 tag/commit、访问日期与许可姿态登记在 [CREDITS.md](CREDITS.md) 与 `yuyu-book/sources.json`（58 条，其中 25 条是 GitHub 开源仓库），也可从整书的「来源与许可」页逐条跳转。这些仓库条目按用途分两类：一类是**依据**（Claude Code 本体、官方 SDK、MCP 规范、Anthropic 研究博客），另一类是**对照面**（同一层边界在别人手里长成什么形状——可换的模型路由、另一种上下文路线、第二份协议、无人值守时的权限退化、能力封装单位能长多大）。对照项目只用于说明其自身行为或本书注明的机制比较，不能据此证明 Claude Code 的内部实现。感谢 [Linux.Do](https://linux.do/) 社区，本书的讨论与修订主要发生在 [【开源千星】《御舆：解码 Agent Harness》](https://linux.do/t/topic/1870593) 一帖。
 
 ## Star History
 

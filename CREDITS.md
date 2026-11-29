@@ -1,8 +1,8 @@
 # 来源与致谢
 
-本书的每一项外部依据都登记在 [`yuyu-book/sources.json`](yuyu-book/sources.json)（55 条），整书构建时渲染为书内的「来源与许可」页（HTML/PDF 均可从目录跳转）。本书**不转载任何第三方正文或代码**：GitHub 条目钉到 tag 或完整 commit，社区条目一律标注访问日期并降级为非规范来源，`snapshot`/`scope` 字段只记录「何时以何种方式读到什么」。
+本书的每一项外部依据都登记在 [`yuyu-book/sources.json`](yuyu-book/sources.json)（58 条），整书构建时渲染为书内的「来源与许可」页（HTML/PDF 均可从目录跳转）。本书**不转载任何第三方正文或代码**：GitHub 条目钉到 tag 或完整 commit，社区条目一律标注访问日期并降级为非规范来源，`snapshot`/`scope` 字段只记录「何时以何种方式读到什么」。
 
-以下核实动作均于 **2026-10-25** 完成（HTTPS 抓取 + GitHub API 认证查询）；为第 4 章 §4.3.6 的对照面另读的三家非 Anthropic 文档，以及那两个开源仓库的 tag 解析，于 **2026-11-01** 以同一方式完成；`gh-oh-my-pi` 随第 7、14 章对照面扩容重钉 `v18.15.0`（本机升级后同日重抓 `--help` 复核）记于 **2026-11-02**；`gh-gemini-cli` 的第 14 章对照段当日补落正文并重钉 `v0.66.0`（重读 README 迁移声明与 `docs/cli/plan-mode.md`），亦记于同日。各条目的 `accessed` 分别记账。
+以下核实动作均于 **2026-10-25** 完成（HTTPS 抓取 + GitHub API 认证查询）；为第 4 章 §4.3.6 的对照面另读的三家非 Anthropic 文档，以及那两个开源仓库的 tag 解析，于 **2026-11-01** 以同一方式完成；`gh-oh-my-pi` 随第 7、14 章对照面扩容重钉 `v18.15.0`（本机升级后同日重抓 `--help` 复核）记于 **2026-11-02**；`gh-gemini-cli` 的第 14 章对照段当日补落正文并重钉 `v0.66.0`（重读 README 迁移声明与 `docs/cli/plan-mode.md`），亦记于同日。各条目的 `accessed` 分别记账。2026-11-28 另核对 Anthropic Python SDK v0.75.0 的 Messages 类型，详见[基础篇修订记录](docs/book-overhaul/foundations-20261128.md)。 2026-11-28 新增 LangGraph 恢复语义与 AI Engineering 作者资源，读取范围见[本轮修订记录](docs/book-overhaul/learning-and-recovery-20261128.md)。
 
 ## 一、版本锚点
 
@@ -58,7 +58,7 @@ SDK TypeScript 的版本尾号（`0.3.310`）与 CLI 版本尾号（`2.1.310`）
 
 三家对照面站点也各有一处实测 **404**，同样按跳转后可读的规范 URL 记，不照抄索引里的字符串：Cursor 的 `llms.txt` 给的链接带 `.md` 后缀，`/docs/cli/reference/parameters.md` 与 `/docs/cli/reference/permissions.md` 都是 **404**，去掉后缀才 200；`docs.qoder.com/cli` 与 `docs.qoder.com/cli/reference` 这两个看起来最该存在的入口页都是 **404**，真正在的是 `/cli/permissions`、`/cli/commands`、`/cli/quickstart`、`/cli/settings` 这一层。Kimi Code 的文档站在 GitHub Pages 上，`llms.txt` 索引的 `.md` 路径反而是规范地址，取回 200。
 
-## 三、GitHub 仓库与钉版（22 条）
+## 三、GitHub 仓库与钉版（25 条）
 
 | 登记 ID | 对象 | 钉到什么 |
 | --- | --- | --- |
@@ -84,6 +84,9 @@ SDK TypeScript 的版本尾号（`0.3.310`）与 CLI 版本尾号（`2.1.310`）
 | `gh-claude-mem` | `thedotmack/claude-mem` | tag `v15.2.1` + commit `35e24ba7…`（Apache-2.0）：插件形态的跨会话记忆层 |
 | `gh-learn-cc` | `shareAI-lab/learn-claude-code` | main HEAD `ce8f9f18…`（MIT，无 release，故钉当时分支头并在 `snapshot` 说明）：从零重建线束的双语教材 |
 | `gh-book-repo` | `lintsinghua/claude-code-book` | commit `12e29d66…`：自我引用锚点，便于日后 diff 复盘哪些结论已过期 |
+| `gh-langgraph-durable` | `langchain-ai/langgraph` | tag `0.2.76` + commit `2e36189c165c1100d65dce52d3c43e084fc27a9f`（MIT）：第 15 章核对恢复起点、task 结果复用与副作用幂等；不代表 Claude Code 的实现 |
+| `gh-aie-book` | `chiphuyen/aie-book` | commit `f375e0065ef19e4f411b809a2f9a2d65582db287`：作者公开导读中的评测、延迟、成本与反馈问题；只做链接引用 |
+| `gh-messages-sdk` | `anthropics/anthropic-sdk-python` | `v0.75.0` · `2eb941512885bdea844cb46e3f93b60ffa51973b`：第 2、3 章消息角色、工具结果、停止原因与 JSON 流片段的协议依据；不据此推断 Claude Code 内部实现 |
 
 **摄取姿态**：这 16 条生态条目是**对照面，不是依据**。正文的每条技术论断仍只由官方文档、Anthropic 研究博客、MCP 规范与 Claude Code 仓库本身支撑；生态仓库回答的是另一类问题——同一层边界在别人手里会长成什么形状（可换的路由层、另一种上下文路线、第二份协议、无人值守时的权限退化、能力封装单位能长多大）。所以 `scope` 一律写明「第几章的对照面」，`snapshot` 记下 star 量级、最近推送日期与是否归档，日后一眼能看出某个对照面是否已经停摆。候选里 `Aider-AI/aider`（最后一次推送 2026-05-22，已偏旧）、`github/github-mcp-server` 与 `modelcontextprotocol/typescript-sdk`（与已登记条目重合）经比对后未纳入。全部 16 条的 tag→commit 解析走 GitHub API（引用式 tag 再经 `/git/tags` 解引用取完整 40 位 SHA），许可按各仓库 LICENSE 原文核对，仅收 MIT / Apache-2.0 一类的宽松许可。
 
@@ -131,10 +134,10 @@ MCP 规范以规范仓库的 tags 序列（`2026-07-28`、`2026-07-28-RC`、`202
 ## 八、图形资产
 
 - **封面**：仓库根 `cover.png` 由 [`scripts/typeset_cover.py`](scripts/typeset_cover.py) 在未署名版画 [`scripts/assets/cover-art.png`](scripts/assets/cover-art.png) 上排版生成，只用于 README。2026-10-31 起与整书设计系统对齐：原洋红题头块改为墨漆炭黑（C-32），版画经纸面→炭墨双色调（duotone）重上墨到书的暖纸上，分隔线用朱砂（C-15），字体按平台探测（macOS Songti/STHeiti/Hiragino，Windows SimSun/微软雅黑）。整书的扉页不借用这张位图：它用的是 [`yuyu-book/illustrations/cover.svg`](yuyu-book/illustrations/cover.svg)——四马单辕、圆盖三十辐（与第一篇题刻同数）、车厢内立戈的一乘古车白描，与章徽同一支笔法、同样只以 `currentColor` 上色，因此屏幕、暗色与纸面三种情形下都是同一套墨色，也不需要裁切、滤镜或 base64 内嵌。
-- **图版**：全书 160 张图源自正文内的 Mermaid 代码块，构建时用 Mermaid `11.17.2`（`package.json` 的 devDependency）在无头 Edge/Chromium 中预渲染为 SVG 并内嵌，套用统一的「舆」主题变量；渲染缓存位于 `yuyu-book/.cache/mermaid/`，缓存键含 Mermaid 版本、浏览器版本与图源哈希。
-- **装饰与插图**：车轮（辐）纹样、分隔符与章节印章均为 `yuyu_book/style.py` 内联生成的矢量图形。每单元一枚章徽、每篇一幅题刻、扉页一幅车图（共 57 份，含章末驿卒与 31 幅正文插图，[`yuyu-book/illustrations/`](yuyu-book/illustrations/)）是本书自绘的单线白描，只用 `currentColor` 上色、不含 id 与任何外部引用，由 [`yuyu_book/art.py`](yuyu-book/yuyu_book/art.py) 在装配前逐个把关（体积上限、`viewBox`、禁用 `id=`/`href=`/`url()`/`<style>`/`<script>`）；车图铺满整个版面，故单独享有比章徽高数倍的体积上限。正文里的插图由 ```ill 围栏点名同一个目录里的文件，走 `drawing()` 这同一个装载器；若日后要放照片，只允许以 `data:` URI 内联（`photo()`，单张 300 KB 上限），不许外链。章眉之下另有一条按单元 id 定种的手绘走线（`trace()`，中文 20 枚、英文 20 枚，两两不同），章末收在两轮压出、渐次散成短划的双线上（`rut()`，中文 20 枚），分部过渡页的目标与章表之间横一条手绘道路——起点一枚辐轮，一站一圈正对应该部的一章（`route_map()`，4 条，4/4/4/3 站各不相同），提示块开头是手写墨记（`ink_mark()`，中文 74 处），小节之间的分隔线收在一对焊盘之间的耦合线（`knot()`，中文 111 处），目录之后另起一页把全书画成一条路（`itinerary()`，中英各 1 幅：路头一枚辐轮、15 枚站圈、4 个岔线点，由种子定形），它的图例与侧栏入口用同三支笔的三枚小标记（`key_mark()`，每版 4 枚），章末那行按语左边坐着同一位戴斗笠、提灯笼的老驿卒（`keeper()`，中英各 20 枚）——八者都走 `currentColor`，因此暗色与纸面上自动换成对应墨色。这些图形都不引用外部图标、字体或图片素材。
+- **图版**：全书 156 张图源自正文内的 Mermaid 代码块，构建时用 Mermaid `11.17.2`（`package.json` 的 devDependency）在无头 Edge/Chromium 中预渲染为 SVG 并内嵌，套用统一的「舆」主题变量；渲染缓存位于 `yuyu-book/.cache/mermaid/`，缓存键含 Mermaid 版本、浏览器版本与图源哈希。
+- **装饰与插图**：车轮（辐）纹样、分隔符与章节印章均为 `yuyu_book/style.py` 内联生成的矢量图形。每单元一枚章徽、每篇一幅题刻、扉页一幅车图（共 59 份，含合集封面、章末驿卒与 32 幅正文插图，[`yuyu-book/illustrations/`](yuyu-book/illustrations/)）是本书自绘的单线白描，只用 `currentColor` 上色、不含 id 与任何外部引用，由 [`yuyu_book/art.py`](yuyu-book/yuyu_book/art.py) 在装配前逐个把关（体积上限、`viewBox`、禁用 `id=`/`href=`/`url()`/`<style>`/`<script>`）；车图铺满整个版面，故单独享有比章徽高数倍的体积上限。正文里的插图由 ```ill 围栏点名同一个目录里的文件，走 `drawing()` 这同一个装载器；若日后要放照片，只允许以 `data:` URI 内联（`photo()`，单张 300 KB 上限），不许外链。章眉之下另有一条按单元 id 定种的手绘走线（`trace()`，中文 20 枚、英文 20 枚，两两不同），章末收在两轮压出、渐次散成短划的双线上（`rut()`，中文 20 枚），分部过渡页的目标与章表之间横一条手绘道路——起点一枚辐轮，一站一圈正对应该部的一章（`route_map()`，4 条，4/4/4/3 站各不相同），提示块开头是手写墨记（`ink_mark()`，中文 74 处），小节之间的分隔线收在一对焊盘之间的耦合线（`knot()`，中文 111 处），目录之后另起一页把全书画成一条路（`itinerary()`，中英各 1 幅：路头一枚辐轮、15 枚站圈、4 个岔线点，由种子定形），它的图例与侧栏入口用同三支笔的三枚小标记（`key_mark()`，每版 4 枚），章末那行按语左边坐着同一位戴斗笠、提灯笼的老驿卒（`keeper()`，中英各 20 枚）——八者都走 `currentColor`，因此暗色与纸面上自动换成对应墨色。这些图形都不引用外部图标、字体或图片素材。
 - **Star History**：`docs/images/star-history-{light,dark}.svg` 由 [`scripts/star_history.py`](scripts/star_history.py) 从 star-history.com 取数生成，仅用于 README，不进入整书产物。
-- **画风体系**：57 份插图（章徽、篇题刻、老驿卒、扉页车图、正文线描）的画风选型与方法论基于开源项目 [yang0/handraw-style](https://github.com/yang0/handraw-style)（367 种编号画风与 36 种经典单色主题色库，MIT with Attribution）。本次手绘化改造选定的基准组合为 `FD-001 · Dynamic East-Asian Ink Editorial` 画风 + `C-32 炭黑` / `C-15 朱砂红` 主题色，由该项目 skill 的实时研判流程选出；适配层安装在 `.claude/skills/handdraw-style-prompter/`（仅目录文本，不含上游参考图）。依其许可要求在此保留原作者 yang0 与仓库链接的署名。2026-10-31 的设计系统转译沿用同一配方：原「青铜配件」三色令牌整体转译为 C-32 炭墨三阶（浓墨/次墨/淡墨，明暗双版各自调值），朱砂（C-15）成为全书唯一点缀色并落到章印——章印一律朱砂手盖章（轻微歪斜 + 印泥内环），卡片/印章/代码块的两种圆角令牌改为手裁不对称四角（仍保持全书只有两种圆角的设计契约），滚动自绘动画（ink-draw）覆盖章徽、驿卒、篇题、封面与 trace/route/itinerary 全部程序生成图形，打印/PDF 与减动效环境自动落回静态成品图。
+- **画风体系**：59 份插图（章徽、篇题刻、老驿卒、扉页车图、正文线描）的画风选型与方法论基于开源项目 [yang0/handraw-style](https://github.com/yang0/handraw-style)（367 种编号画风与 36 种经典单色主题色库，MIT with Attribution）。本次手绘化改造选定的基准组合为 `FD-001 · Dynamic East-Asian Ink Editorial` 画风 + `C-32 炭黑` / `C-15 朱砂红` 主题色，由该项目 skill 的实时研判流程选出；适配层安装在 `.claude/skills/handdraw-style-prompter/`（仅目录文本，不含上游参考图）。依其许可要求在此保留原作者 yang0 与仓库链接的署名。2026-10-31 的设计系统转译沿用同一配方：原「青铜配件」三色令牌整体转译为 C-32 炭墨三阶（浓墨/次墨/淡墨，明暗双版各自调值），朱砂（C-15）成为全书唯一点缀色并落到章印——章印一律朱砂手盖章（轻微歪斜 + 印泥内环），卡片/印章/代码块的两种圆角令牌改为手裁不对称四角（仍保持全书只有两种圆角的设计契约），滚动自绘动画（ink-draw）覆盖章徽、驿卒、篇题、封面与 trace/route/itinerary 全部程序生成图形，打印/PDF 与减动效环境自动落回静态成品图。
 - **解释性手绘补充**：`ch02-cancel-chain.svg` 与 `illustrations-omp/omp-session-disk.svg` 为本项目直接手绘的 SVG 几何，分别解释“停止消费事件与取消工作”以及“会话 leaf 与磁盘文件”两条边界。没有复制第三方图像；构图、正文位置和读图任务登记在 `docs/illustration-prompts.md`，沿用本书内容许可与已有 yang0 画风体系署名。
 
 ## 九、引用姿态与准确性

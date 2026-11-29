@@ -37,10 +37,10 @@ ORDER = ["front", "ch01", "ch01-open-room", "ch01-five-pillars",
          "ch13-concurrency-gate",
          "ch13-cost-ledger",
          "ch14", "ch14-plan-gate", "ch14-trace-route",
-         "ch15", "ch15-harness-wheel", "ch15-six-mileposts",
+         "ch15", "ch15-harness-wheel", "ch15-six-mileposts", "ch15-lost-receipt",
          "apxa", "apxb", "apxc", "apxd", "keeper",
-         "part-p1", "part-p2", "part-p3", "part-p4", "cover"]
-BIG = {"part-p1", "part-p2", "part-p3", "part-p4", "cover"}
+         "part-p1", "part-p2", "part-p3", "part-p4", "cover", "cover-collected"]
+BIG = {"part-p1", "part-p2", "part-p3", "part-p4", "cover", "cover-collected"}
 # the plates drawn for the prose column are wide landscapes, not badges
 WIDE = {"ch03-tool-bench": 300, "ch03-tool-pipeline": 330,
         "ch02-turn-loop": 330, "ch01-five-pillars": 300,
@@ -58,9 +58,10 @@ WIDE = {"ch03-tool-bench": 300, "ch03-tool-pipeline": 330,
         "ch06-trailing-lantern": 330, "ch07-boundary-knot": 330,
         "ch10-four-stations": 330, "ch11-paths-lantern": 330,
         "ch11-plugin-cache": 330,
-        "ch14-trace-route": 330, "ch15-six-mileposts": 330}
+        "ch14-trace-route": 330, "ch15-six-mileposts": 330,
+        "ch15-lost-receipt": 420}
 WIDE["ch02-cancel-chain"] = 360
-WIDTH = {n: (420 if n == "cover" else WIDE.get(n) or (300 if n in BIG else 120))
+WIDTH = {n: (420 if n.startswith("cover") else WIDE.get(n) or (300 if n in BIG else 120))
          for n in ORDER}
 
 # 看图说话：每幅图配一句说人话的白话题注，让不看正文的读者也能懂
@@ -76,7 +77,7 @@ PLAIN = {
     "ch03-tool-bench": "一张工具台：每件家伙什只管一件事",
     "ch03-tool-pipeline": "四格胶片：排队、切批、同时开工、按序交回",
     "ch04": "闸门：危险操作先过一道勾选的护栏",
-    "ch04-gate-steps": "四格胶片：验格式、比规则、看上下文、最后问人",
+    "ch04-gate-steps": "四项职责：校验、规则、上下文与确认；有终局决定时提前返回",
     "ch05": "千层饼：配置像基因，一层层定性格",
     "ch06": "折角笔记本：Agent 的长期记忆记在这里",
     "ch07": "仪表盘：脑子里工作台还剩多少位置",
@@ -103,7 +104,7 @@ PLAIN = {
     "ch13-cost-ledger": "事件小票先更新消息账页，再汇入总账：updateUsage 更新字段，accumulateUsage 逐项累加",
     "ch14-plan-gate": "一间带门的作坊：先在左屋画图，再进右屋动工",
     "ch15-harness-wheel": "一只车轮：对话循环是毂，五根辐条撑起整车",
-    "ch04-risk-road": "一条驿路三块界石：能走的放行，拿不准的问人，危险的拦下",
+    "ch04-risk-road": "三种权限结果：允许执行、等待授权、拒绝执行；结果须结合规则与上下文解释",
     "ch05-merge-splice": "两股绳捻成一股：配置层层合并，绳结处说了算",
     "ch06-trailing-lantern": "队伍末尾的灯笼：后到的活儿，提灯再补一趟",
     "ch07-boundary-knot": "绳上打个结：压缩前的消息收成一团，不再重翻",
@@ -112,6 +113,7 @@ PLAIN = {
     "ch11-plugin-cache": "插件匣：匣口压着清单，三格抽屉分装命令、智能体与钩子；书签先问缓存，命中就不必再翻磁盘",
     "ch14-trace-route": "虚线走成实线：先画好的路，一步步踩实",
     "ch15-six-mileposts": "六块里程碑：从对话循环到钩子，一步步上坡",
+    "ch15-lost-receipt": "回执丢失：调用方结果未知，接收方已经提交；用同一业务键重试，取回旧回执",
     "apxa": "藏宝图：源码去哪儿翻，一图定位",
     "apxb": "工具清单：所有家当，逐项打勾",
     "apxc": "开关排：哪些功能开着，一眼看清",
@@ -122,6 +124,7 @@ PLAIN = {
     "part-p3": "山径：高级模式，是翻山的近道",
     "part-p4": "牌坊：工程实践，出了镇子的大路",
     "cover": "四马古车：书名「御舆」——驾驭一辆车，也驾驭一个 Agent",
+    "cover-collected": "同心圆与竖轴：合集封面的简洁几何图案",
 }
 
 
@@ -139,8 +142,8 @@ PLAIN_EN = {
     "ch03-tool-pipeline": "A filmstrip: queue up, split, work at once, "
                           "report in order",
     "ch04": "Gate: risky actions pass a checked guardrail",
-    "ch04-gate-steps": "A filmstrip: check the shape, match a rule, "
-                       "weigh the context, then ask",
+    "ch04-gate-steps": "Four responsibilities: validation, rules, context and "
+                       "confirmation; final decisions may return early",
     "ch05": "Layer cake: settings are genes, layer by layer",
     "ch06": "Folded notebook: where long-term memory lives",
     "ch07": "Gauge: how much working memory is left",
@@ -183,8 +186,8 @@ PLAIN_EN = {
                       "room, build in the other",
     "ch15-harness-wheel": "A wheel: the dialog loop is the hub; five "
                           "spokes carry the cart",
-    "ch04-risk-road": "Three milestones on the road: allow, ask, deny -- "
-                      "the riskier the action, the stricter the stone",
+    "ch04-risk-road": "Three outcomes: allow, ask and deny; interpret each "
+                      "with the applicable rules and context",
     "ch05-merge-splice": "Two strands twisted into one rope: settings "
                          "merge layer by layer; the knot has the final say",
     "ch06-trailing-lantern": "A lantern at the back of the convoy: work "
@@ -201,6 +204,8 @@ PLAIN_EN = {
                         "walked step by step",
     "ch15-six-mileposts": "Six milestones: from dialog loop to hooks, "
                           "one step uphill at a time",
+    "ch15-lost-receipt": "Lost receipt: the receiver has committed while the caller is uncertain; "
+                         "retry the same operation key to retrieve the original receipt",
     "apxa": "Treasure map: where the source lives",
     "apxb": "Tool inventory: tick every box",
     "apxc": "Switch bank: what's on, at a glance",
@@ -211,6 +216,7 @@ PLAIN_EN = {
     "part-p3": "Mountain path: the hill shortcut",
     "part-p4": "Gateway: the road out of town",
     "cover": "The four-horse chariot: drive a chariot, drive an agent",
+    "cover-collected": "Concentric circles and an upright axis: the collection's geometric cover",
 }
 
 def main():
@@ -221,6 +227,7 @@ def main():
             f"only in ORDER {sorted(set(ORDER) - on_disk)}, "
             f"never hung {sorted(on_disk - set(ORDER))}")
     drawings = {name: (art.cover_plate() if name == "cover" else
+                       art.cover_plate(product="collected") if name == "cover-collected" else
                        art.headpiece(name.removeprefix("part-")) if name in BIG else
                        art.drawing(name)) for name in ORDER}
     cells = "".join(

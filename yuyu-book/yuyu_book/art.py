@@ -43,14 +43,13 @@ COVER_RASTER_BYTES = 400_000
 # twice; the page contract still requires every <img> to carry one, and a
 # reader who lifts the image out of the page should know what it shows.
 PLATE_ALT = {
-    "zh": {"cover": "卷首墨版：古车与四匹马", "p1": "篇题墨版：大罗盘",
+    "zh": {"cover": "卷首墨版：古车与四匹马", "collected": "卷首墨版：十二卷合集", "p1": "篇题墨版：大罗盘",
            "p2": "篇题墨版：革带箱匣与罗盘", "p3": "篇题墨版：山径",
            "p4": "篇题墨版：牌坊",
            "vibe-p1": "篇题墨版：把话写成任务卡",
            "vibe-p2": "篇题墨版：错误关进循环里",
            "vibe-p3": "篇题墨版：打包交付"},
-    "en": {"cover": "Cover plate: the old chariot and its four horses",
-           "p1": "Part plate: the great compass", "p2": "Part plate: the strapped chest and its compass",
+    "en": {"cover": "Cover plate: the old chariot and its four horses", "collected": "Cover plate: the twelve-volume omnibus", "p1": "Part plate: the great compass", "p2": "Part plate: the strapped chest and its compass",
            "p3": "Part plate: the mountain path", "p4": "Part plate: the gateway",
            "vibe-p1": "Part plate: turning a sentence into a task card",
            "vibe-p2": "Part plate: a bug caught in the loop",
@@ -196,6 +195,12 @@ def cover_plate(lang: str = "zh", product: str = "book") -> str:
     # cover that belongs to another book.
     if product != "book":
         text = _read(f"cover-{product}", PLATE_BYTES)
+        if text:
+            return f'<div class="cover-art" aria-hidden="true">{text}</div>'
+
+    # Check for dedicated collected cover
+    if product == "collected":
+        text = _read("cover-collected", PLATE_BYTES)
         if text:
             return f'<div class="cover-art" aria-hidden="true">{text}</div>'
     names = PLATE_ALT.get(lang, PLATE_ALT["zh"])
