@@ -341,7 +341,9 @@
         "gh-cc-router",
         "gh-playwright-mcp",
         "gh-messages-sdk",
-        "gh-agent-sdk-python"
+        "gh-agent-sdk-python",
+        "docs-mcp",
+        "docs-prompt-caching"
       ],
       "plain": {
         "zh": "工具共用五要素契约；调度按声明分批，完整参数通过校验和授权后才可执行"

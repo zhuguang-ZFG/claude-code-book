@@ -141,6 +141,22 @@ class BookWorkflow(unittest.TestCase):
         self.assertIn("bookctl.py doctor", run_commands(jobs["bootstrap"]))
         self.assertIn("build --check", run_commands(jobs["bootstrap"]))
 
+    def test_full_retains_measurements_and_artifacts_after_validation_failure(self):
+        steps = load("book.yml")["jobs"]["full"]["steps"]
+        measure = next(s for s in steps if "check_artifact_claims.py" in s.get("run", ""))
+        self.assertIn("!cancelled()", measure["if"])
+        self.assertIn("--report-dir .scratch/artifact-claims", measure["run"])
+        self.assertIn('--summary "$GITHUB_STEP_SUMMARY"', measure["run"])
+        self.assertNotIn("continue-on-error", measure)
+        self.assertNotIn("--update-readme", measure["run"])
+        for name, path in (("artifact-claims", ".scratch/artifact-claims/*"),
+                           ("product-visual-layout", ".scratch/visual-check/*"),
+                           ("yuyu-book-dist", "yuyu-book/dist/*")):
+            step = next(s for s in steps if s.get("with", {}).get("name") == name)
+            self.assertIn("!cancelled()", step["if"])
+            self.assertIn(f"hashFiles('{path}') != ''", step["if"])
+            self.assertNotIn("success()", step["if"])
+
     def test_every_upload_step_fails_when_artifacts_are_missing(self):
         for name in ("book.yml", "release.yml"):
             uploads = list(upload_steps(load(name)))
