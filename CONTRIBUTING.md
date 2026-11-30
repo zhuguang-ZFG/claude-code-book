@@ -302,9 +302,23 @@ PDF 阶段另有五道：命名目标缺失（`no destination found for ...`）�
 - [ ] 章节增删导致 PDF 页数或单文件体积变化时，README「离线整书」那一行的数字跟着改（Book CI 的 `scripts/check_artifact_claims.py` 会替你核对）
 - [ ] 涉及显示问题，注明阅读平台、文件与复现步骤
 
-CI 的书籍门禁统一在 `.github/workflows/book.yml`：`Fast` 运行源码装配、两套单测、内容、图语法、视频配置和产品幂等检查；`Full` 在 Fast 后运行渲染、九卷合订本与 PDF；`Omp` 独立检查第二分册；`Bootstrap` 矩阵检查 Windows 与 Ubuntu 环境。`.github/workflows/release.yml` 负责版本一致性、最终装配、校验和与标签发布；`pages.yml` 负责站点部署。旧 `check-book.yml` 已退出。工作流存在不等于已执行通过，合并时必须核对同一候选提交的远端状态。架构边界见 [架构决策记录](docs/architecture-decisions.md)。
+CI 的书籍门禁统一在 `.github/workflows/book.yml`：`Fast` 运行源码装配、两套单测、内容、图语法、视频配置和产品幂等检查；`Full` 在 Fast 后运行完整检查、主册 PDF 与产物数字/视觉校验；`Collected edition` 生成十二卷合集，PR 检查 HTML/EPUB，主分支另出 PDF；`Omp` 独立检查第二分册；`Bootstrap` 矩阵检查 Windows 与 Ubuntu 环境。`.github/workflows/release.yml` 负责版本一致性、最终装配、校验和与标签发布；`pages.yml` 负责站点部署。旧 `check-book.yml` 已退出。工作流存在不等于已执行通过，合并时必须核对同一候选提交的远端状态。架构边界见 [架构决策记录](docs/architecture-decisions.md)。
 
 视频迁移的实物比较使用 `python scripts/bookctl.py video compare --help`。指定章节、长短格式、旧 SRT/VTT、新流程生成的 transcript JSON，以及独立渲染的旧新版视频；`--report` 写出带输入 SHA-256 的审阅结果。缺少任何一侧的视频或字幕证据都不能判为通过；抽样帧检查不代替 `video check --audio`。分句或时间轴有意变更时，保留差异报告并审阅，不能放宽比较阈值消除结果。示例及已知缺口见 [P6 验收续作](docs/migrations/spec-verification-2026-11-09.md)。
+
+### 8.1 产物数字过期时复用 CI 结果
+
+Full 的步骤摘要和 `artifact-claims` 附件记录实际页数、体积、SHA-256 与建议替换文字。校验失败仍保留已生成的 `yuyu-book-dist` 和视觉报告；缺少文件时不会生成完整替换建议，原失败状态也不会被上传成功覆盖。
+
+从目标提交的 Actions 运行下载 `yuyu-book-dist`，核对该运行的提交与随附 manifest，再运行：
+
+```bash
+python scripts/check_artifact_claims.py <CI-artifact-dir> --report-dir .scratch/artifact-claims
+python scripts/check_artifact_claims.py <CI-artifact-dir> --update-readme
+git diff -- README.md
+```
+
+第一条只校验并生成报告；第二条显式更新 README 的 HTML 体积、PDF 页数与体积，不重新渲染。文件缺失、PDF 损坏、HTML 为空或声明不唯一时拒绝更新。PDF 数字取决于字体，不能用本机 Windows 产物替代 README 声明的 CI/Noto 排版结果；`--sizes-only` 只能验证 HTML，不能与更新选项合用。
 
 ## 9. 反馈渠道
 

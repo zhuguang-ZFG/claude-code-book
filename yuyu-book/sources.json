@@ -476,8 +476,8 @@
     "accessed": "2026-10-25",
     "license": "Anthropic 文档版权（专有/条款见站点声明）；链接引用，不转载",
     "license_en": "Anthropic documentation copyright (proprietary; terms per the site's own statement); linked, never republished",
-    "scope": "第 12 章 MCP 集成的产品侧规格：服务器作用域与配置文件位置、工具命名与权限询问、资源与 prompts 的支持程度、认证方式。本书据此论证 Claude Code 对规范的取舍实现。",
-    "scope_en": "Product-side specification of the MCP integration in Chapter 12: server scopes and where configuration lives, tool naming and permission prompts, how far resources and prompts are supported, authentication methods. The book's argument about what Claude Code kept and dropped from the spec rests on it."
+    "scope": "第 12 章 MCP 集成：服务器作用域、配置、命名、权限、资源、prompts 与认证。2026-11-30 经 Context7 补核现行工具搜索配置，供第 3 章区分开关、定义占比阈值与兼容性回退；不倒推历史基线默认值。",
+    "scope_en": "Chapter 12: MCP scopes, configuration, naming, permissions, resources, prompts and authentication. Current tool-search configuration was checked through Context7 on 2026-11-30 for Chapter 3: switches, definition-budget thresholds and compatibility fallbacks, not historical defaults."
   },
   "docs-prompt-caching": {
     "title": "How Claude Code uses prompt caching",
@@ -492,8 +492,8 @@
     "accessed": "2026-10-25",
     "license": "Anthropic 文档版权（专有/条款见站点声明）；链接引用，不转载",
     "license_en": "Anthropic documentation copyright (proprietary; terms per the site's own statement); linked, never republished",
-    "scope": "第 13 章流式与性能的官方成本模型：缓存断点位置、前缀稳定性要求、压缩与模型切换如何打断缓存、由此带来的首 token 延迟与计费差异；本书延迟数字的解释框架。",
-    "scope_en": "The official cost model behind streaming and performance in Chapter 13: cache breakpoint placement, prefix-stability requirements, how compaction and model switches break the cache, and the resulting time-to-first-token and billing differences. The frame for the book's latency numbers."
+    "scope": "第 13 章缓存断点、前缀稳定性、压缩与模型切换的成本边界。2026-11-30 经 Context7 补核现行文档，供第 3 章区分实际请求前缀、工具延迟加载与缓存复用；不以本地工具顺序推断整次请求失去缓存。",
+    "scope_en": "Chapter 13: cache breakpoints, prefix stability, compaction and model-switch costs. Current documentation was checked through Context7 on 2026-11-30 for Chapter 3: actual request prefixes, deferred definitions and reuse; local tool order alone does not prove whole-request invalidation."
   },
   "docs-headless": {
     "title": "Run Claude Code programmatically (headless)",

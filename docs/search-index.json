@@ -3302,7 +3302,7 @@
       "unit": "ch03",
       "section": "ch03-toolsearchtool-延迟发现机制",
       "kind": "paragraph",
-      "text": "当工具数量超过一定阈值时，Claude Code 启用延迟工具发现（deferred tool discovery）。核心思路是：不在初始系统提示中发送所有工具的完整 schema，而是只发送工具名称列表，让模型通过 ToolSearchTool 按需加载。",
+      "text": "延迟工具发现（deferred tool discovery）的核心是把“知道有这项能力”与“加载完整 schema”分开：请求先提供发现入口，需要某项工具时再加载定义。是否启用不能只看工具个数，还要核对当前版本、配置、模型与部署环境；也不能把所有版本的初始请求都概括为“只发送名称列表”。",
       "block": "ch03.b-70130a7e"
     },
     {
@@ -3310,14 +3310,14 @@
       "unit": "ch03",
       "section": "ch03-toolsearchtool-延迟发现机制",
       "kind": "paragraph",
-      "text": "传统方式是把整本百科全书摊在模型面前，哪怕大部分内容在当前对话里用不到；延迟发现只给一本目录索引：模型知道有哪些工具可用，需要时再翻到对应页面看详细参数。"
+      "text": "可以把它想成先查目录、再翻到具体页面。目录解决发现问题，具体页面提供参数约束；发现入口、已加载工具与仍待发现的工具可以同时存在。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-toolsearchtool-延迟发现机制",
       "kind": "paragraph",
-      "text": "ToolSearchTool 的实现遵循标准的工厂函数模式。一个工具该不该延迟，判断逻辑是：显式标记为总是加载的工具不延迟、MCP 工具总是延迟、工具搜索工具自身不延迟。"
+      "text": "**配置边界（2026-11-30 文档核对）：**[官方 MCP 文档](https://code.claude.com/docs/en/mcp#configure-tool-search)区分按需加载、阈值模式与关闭搜索。`ENABLE_TOOL_SEARCH=false` 关闭延迟加载；`auto` / `auto:N` 根据可延迟工具定义占上下文窗口的比例决定是否启用，不是按工具数量计数。模型或部署环境不支持时可能回退到预先加载。因此，“MCP 工具总是延迟”不是通用规则。本段补充现行配置边界，不把它倒推为本书历史基线的默认行为；排查时应记录版本、环境变量与实际加载结果。"
     },
     {
       "lang": "zh",
@@ -3332,7 +3332,7 @@
       "unit": "ch03",
       "section": "ch03-toolsearchtool-延迟发现机制",
       "kind": "paragraph",
-      "text": "工具 schema 本身也吃 token：名称、描述、参数定义都要随工具列表发出去，工具上到 50 个就可能占掉几千 token。延迟发现是省钱的那一手。"
+      "text": "工具 schema 本身也占 token，但相同数量的工具可以有很不一样的描述长度与参数结构。比较成本时，应记录实际加载的定义、发现请求次数和用量；不能仅由工具数量推算节省金额。"
     },
     {
       "lang": "zh",
@@ -3346,21 +3346,21 @@
       "unit": "ch03",
       "section": "ch03-工具过滤管线",
       "kind": "paragraph",
-      "text": "从 `getAllBaseTools()` 到最终发送给 API 的工具列表，经过多层过滤："
+      "text": "从 `getAllBaseTools()` 到发送给 API 的工具定义，可以按下面几层检查。图用于区分职责，不承诺所有版本都采用相同的内部执行顺序；涉及延迟发现时，还要区分发现入口与本次已加载的完整定义。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-工具过滤管线",
       "kind": "fence",
-      "text": "flowchart LR\n    all[\"getAllBaseTools()<br/>所有内建工具\"] --> mode[\"模式过滤<br/>简单/普通模式筛选\"]\n    mode --> deny[\"拒绝规则过滤<br/>移除 blanket deny 工具\"]\n    deny --> enabled[\"启用状态检查<br/>过滤未启用工具\"]\n    enabled --> pool[\"工具池组装<br/>合并内建 + MCP<br/>按名称排序去重\"]\n    pool --> api[\"发送给 API 的工具列表\"]\n\n    classDef filter fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    classDef result fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#166534\n    class all,mode,deny,enabled,pool filter\n    class api result"
+      "text": "flowchart TB\n    all[\"getAllBaseTools()<br/>内建注册候选\"] --> mode[\"模式与配置<br/>选择可用范围\"]\n    mode --> deny[\"拒绝规则<br/>核对是否移除定义\"]\n    deny --> enabled[\"启用状态检查<br/>过滤未启用工具\"]\n    enabled --> pool[\"工具池组装<br/>合并内建 + MCP<br/>处理名称与加载策略\"]\n    pool --> api[\"本次请求提供的定义<br/>含发现入口或已加载工具\"]\n\n    classDef filter fill:#e8f4f8,stroke:#2196F3,stroke-width:2px,color:#1565C0\n    classDef result fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#166534\n    class all,mode,deny,enabled,pool filter\n    class api result"
     },
     {
       "lang": "zh",
       "unit": "ch03",
       "section": "ch03-工具过滤管线",
       "kind": "list",
-      "text": "1. **模式过滤**：根据模式过滤工具。简单模式只保留 Bash、Read、Edit；普通模式排除特殊工具。受限环境里，Agent 手上就只剩这套最基本的工具集。\n2. **拒绝规则过滤**：去掉 blanket deny 规则点到的工具。\n3. **启用状态检查**：过滤掉未启用的工具。\n4. **工具池组装**：合并内建工具与 MCP 工具，按名称排序去重。排序是为了保住 prompt 缓存的稳定性。工具顺序一变，就会造成缓存失效。",
+      "text": "1. **模式与配置**：检查运行模式、显式工具配置及环境能力。不要仅凭“简单模式”或“受限环境”的名称推断固定工具集合；把配置与本次实际提供的定义对照。\n2. **拒绝规则**：区分整工具拒绝（blanket deny）与针对特定参数的拒绝。是否移除请求中的定义还与版本和发现机制有关；拒绝某次调用不能直接证明模型没见过这个工具。\n3. **启用状态检查**：过滤掉未启用的工具。\n4. **工具池组装**：核对名称冲突、顺序与加载策略。稳定排序有助于保持请求一致，但本地列表顺序变化不必然改变最终请求。[官方缓存说明](https://code.claude.com/docs/en/prompt-caching)强调前缀匹配：实际缓存前缀中的定义或顺序变化会影响复用，变化位于断点之后或定义仍被延迟时，影响可能不同。判断缓存失效应结合实际请求与缓存读取用量，不能直接断言“顺序一变，整次请求就失去缓存”。",
       "block": "ch03.b-547be657"
     },
     {

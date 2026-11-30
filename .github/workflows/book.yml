@@ -72,16 +72,29 @@ jobs:
         with:
           browser: 'true'
       - run: python scripts/bookctl.py check --full
-      - run: python scripts/check_artifact_claims.py
-      - run: python scripts/check_visual_layout.py
+      - name: Measure artifacts and validate README claims
+        if: ${{ !cancelled() }}
+        run: python scripts/check_artifact_claims.py --report-dir .scratch/artifact-claims --summary "$GITHUB_STEP_SUMMARY"
+      - name: Check visual layout
+        if: ${{ !cancelled() && hashFiles('yuyu-book/dist/yuyu-agent-harness-zh.html') != '' }}
+        run: python scripts/check_visual_layout.py
       - uses: actions/upload-artifact@v4
-        if: always()
+        name: Upload artifact measurements
+        if: ${{ !cancelled() && hashFiles('.scratch/artifact-claims/*') != '' }}
+        with:
+          name: artifact-claims
+          path: .scratch/artifact-claims/*
+          if-no-files-found: error
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && hashFiles('.scratch/visual-check/*') != '' }}
         with:
           name: product-visual-layout
           path: .scratch/visual-check/*
           include-hidden-files: true
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && hashFiles('yuyu-book/dist/*') != '' }}
         with:
           name: yuyu-book-dist
           path: yuyu-book/dist/*
