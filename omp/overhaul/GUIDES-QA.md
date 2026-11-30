@@ -30,7 +30,7 @@
 | `omp-ch04` | 装完怎么判断「装对了」，而不是「看起来装上了」？ | ✓ | ✓ | `omp-oh-my-pi`, `omp-site` |
 | `omp-ch05` | 模型接不上时，怎么分清是密钥、端点还是角色没配？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch06` | 第一次对话，界面上哪些是我该看的，哪些可以不管？ | ✓ | ✓ | `omp-site` |
-| `omp-ch07` | 想回到「改坏之前」那一版，该用 `/tree`、`/fork` 还是 `--resume`？ | ✓ | ✓ | `omp-site` |
+| `omp-ch07` | 恢复昨天的讨论后，怎样确认工作区文件仍符合那段记录？ | ✓ | ✓ | `omp-site` |
 | `omp-ch08` | 让 agent 自己找代码，它会按什么顺序用 `read` / `grep` / `glob` / `ast_grep`？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch09` | agent 改代码为什么常「改错地方」，hashline 靠什么拦住它？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch10` | 同样是执行，什么时候该用 `bash`，什么时候该用 `eval` 或专用工具？ | ✓ | ✓ | `omp-oh-my-pi` |
