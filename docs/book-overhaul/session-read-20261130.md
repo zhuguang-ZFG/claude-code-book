@@ -41,4 +41,6 @@ Omp 中文 HTML 由正式构建器重建。抽取第 7–8 章，在 390 px 明�
 
 样张没有经过全册目录页码、索引与书签后处理，不代表整套 PDF/EPUB 已交付；完整产物由合并后的 Book CI 构建。
 
+![第 7 章样张第 5 页：左侧旧图右端裁切，右侧纵向图完整显示](images/omp-session-print-before-after.png)
+
 `python scripts/bookctl.py check --fast` 首次暴露删除旧图后的图号断档，修正后 9 步通过：通用测试 541 项（1 项跳过）、构建器测试 671 项，277 张 Mermaid 零错误。7 份站点派生产物重复生成后字节一致。Ruff、diff 空白检查、两章 H2 与稳定块 ID 对照均通过。新练习的 3 项测试独立于这两组 Python 测试计数。
