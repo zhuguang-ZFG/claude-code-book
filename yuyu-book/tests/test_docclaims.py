@@ -346,8 +346,7 @@ class TextTotalsMatchTheirOwnTables(Data):
         self.assertEqual(bad, [], "\n  " + "\n  ".join(bad))
 
     def test_the_tool_inventory_is_the_number_the_book_quotes(self):
-        intro = {"zh": r"按 (\d+) 个功能类别列出 Claude Code 架构中注册的全部"
-                       r" (\d+) 个工具"}
+        intro = {"zh": r"按 (\d+) 个功能类别列出[^\n。]*?全部 (\d+) 个工具"}
         for lang in ("zh",):
             apxb = self.path("附录/B", lang)
             rows = self.tools(lang)
@@ -378,7 +377,7 @@ class TextTotalsMatchTheirOwnTables(Data):
                 (self.path("01-智能体编程", lang), [r"(\d+) 个工具 · 编排引擎"]),
                 (self.path("03-工具系统", lang),
                  [r"(\d+) 个已注册工具",
-                  r"注册了 (\d+) 个专门化工具"]),
+                  r"(?:注册|登记)了 (\d+) 个专门化工具"]),
                 (self.path("13-流式架构", lang),
                  [r"如果 Claude Code 的 (\d+) 个工具都在启动时构建 schema"]),
                 (self.path("15-构建你自己的", lang),

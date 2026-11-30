@@ -64,8 +64,8 @@
     "accessed": "2026-10-25",
     "license": "MIT；链接引用，不转载源码片段之外的内容",
     "license_en": "MIT; linked and cited, nothing beyond minimal source fragments republished",
-    "scope": "第 15 章「构建你自己的 Agent Harness」与第 2、8、9 章的 SDK 侧对照：query 循环、工具注册、hooks 回调、子智能体声明、结构化输出等 API 形态是否与我们从 Claude Code 内部推演出的接口一致。",
-    "scope_en": "Chapter 15's build-your-own-harness work and the SDK-side comparisons in Chapters 2, 8 and 9: whether the query loop, tool registration, hook callbacks, subagent declarations and structured output match the interfaces we derived from Claude Code's internals."
+    "scope": "第 2、8、9、15 章 SDK 对照：query、工具、hooks、子智能体与结构化输出。2026-11-30 另读同提交的 types.py / subprocess_cli.py，供第 3 章与附录 B 核对 tools、allowed_tools 及 CLI 映射；不证明闭源 CLI 的完整过滤顺序。",
+    "scope_en": "SDK comparisons in Chapters 2, 8, 9 and 15: query, tools, hooks, subagents and structured output. On 2026-11-30, types.py and subprocess_cli.py at the same commit were read for Chapter 3 and Appendix B: tools versus allowed_tools and CLI argument mapping, not proof of the closed-source CLI's full filtering order."
   },
   "gh-agent-sdk-typescript": {
     "title": "Claude Agent SDK for TypeScript",

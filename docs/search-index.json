@@ -2892,7 +2892,7 @@
       "unit": "ch03",
       "section": "ch03",
       "kind": "paragraph",
-      "text": "只有一个 Bash 工具时，读文件用 `cat`，搜索用 `grep`，编辑用 `sed`。能跑，但每一步都要绕开类型检查。Claude Code 注册了 55 个专门化工具（清单见附录 B），每个把输入约束、权限和执行语义写在自己的定义里。"
+      "text": "只有一个 Bash 工具时，读文件用 `cat`，搜索用 `grep`，编辑用 `sed`。能跑，但每一步都要绕开类型检查。本书分析基线登记了 55 个专门化工具（清单见附录 B），每个把输入约束、权限和执行语义写在自己的定义里。这是注册清单的口径，不是每次模型请求都会收到的工具数。"
     },
     {
       "lang": "zh",
@@ -3141,35 +3141,42 @@
     {
       "lang": "zh",
       "unit": "ch03",
-      "section": "ch03-getallbasetools-完整工具清单",
+      "section": "ch03-getallbasetools登记-送达与执行",
       "kind": "heading",
-      "text": "getAllBaseTools() 完整工具清单"
+      "text": "getAllBaseTools()：登记、送达与执行"
     },
     {
       "lang": "zh",
       "unit": "ch03",
-      "section": "ch03-getallbasetools-完整工具清单",
+      "section": "ch03-getallbasetools登记-送达与执行",
       "kind": "paragraph",
-      "text": "把内建工具想成一张工作台：每件家伙什只管一件事。"
+      "text": "先沿着同一张“预留库存”工具卡看三幕：目录中有它，本次请求提供了它，执行入口却拒绝了它。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
-      "section": "ch03-getallbasetools-完整工具清单",
+      "section": "ch03-getallbasetools登记-送达与执行",
       "kind": "fence",
       "text": "ch03-tool-bench"
     },
     {
       "lang": "zh",
       "unit": "ch03",
-      "section": "ch03-getallbasetools-完整工具清单",
+      "section": "ch03-getallbasetools登记-送达与执行",
       "kind": "paragraph",
-      "text": "`getAllBaseTools()` 是所有内建工具的注册中心，返回一个扁平数组，装着 Claude Code 全部可用工具。按功能分类，核心工具清单如下："
+      "text": "**从左到右读图：**左边目录里有查询库存（眼睛）与预留库存（盒子）两张卡；中间只把预留卡放进请求；右边同一张卡遇到关闭的锁，调用被拒绝，库存未变。图示只解释这条路径，执行成功与业务失败留到下面的实验比较。"
     },
     {
       "lang": "zh",
       "unit": "ch03",
-      "section": "ch03-getallbasetools-完整工具清单",
+      "section": "ch03-getallbasetools登记-送达与执行",
+      "kind": "paragraph",
+      "text": "`getAllBaseTools()` 汇集内建工具，是后续筛选的起点。注册清单、本次请求提供的定义，以及执行时获准的调用，回答的是三个不同的问题。按功能分类，核心工具清单如下："
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-getallbasetools登记-送达与执行",
       "kind": "table",
       "text": "| 类别 | 工具 | 职责 | 并发安全 |\n|------|------|------|---------|\n| 执行 | BashTool | 运行 Shell 命令 | 否（副作用） |\n| 文件 | FileReadTool, FileEditTool, FileWriteTool | 读取、编辑、写入文件 | Read 是，Edit/Write 否 |\n| 搜索 | GlobTool, GrepTool | 文件名模式匹配、内容搜索 | 是 |\n| 笔记本 | NotebookEditTool | Jupyter Notebook 编辑 | 否 |\n| 网络 | WebFetchTool, WebSearchTool | 获取 URL 内容、网络搜索 | 是 |\n| 智能 | AgentTool | 子智能体入口 | 否 |\n| 任务 | TodoWriteTool, TaskCreateTool 等 | 任务管理 | 视具体工具而定 |\n| 规划 | EnterPlanModeTool, ExitPlanModeV2Tool | 计划模式切换 | 否 |\n| 交互 | AskUserQuestionTool | 向用户提问 | 否（需要用户响应） |\n| 技能 | SkillTool | 调用 slash command 技能 | 否 |\n| 配置 | ConfigTool | 修改配置 | 否 |\n| MCP | ListMcpResourcesTool, ReadMcpResourceTool | MCP 资源访问 | 是 |\n| 工作树 | EnterWorktreeTool, ExitWorktreeTool | Git worktree 管理 | 否 |\n| 通知 | BriefTool | 消息发送 | 否 |\n| 搜索发现 | ToolSearchTool | 延迟工具发现 | 是 |",
       "block": "ch03.b-86a622f2"
@@ -3177,9 +3184,73 @@
     {
       "lang": "zh",
       "unit": "ch03",
-      "section": "ch03-getallbasetools-完整工具清单",
+      "section": "ch03-getallbasetools登记-送达与执行",
       "kind": "quote",
       "text": "**读表方法：** 这里是按类别选出的工具表，不能据此估算所有调用中有多少可并行。并发标记是调度器消费的元数据；某次读取是否依赖前一次写入、是否争用缓存或配额，还需要结合具体任务判断。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-登记-送达-执行分别看什么证据",
+      "kind": "heading",
+      "text": "登记、送达、执行：分别看什么证据"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-登记-送达-执行分别看什么证据",
+      "kind": "table",
+      "text": "| 要回答的问题 | 检查的证据 | 不能据此推断 |\n| --- | --- | --- |\n| 程序登记了哪些工具？ | 固定版本的工具定义、注册条件与 MCP 配置 | 每个工具都进入了这一次请求 |\n| 这次请求提供了什么？ | 该次请求的工具定义，以及延迟发现的加载记录 | 会话初始化清单等于每轮完整 schema；模型一定会选中它 |\n| 这次调用发生了什么？ | 调用参数、权限判定、工具结果与实际状态 | 获准就一定成功；结果缺失就一定没有副作用 |",
+      "block": "ch03.tool-visibility"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-登记-送达-执行分别看什么证据",
+      "kind": "paragraph",
+      "text": "官方 Python Agent SDK 的 [`ClaudeAgentOptions`](https://github.com/anthropics/claude-agent-sdk-python/blob/0e89b298e771259378a6cd3734e00d323dff5703/src/claude_agent_sdk/types.py) 把两个容易混淆的选项分开：`tools` 选择可用的**内建**工具，`tools=[]` 关闭内建工具；`allowed_tools` 列出无需询问即可获准的调用范围，不是完整的可用工具白名单。MCP 由另外的配置接入，不能用 `tools=[]` 推导“整个会话没有任何工具”。这里核对的是 SDK 选项契约，不是闭源 CLI 的全部过滤实现。"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-离线小实验看得见仍可能不能执行",
+      "kind": "heading",
+      "text": "离线小实验：看得见，仍可能不能执行"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-离线小实验看得见仍可能不能执行",
+      "kind": "paragraph",
+      "text": "在本书仓库根目录运行："
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-离线小实验看得见仍可能不能执行",
+      "kind": "fence",
+      "text": "python examples/harness/tool_visibility.py"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-离线小实验看得见仍可能不能执行",
+      "kind": "paragraph",
+      "text": "脚本用标准库模拟登记表、请求与执行入口，不调用模型。每组从 5 本库存开始，登记 `stock`、`reserve` 两个工具；本次只提供一个，脚本始终尝试预留。先比较下面两行："
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-离线小实验看得见仍可能不能执行",
+      "kind": "fence",
+      "text": "deny: registered=2 offered=1 executions=0 remaining=5 result=permission_denied\nallow: registered=2 offered=1 executions=1 remaining=3 result=ok"
+    },
+    {
+      "lang": "zh",
+      "unit": "ch03",
+      "section": "ch03-离线小实验看得见仍可能不能执行",
+      "kind": "paragraph",
+      "text": "同样是“登记两个、提供一个”，拒绝时未执行，批准后才扣掉 2 本。其余三组分别展示：本次未提供的工具被宿主拦下、等待确认时不执行、获准后因库存不足失败。`executions` 记录进入执行函数的次数，不是成功次数。完整步骤与局限见[随书实验](../examples/harness/tool-visibility.md)。"
     },
     {
       "lang": "zh",
@@ -21805,13 +21876,35 @@
       "unit": "apxb",
       "section": "apxb",
       "kind": "paragraph",
-      "text": "本附录按 12 个功能类别列出 Claude Code 架构中注册的全部 55 个工具。工具是智能体与外部世界交互的基本能力单元，每个工具都通过统一的接口协议注册到工具注册表中，接受对话主循环的调度。",
+      "text": "本附录按 12 个功能类别列出本书分析基线中登记的全部 55 个工具。工具是智能体与外部世界交互的基本能力单元，每个工具都通过统一的接口协议注册到工具注册表中，接受对话主循环的调度。这是静态清单，不是每次模型请求的工具列表，也不是接入 MCP 后的数量上限。",
       "block": "apxb.b-101fd7cf"
     },
     {
       "lang": "zh",
       "unit": "apxb",
-      "section": "apxb",
+      "section": "apxb-查表前先区分三个范围",
+      "kind": "heading",
+      "text": "查表前先区分三个范围"
+    },
+    {
+      "lang": "zh",
+      "unit": "apxb",
+      "section": "apxb-查表前先区分三个范围",
+      "kind": "list",
+      "text": "- **已登记**：本附录帮助定位定义与职责。模式、启用条件和发现机制还会影响实际可用范围。\n- **本次提供**：核对该次请求的工具定义与延迟加载记录；会话初始化清单不能单独证明每轮都发送了全部 schema。\n- **本次执行**：核对具体参数、权限结果与实际状态。工具可见时仍可能被拒绝；获准执行也可能因文件不存在或业务约束失败。",
+      "block": "apxb.tool-visibility"
+    },
+    {
+      "lang": "zh",
+      "unit": "apxb",
+      "section": "apxb-查表前先区分三个范围",
+      "kind": "paragraph",
+      "text": "SDK 配置中的 `tools` 与 `allowed_tools` 也不是同义词：前者选择可用的内建工具，后者用于预先授权；不能把后者当成完整的工具白名单。字段依据见固定提交的 [`ClaudeAgentOptions`](https://github.com/anthropics/claude-agent-sdk-python/blob/0e89b298e771259378a6cd3734e00d323dff5703/src/claude_agent_sdk/types.py)，图解与可运行实验见第 3 章 §3.2。"
+    },
+    {
+      "lang": "zh",
+      "unit": "apxb",
+      "section": "apxb-查表前先区分三个范围",
       "kind": "paragraph",
       "text": "**权限模型字段含义**：",
       "block": "apxb.b-1b24a88d"
@@ -21819,35 +21912,35 @@
     {
       "lang": "zh",
       "unit": "apxb",
-      "section": "apxb",
+      "section": "apxb-查表前先区分三个范围",
       "kind": "list",
       "text": "- **readOnly**：工具是否仅执行读取操作，不修改文件系统或外部状态。只读工具通常权限约束更宽松，在 plan 模式下也可使用\n- **destructive**：工具是否执行不可逆操作（删除、覆盖、发送）。破坏性工具在权限检查中会受到更严格的审查\n- **concurrencySafe**：工具是否可安全并行执行（不依赖共享可变状态）。并行安全的工具，流式工具执行器能同时调度"
     },
     {
       "lang": "zh",
       "unit": "apxb",
-      "section": "apxb",
+      "section": "apxb-查表前先区分三个范围",
       "kind": "paragraph",
       "text": "表中 `true`/`false` 表示始终返回这个值；`动态` 表示根据输入参数运行时判定。未在源码中显式覆盖的方法使用 `buildTool` 默认值（均为 `false`）。"
     },
     {
       "lang": "zh",
       "unit": "apxb",
-      "section": "apxb",
+      "section": "apxb-查表前先区分三个范围",
       "kind": "quote",
       "text": "**交叉参考**：工具的定义协议详见附录 A.4.3 \"工具类型系统的标准协议\"；工具的注册与发现机制参见第 3 章；工具的权限检查流程参见附录 A.3 \"权限判定路径\"。"
     },
     {
       "lang": "zh",
       "unit": "apxb",
-      "section": "apxb",
+      "section": "apxb-查表前先区分三个范围",
       "kind": "fence",
       "text": "flowchart LR\n    subgraph 文件操作[\"文件操作\"]\n        FR[\"FileReadTool\"]\n        FW[\"FileWriteTool\"]\n        FE[\"FileEditTool\"]\n        NB[\"NotebookEditTool\"]\n    end\n\n    subgraph 搜索[\"搜索\"]\n        GB[\"GlobTool\"]\n        GP[\"GrepTool\"]\n        TS[\"ToolSearchTool\"]\n    end\n\n    subgraph 执行[\"执行\"]\n        Bash[\"BashTool\"]\n        PS[\"PowerShellTool\"]\n    end\n\n    subgraph 网络[\"网络\"]\n        WF[\"WebFetchTool\"]\n        WS[\"WebSearchTool\"]\n    end\n\n    subgraph 智能体[\"智能体\"]\n        AT[\"AgentTool\"]\n        SM[\"SendMessageTool\"]\n        TC[\"TeamCreateTool\"]\n    end\n\n    subgraph 其他[\"其他\"]\n        TD[\"TodoWriteTool\"]\n        LSP[\"LSPTool\"]\n        MC[\"MCP 工具\"]\n        CR[\"Cron 工具\"]\n    end\n\n    classDef ro fill:#8fbc8f,stroke:#5a8a5a,color:#fff\n    classDef rw fill:#4a90d9,stroke:#2c5f8a,color:#fff\n    classDef dyn fill:#ff9800,stroke:#e65100,color:#fff\n\n    class FR,GB,GP,TS,WF,WS ro\n    class FW,FE,NB,AT,SM,TC,TD rw\n    class Bash,PS dyn"
     },
     {
       "lang": "zh",
       "unit": "apxb",
-      "section": "apxb",
+      "section": "apxb-查表前先区分三个范围",
       "kind": "paragraph",
       "text": "---"
     },
