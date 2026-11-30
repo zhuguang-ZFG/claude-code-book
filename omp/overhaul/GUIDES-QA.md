@@ -32,8 +32,8 @@
 | `omp-ch06` | 第一次对话，界面上哪些是我该看的，哪些可以不管？ | ✓ | ✓ | `omp-site` |
 | `omp-ch07` | 恢复昨天的讨论后，怎样确认工作区文件仍符合那段记录？ | ✓ | ✓ | `omp-site` |
 | `omp-ch08` | 让 agent 自己找代码，它会按什么顺序用 `read` / `grep` / `glob` / `ast_grep`？ | ✓ | ✓ | `omp-oh-my-pi` |
-| `omp-ch09` | agent 改代码为什么常「改错地方」，hashline 靠什么拦住它？ | ✓ | ✓ | `omp-oh-my-pi` |
-| `omp-ch10` | 同样是执行，什么时候该用 `bash`，什么时候该用 `eval` 或专用工具？ | ✓ | ✓ | `omp-oh-my-pi` |
+| `omp-ch09` | hashline 怎样定位修改，普通 edit 与 ast_edit 何时真正写入文件？ | ✓ | ✓ | `omp-oh-my-pi` |
+| `omp-ch10` | 任务已经启动、已经结束和测试通过，分别需要什么证据？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch11` | 改完代码，诊断为什么能立刻出现，而不是等下一次编译？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch12` | 抓网页这件事，`browser`、`computer`、`web_search`、`github` 各管哪一段？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch13` | 什么时候该开子代理，什么时候自己接着做更省？ | ✓ | ✓ | `omp-oh-my-pi` |
