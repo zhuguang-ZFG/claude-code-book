@@ -242,6 +242,9 @@ PRINT_CSS = r"""/* ------- print / PDF ------- */
   /* two, not three: the fold-out plates already start their own sheet, and a
      three-line tail cost four pages and produced one fully blank sheet */
   p{orphans:2;widows:2}
+  /* The renderer separates the callout label from its first paragraph.
+     Keep that pair connected; long callouts must still flow across pages. */
+  .callout .callout-tag{break-after:avoid}
   /* allow long citation blocks to flow across page boundaries so chapters like ch04
      do not strand a half-blank preceding sheet, while keeping the heading tied to
      its first row and each citation row unbroken */

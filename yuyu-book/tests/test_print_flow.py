@@ -1,4 +1,4 @@
-"""Actual PDF fragmentation of short commands and trailing chapter guidance."""
+"""Actual PDF fragmentation of commands, callouts and chapter guidance."""
 import html
 import sys
 import unittest
@@ -89,6 +89,33 @@ class PrintFlow(unittest.TestCase):
         for token in ('GUIDE_MARKER', 'QUESTION_MARKER', 'DELIVERABLE_MARKER',
                       'BOUNDARY_MARKER', 'SOURCE_MARKER'):
             self.assertEqual(text[0].count(token), 1)
+
+    def test_callout_label_stays_with_its_body_at_the_page_edge(self):
+        body = render.classify_callouts(
+            '<blockquote><p><strong>Cross-reference:</strong> FIRST_MARKER '
+            'Read the next chapter before changing permissions. LAST_MARKER'
+            '</p></blockquote>', 'en')
+        for spacer in (210, 220, 230, 240):
+            with self.subTest(spacer=spacer):
+                text = self.pdf_text(body, spacer)
+                positions = []
+                for token in ('Cross-reference', 'FIRST_MARKER', 'LAST_MARKER'):
+                    self.assertEqual(sum(p.count(token) for p in text), 1)
+                    positions.append(next(i for i, p in enumerate(text) if token in p))
+                self.assertEqual(len(set(positions)), 1, 'callout label was orphaned')
+
+    def test_long_callout_flows_without_orphaning_its_label_or_losing_rows(self):
+        rows = ''.join(f'<p>NOTE_{i:03d} Read and verify this step.</p>' for i in range(80))
+        body = render.classify_callouts(
+            '<blockquote><p><strong>Cross-reference:</strong> FIRST_MARKER</p>'
+            + rows + '</blockquote>', 'en')
+        text = self.pdf_text(body, 150)
+        self.assertIn('Cross-reference', text[0], 'a long callout wasted usable space')
+        self.assertIn('FIRST_MARKER', text[0])
+        self.assertIn('NOTE_000', text[0])
+        self.assertGreater(len(text), 1)
+        for token in ('Cross-reference', 'FIRST_MARKER', *(f'NOTE_{i:03d}' for i in range(80))):
+            self.assertEqual(sum(p.count(token) for p in text), 1)
 
 
 if __name__ == '__main__':
