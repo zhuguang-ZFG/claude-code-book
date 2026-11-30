@@ -32,4 +32,6 @@ Full 工作流把报告追加到 `GITHUB_STEP_SUMMARY`。失败后继续测量�
 - 抽查 390 px 明暗主题及 1280 px 浅色主题，页面无横向溢出。过滤图改为纵向后，第 3 章本机独立打印样本由 23 页减为 22 页；图和解释同处竖版页，无空白页。此数字不是整书 CI 页数。
 - 新脚本读取上一轮已成功的 CI 产物，复核 548 页、PDF 27.8 MB、HTML 6.3 MB；该项仅验证测量兼容性，不代表本轮产物。
 
-本轮完整 PDF、合集与合并状态以对应 PR、Actions 的目标提交为准。
+远端候选提交 `4995b43a165674cc977e653e11bef9da38390d09` 的 [Full 运行](https://github.com/zhuguang-ZFG/claude-code-book/actions/runs/46348030804)实际生成主册 PDF 547 页、27,778,384 字节，HTML 6,330,074 字节。README 旧页数使校验失败，但测量报告、视觉报告及书籍附件均继续上传成功。下载后核对 manifest 提交和两份文件 SHA-256，再使用 `--update-readme` 将 548 页改为 547 页；没有重新渲染，也未隐藏该次失败。
+
+[PR #67](https://github.com/zhuguang-ZFG/claude-code-book/pull/67) 的完整合集与最终合并状态以对应目标提交的 Actions 为准。
