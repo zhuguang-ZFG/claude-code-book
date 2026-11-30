@@ -34,7 +34,7 @@
 | `omp-ch08` | 让 agent 自己找代码，它会按什么顺序用 `read` / `grep` / `glob` / `ast_grep`？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch09` | hashline 怎样定位修改，普通 edit 与 ast_edit 何时真正写入文件？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch10` | 任务已经启动、已经结束和测试通过，分别需要什么证据？ | ✓ | ✓ | `omp-oh-my-pi` |
-| `omp-ch11` | 改完代码，诊断为什么能立刻出现，而不是等下一次编译？ | ✓ | ✓ | `omp-oh-my-pi` |
+| `omp-ch11` | 诊断显示没有问题时，怎样确认检查覆盖了文件，又怎样查出类型之外的错误？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch12` | 抓网页这件事，`browser`、`computer`、`web_search`、`github` 各管哪一段？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch13` | 什么时候该开子代理，什么时候自己接着做更省？ | ✓ | ✓ | `omp-oh-my-pi` |
 | `omp-ch14` | `AGENTS.md`、上下文文件、`.omp` 目录，这几个名字到底谁是谁？ | ✓ | ✓ | `omp-oh-my-pi` |
