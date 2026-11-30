@@ -1161,3 +1161,19 @@ stroke-linejoin="round">`；每个描线 `path` / `circle` 带 `pathLength="100"
 | `omp-session-disk.svg` | Omp 第 7 章 §7.2 | 左边 leaf 回到 A，右边 `file.ts` 仍保留 B 的内容；会话导航不是磁盘回滚。 |
 
 English reading guide: PAUSE suspends event consumption, while CANCEL must reach the operation and cleanup. Moving a conversation leaf does not undo filesystem changes. Both drawings are static and retain the same meaning in dark mode, reduced motion and print.
+
+## 白板叙事：同一工具的三个状态
+
+2026-11-30 参考 geeklee 的 [srt-whiteboard-animation/SKILL.md](https://github.com/geeklee/srt-whiteboard-animation/blob/696a7243c0e6ffb6827676e539c2ca5ebae2bf6b/SKILL.md)（MIT），把“每幕一个变化、按事件顺序展开、同一对象持续出现”用于书籍静态图。未安装或执行上游脚本；未复制上游图像。沿用本书墨线、主题背景与 `currentColor`，不固定视频技能的米色画布。
+
+替换原有 `ch03-tool-bench.svg`，不增加插图槽位。构图由本项目直接编写 SVG：
+
+| 幕 | 可见对象 | 读者应看出的变化 |
+| --- | --- | --- |
+| 登记 | 目录中并列眼睛卡与盒子卡 | 存在查询库存、预留库存两个工具 |
+| 送达 | 请求页中只留同一张盒子卡 | 本次只提供预留工具 |
+| 执行 | 同一盒子卡、叉号与关闭的锁 | 可见的调用被拒绝，未进入库存操作 |
+
+图内不放文字、数字或标签。意义由图前问题、图后逐幕说明与离线实验共同承载，说明不能只存在于 SVG 或悬浮提示中。最后一幕只画拒绝；成功与库存不足用实验并列比较，避免一张图塞入全部分支。
+
+验收：390px 窄屏中卡片与锁仍可辨；浅色、暗色、减动效与打印保持同一含义；三幕一直可见，不能靠播放顺序补足信息；文件通过现有 SVG 装载器规则。后续制作视频时可复用叙事顺序，但需另做字幕、时序与渲染验证。

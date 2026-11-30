@@ -139,6 +139,7 @@ MCP 规范以规范仓库的 tags 序列（`2026-07-28`、`2026-07-28-RC`、`202
 - **Star History**：`docs/images/star-history-{light,dark}.svg` 由 [`scripts/star_history.py`](scripts/star_history.py) 从 star-history.com 取数生成，仅用于 README，不进入整书产物。
 - **画风体系**：59 份插图（章徽、篇题刻、老驿卒、扉页车图、正文线描）的画风选型与方法论基于开源项目 [yang0/handraw-style](https://github.com/yang0/handraw-style)（367 种编号画风与 36 种经典单色主题色库，MIT with Attribution）。本次手绘化改造选定的基准组合为 `FD-001 · Dynamic East-Asian Ink Editorial` 画风 + `C-32 炭黑` / `C-15 朱砂红` 主题色，由该项目 skill 的实时研判流程选出；适配层安装在 `.claude/skills/handdraw-style-prompter/`（仅目录文本，不含上游参考图）。依其许可要求在此保留原作者 yang0 与仓库链接的署名。2026-10-31 的设计系统转译沿用同一配方：原「青铜配件」三色令牌整体转译为 C-32 炭墨三阶（浓墨/次墨/淡墨，明暗双版各自调值），朱砂（C-15）成为全书唯一点缀色并落到章印——章印一律朱砂手盖章（轻微歪斜 + 印泥内环），卡片/印章/代码块的两种圆角令牌改为手裁不对称四角（仍保持全书只有两种圆角的设计契约），滚动自绘动画（ink-draw）覆盖章徽、驿卒、篇题、封面与 trace/route/itinerary 全部程序生成图形，打印/PDF 与减动效环境自动落回静态成品图。
 - **解释性手绘补充**：`ch02-cancel-chain.svg` 与 `illustrations-omp/omp-session-disk.svg` 为本项目直接手绘的 SVG 几何，分别解释“停止消费事件与取消工作”以及“会话 leaf 与磁盘文件”两条边界。没有复制第三方图像；构图、正文位置和读图任务登记在 `docs/illustration-prompts.md`，沿用本书内容许可与已有 yang0 画风体系署名。
+- **白板叙事参考**：2026-11-30 重画 `ch03-tool-bench.svg`，参考 geeklee 的 [srt-whiteboard-animation 技能](https://github.com/geeklee/srt-whiteboard-animation/blob/696a7243c0e6ffb6827676e539c2ca5ebae2bf6b/SKILL.md)（MIT，固定提交 `696a7243c0e6ffb6827676e539c2ca5ebae2bf6b`）中的单幕单意、按事件顺序展开与对象连续性。三幕线描为本项目原创，没有复制上游图像、代码或字体；无图内文字，解释保留在正文。此处借鉴静态图文方法，不是运行其 SRT 视频制作流程；仍采用本书 `currentColor` 与无动效也完整的阅读方式。
 
 ## 九、引用姿态与准确性
 

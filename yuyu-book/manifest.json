@@ -328,7 +328,7 @@
         "zh": "55 个工具如何靠同一份类型契约注册、发现、并发调度，而不改动引擎代码？"
       },
       "deliverable": {
-        "zh": "一个带参数校验的库存工具，以及在相同并发条件下比较首个结果与整批耗时的时间表。"
+        "zh": "一份区分工具登记、请求提供与执行结果的库存实验记录，以及比较首个结果与整批耗时的时间表。"
       },
       "boundary": {
         "zh": "覆盖工具契约与编排引擎；管线内的权限判定见第 4 章，MCP 外部工具见第 12 章。"
@@ -340,7 +340,8 @@
         "cc-changelog",
         "gh-cc-router",
         "gh-playwright-mcp",
-        "gh-messages-sdk"
+        "gh-messages-sdk",
+        "gh-agent-sdk-python"
       ],
       "plain": {
         "zh": "工具共用五要素契约；调度按声明分批，完整参数通过校验和授权后才可执行"
@@ -776,12 +777,13 @@
         "zh": "十二类工具的属性对照（readOnly/destructive/concurrencySafe）、启用条件、注册默认值与延迟/消耗画像。"
       },
       "boundary": {
-        "zh": "只登记属性与分类，不解释工具实现（第3章）与权限判定流程（第4章）；清单随版本增删。"
+        "zh": "登记属性与分类，不代表每次请求的工具列表；工具实现见第 3 章，权限判定见第 4 章，清单随版本增删。"
       },
       "sources": [
         "docs-tools-reference",
         "docs-permissions",
-        "cc-changelog"
+        "cc-changelog",
+        "gh-agent-sdk-python"
       ],
       "plain": {
         "zh": "用法：拿不准某个工具时按分类查——能不能并行、算不算破坏性、要开哪个标志、和谁搭配用"

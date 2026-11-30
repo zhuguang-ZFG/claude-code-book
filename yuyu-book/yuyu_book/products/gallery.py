@@ -42,7 +42,7 @@ ORDER = ["front", "ch01", "ch01-open-room", "ch01-five-pillars",
          "part-p1", "part-p2", "part-p3", "part-p4", "cover", "cover-collected"]
 BIG = {"part-p1", "part-p2", "part-p3", "part-p4", "cover", "cover-collected"}
 # the plates drawn for the prose column are wide landscapes, not badges
-WIDE = {"ch03-tool-bench": 300, "ch03-tool-pipeline": 330,
+WIDE = {"ch03-tool-bench": 420, "ch03-tool-pipeline": 330,
         "ch02-turn-loop": 330, "ch01-five-pillars": 300,
         "ch01-open-room": 330,
         "ch04-gate-steps": 330, "ch08-hook-line": 330,
@@ -74,7 +74,7 @@ PLAIN = {
     "ch02-turn-loop": "四格胶片：问一句、点工具、跑完、填回去再问",
     "ch02-cancel-chain": "停看不等于停工：左边只暂停取事件，右边把取消送到 API 与工具，再释放资源",
     "ch03": "螺母：Agent 的双手——工具越多，本事越大",
-    "ch03-tool-bench": "一张工具台：每件家伙什只管一件事",
+    "ch03-tool-bench": "同一张预留卡：在目录中、进入请求、被权限锁挡住",
     "ch03-tool-pipeline": "四格胶片：排队、切批、同时开工、按序交回",
     "ch04": "闸门：危险操作先过一道勾选的护栏",
     "ch04-gate-steps": "四项职责：校验、规则、上下文与确认；有终局决定时提前返回",
@@ -138,7 +138,7 @@ PLAIN_EN = {
                       "result back and ask again",
     "ch02-cancel-chain": "Pausing the display is not cancelling work: deliver cancellation to the API and tools, then release resources",
     "ch03": "Nut: the agent's hands — more tools, more skill",
-    "ch03-tool-bench": "A tool bench: every tool on the wall does one job",
+    "ch03-tool-bench": "One reservation card: registered, offered, then denied at execution",
     "ch03-tool-pipeline": "A filmstrip: queue up, split, work at once, "
                           "report in order",
     "ch04": "Gate: risky actions pass a checked guardrail",
