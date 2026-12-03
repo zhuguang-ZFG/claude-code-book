@@ -165,16 +165,20 @@ def browser_probe() -> tuple[bool, str, str | None]:
     except Exception as exc:  # noqa: BLE001 - report, don't crash the doctor
         return False, f"playwright import failed: {exc}", \
             "python -m pip install -r yuyu-book/requirements.txt"
-    with sync_playwright() as pw:
-        for kind in ("msedge", "chrome", None):
-            try:
-                browser = (pw.chromium.launch(channel=kind) if kind
-                           else pw.chromium.launch())
-            except Exception:  # noqa: BLE001 - try the next channel
-                continue
-            version = browser.version
-            browser.close()
-            return True, f"{kind or 'chromium'} {version}", None
+    try:
+        with sync_playwright() as pw:
+            for kind in ("msedge", "chrome", None):
+                try:
+                    browser = (pw.chromium.launch(channel=kind) if kind
+                               else pw.chromium.launch())
+                except Exception:  # noqa: BLE001 - try the next channel
+                    continue
+                version = browser.version
+                browser.close()
+                return True, f"{kind or 'chromium'} {version}", None
+    except Exception as exc:  # noqa: BLE001 - report driver failures with the other probes
+        return False, f"playwright driver failed: {exc}", \
+            "check that the Playwright driver can run in this environment"
     return False, "no launchable Edge, Chrome or Chromium", \
         "python -m playwright install --with-deps chromium"
 
