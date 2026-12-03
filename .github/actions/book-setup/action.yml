@@ -37,19 +37,40 @@ runs:
       with:
         path: yuyu-book/.cache
         key: ${{ runner.os }}-mermaid-${{ hashFiles('package-lock.json', 'yuyu-book/yuyu_book/mermaid.py') }}
-    - if: inputs.browser == 'true' && runner.os == 'Linux'
+    - name: Resolve the CJK font package version
+      if: inputs.browser == 'true' && runner.os == 'Linux'
+      id: font-package
+      shell: bash
+      run: |
+        sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update
+        font_version=$(LC_ALL=C apt-cache policy fonts-noto-cjk | awk '$1 == "Candidate:" {print $2}')
+        if [[ -z "$font_version" || "$font_version" == "(none)" ]]; then
+          echo "No installable fonts-noto-cjk candidate found" >&2
+          exit 1
+        fi
+        echo "version=$font_version" >> "$GITHUB_OUTPUT"
+    # Cache entries are immutable: a fixed key kept restoring an old .deb
+    # after APT selected a newer version, then skipped saving the new download.
+    - name: Restore the CJK font package
+      if: inputs.browser == 'true' && runner.os == 'Linux'
       uses: actions/cache@v4
       id: font-cache
       with:
         path: ~/.cache/yuyu-font-packages
-        key: ${{ runner.os }}-cjk-fonts-v1
-    - if: inputs.browser == 'true' && runner.os == 'Linux'
+        key: ${{ runner.os }}-${{ runner.arch }}-cjk-fonts-v2-${{ steps.font-package.outputs.version }}
+    - name: Install the selected CJK font package
+      if: inputs.browser == 'true' && runner.os == 'Linux'
       shell: bash
+      env:
+        CJK_FONT_VERSION: ${{ steps.font-package.outputs.version }}
       run: |
         mkdir -p "$HOME/.cache/yuyu-font-packages/partial"
-        sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update
-        sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Dir::Cache::archives="$HOME/.cache/yuyu-font-packages" install -y fonts-noto-cjk
+        sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Dir::Cache::archives="$HOME/.cache/yuyu-font-packages" install -y "fonts-noto-cjk=$CJK_FONT_VERSION"
         sudo chown -R "$(id -u):$(id -g)" "$HOME/.cache/yuyu-font-packages"
+    - name: Install Chromium and its Linux dependencies
+      if: inputs.browser == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
         python -m playwright install --with-deps chromium
     - if: inputs.browser == 'true' && runner.os != 'Linux'
       shell: bash
