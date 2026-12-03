@@ -88,6 +88,29 @@ def sheet_count(pdf_path: Path) -> int:
         doc.close()
 
 
+def _has_body(page) -> bool:
+    lo, hi = HEAD_BAND, page.rect.height - FOOT_BAND
+
+    def in_body(box):
+        return (box.is_valid and box.width > 1 and box.height > 1
+                and box.y0 > lo and box.y1 < hi)
+
+    # Most sheets have prose. Avoid extracting drawings and image boxes once
+    # a text block already proves there is content between the furniture bands.
+    if any(in_body(fitz.Rect(block[:4])) for block in page.get_text("blocks")):
+        return True
+    if any(in_body(drawing["rect"]) for drawing in page.get_drawings()):
+        return True
+    for image in page.get_images(full=True):
+        try:
+            box = page.get_image_bbox(image)
+        except Exception:                         # not painted on this page
+            continue
+        if in_body(box):
+            return True
+    return False
+
+
 def empty_sheets(doc) -> list[int]:
     """1-based page numbers of sheets that carry nothing but furniture.
 
@@ -99,17 +122,7 @@ def empty_sheets(doc) -> list[int]:
     holes = []
     started = time.monotonic()
     for i, page in enumerate(doc):
-        lo, hi = HEAD_BAND, page.rect.height - FOOT_BAND
-        boxes = [fitz.Rect(b[:4]) for b in page.get_text("blocks")]
-        boxes += [d["rect"] for d in page.get_drawings()]
-        for im in page.get_images(full=True):
-            try:
-                boxes.append(page.get_image_bbox(im))
-            except Exception:                       # not painted on this page
-                continue
-        body = [b for b in boxes if b.is_valid and b.width > 1 and b.height > 1
-                and b.y0 > lo and b.y1 < hi]
-        if not body:
+        if not _has_body(page):
             holes.append(i + 1)
         _page_progress("body audit", i + 1, doc.page_count, started)
     return holes
