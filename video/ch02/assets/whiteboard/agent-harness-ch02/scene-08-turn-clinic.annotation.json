@@ -1,0 +1,82 @@
+{
+  "sceneId": "scene-08",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "一次 Turn 是从回车到是否继续",
+  "sceneDurationMs": 32799,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "一轮对话的问诊循环",
+      "sequence": 1,
+      "narrativeRole": "用户发起、模型回应、工具检查并带结果复诊",
+      "subtitle": "什么叫一轮 Turn？ 从用户按下回车， 到模型答完、 可能调工具、 再决定继续或收束——这就 是一次心跳周期。 书稿用医学比喻： 模型是医生， 先问诊再开检查， 拿到化验单再复诊。",
+      "type": "object",
+      "region": {
+        "x": 180,
+        "y": 330,
+        "width": 1020,
+        "height": 300
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 15550,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 1180,
+            "y": 330,
+            "width": 20,
+            "height": 300
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          690,
+          480
+        ],
+        "end": [
+          1200,
+          480
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "初始化读写托盘",
+      "sequence": 2,
+      "narrativeRole": "从上一轮病历准备本轮的新状态容器",
+      "subtitle": "queryLoop 是一 个 while true 。 每一圈大致五阶段。 阶段一， 状态初始化： 从上一拍的 State 解构只读视图， 再准备本圈可写容器——读 和写之间有清晰边界。",
+      "type": "object",
+      "region": {
+        "x": 1180,
+        "y": 255,
+        "width": 330,
+        "height": 390
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 15550,
+        "durationMs": 16749,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1345,
+          450
+        ],
+        "end": [
+          1510,
+          450
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

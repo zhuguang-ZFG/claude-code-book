@@ -1,0 +1,121 @@
+{
+  "sceneId": "scene-21",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "从心跳引出下一集的工具系统",
+  "sceneDurationMs": 23080,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "工具系统之手",
+      "sequence": 1,
+      "narrativeRole": "引出下一章的工具调用系统",
+      "subtitle": "下一集第 03 章， 我们转去工具系统——Ag ent 的双手： 编排、 并发分区、 渲染与权限如何接上这颗心跳。",
+      "type": "object",
+      "region": {
+        "x": 170,
+        "y": 345,
+        "width": 480,
+        "height": 370
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 10916,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 635,
+            "y": 345,
+            "width": 15,
+            "height": 295
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          410,
+          530
+        ],
+        "end": [
+          650,
+          530
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "开源书稿与系列",
+      "sequence": 2,
+      "narrativeRole": "以书稿和系列信息收尾",
+      "subtitle": "本系列基于开源书稿。 系列名： 驭者·Agent Har ness。",
+      "type": "object",
+      "region": {
+        "x": 1110,
+        "y": 340,
+        "width": 345,
+        "height": 350
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 11076,
+        "durationMs": 6604,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 1110,
+            "y": 340,
+            "width": 25,
+            "height": 300
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          1282.5,
+          515
+        ],
+        "end": [
+          1455,
+          515
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "关注与下集",
+      "sequence": 3,
+      "narrativeRole": "画出系列继续更新的方向",
+      "subtitle": "关注小电讲电路， 合集里看目录更新。 我们下集见。",
+      "type": "object",
+      "region": {
+        "x": 635,
+        "y": 240,
+        "width": 500,
+        "height": 400
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 17680,
+        "durationMs": 4900,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          885,
+          440
+        ],
+        "end": [
+          1135,
+          440
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

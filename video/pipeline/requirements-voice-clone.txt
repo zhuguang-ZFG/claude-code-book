@@ -1,0 +1,8 @@
+# Install into an isolated Python 3.12 environment.
+# Install torch==2.9.1 and torchaudio==2.9.1 from the official CPU wheel index first.
+qwen-tts==0.1.1
+transformers==4.57.3
+accelerate==1.12.0
+# Constrain the UI dependency to the version resolved with this Transformers API.
+gradio==6.17.3
+sox==1.5.0

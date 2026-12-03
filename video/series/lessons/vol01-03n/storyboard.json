@@ -1,0 +1,18 @@
+{
+  "id": "vol01-03n",
+  "title": "工具跑到一半，怎么把活儿交出去？",
+  "next": "第 4 章 · 权限管线",
+  "records": "正式配置 / 检查进程 / 清理 / 验收",
+  "task": "暂停在第 7 幕。17 号只有停止请求，42 号有报错回条。给 17 号写三栏交接单，再用案例 B 核对。",
+  "scenes": [
+    {"id": 1, "layout": "desk", "beats": [["十七号网关工单", "order", "17 号 · 网关"], ["重试次数已经写成五", "file", "读回 5"], ["检查正在收集日志", "progress", "检查正在收集日志"]], "writing": "到你接班了", "takeaway": "文件写完，检查呢？", "hold_seconds": 2},
+    {"id": 2, "layout": "gate", "beats": [["读文件的工具卡", "candidate", "工具出现在候选里"], ["接着对参数", "input", "核对文件路径"], ["还得过这一轮的权限检查", "permission", "执行前核对许可"]], "writing": "你想象一下", "takeaway": "候选、参数、许可分开查", "hold_seconds": 2},
+    {"id": 3, "layout": "file", "beats": [["先读到的是三", "read", "修改前读到 3"], ["重试次数改成五", "write", "只改约定的一行"], ["读数确实是五", "readback", "重新读到 5"]], "writing": "我把这张回条", "takeaway": "写完再读一次", "hold_seconds": 2},
+    {"id": 4, "layout": "routing", "beats": [["十七号先送来一条进度", "progress", "17 号 · 检查进度"], ["右边插进来一张回条", "returned", "42 号 · 上传配置找不到"], ["它俩在这个例子里各用各的文件", "independent", "按编号分开放"]], "writing": "手里这条十七号进度", "takeaway": "先认号码，再看回条", "hold_seconds": 3},
+    {"id": 5, "layout": "timeline", "beats": [["第二格发停止请求", "request", "第 2 格 · 发出停止请求"], ["第三格才收到", "exit", "第 3 格 · 检查进程退出"], ["到第四格再看目录", "cleanup", "第 4 格 · 临时文件已清"]], "writing": "这三个动作各有各的时间", "takeaway": "请求、退出、清理各占一格", "hold_seconds": 2},
+    {"id": 6, "layout": "handoff", "beats": [["第一栏放读回的配置值", "file", "读回 5"], ["第二栏写检查已退出", "cleanup", "进程已退，临时文件已清"], ["第三栏留给检查的结论", "unknown", "检查结果待验证"]], "writing": "接班的人可以从当前配置", "takeaway": "交接单上写清做到哪一步", "hold_seconds": 2},
+    {"id": 7, "layout": "prediction", "beats": [["还有读回的五", "file", "正式配置读回 5"], ["十七号停止请求", "request", "17 号请求停止"], ["上面偏偏写着四十二", "returned", "42 号报错回条"]], "writing": "我把三个格留给你", "takeaway": "暂停，替 17 号填交接单", "hold_seconds": 9},
+    {"id": 8, "layout": "answer", "beats": [["四十二号回条放回右边", "route", "42 号回右栏"], ["退出还待确认", "pending", "17 号退出待确认"], ["正式配置重新读出来是五", "readback", "读回 5，检查无结果"]], "writing": "你现在可以先查", "takeaway": "先查状态，再补跑检查", "hold_seconds": 2},
+    {"id": 9, "layout": "outro", "beats": [["先找对调用", "identify", "找编号"], ["抄下手里有的回条", "receipt", "看回条"], ["文件实际留下什么", "file", "查现场"]], "writing": "回头再看第二幕", "takeaway": "下一章，拿一条命令查权限", "hold_seconds": 4}
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "sceneId": "scene-11",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "重处理到硬上限为止",
+  "sceneDurationMs": 31657,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "稳定系统提示",
+      "sequence": 1,
+      "narrativeRole": "固定系统提示前缀以利缓存复用",
+      "subtitle": "五， 系统提示组装， 稳定前缀才能保住缓存命中。",
+      "type": "object",
+      "region": {
+        "x": 215,
+        "y": 260,
+        "width": 435,
+        "height": 235
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 4398,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 215,
+            "y": 490,
+            "width": 435,
+            "height": 5
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          432.5,
+          377.5
+        ],
+        "end": [
+          650,
+          377.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "全量摘要",
+      "sequence": 2,
+      "narrativeRole": "阈值触发时运行重量级摘要",
+      "subtitle": "六， Autocompact， 阈值触发的全量摘要， 是重量级最后手段之一。",
+      "type": "object",
+      "region": {
+        "x": 760,
+        "y": 235,
+        "width": 460,
+        "height": 300
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 4398,
+        "durationMs": 6997,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 760,
+            "y": 490,
+            "width": 460,
+            "height": 45
+          },
+          {
+            "x": 1060,
+            "y": 390,
+            "width": 160,
+            "height": 145
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          990,
+          385
+        ],
+        "end": [
+          1220,
+          385
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "硬顶检查",
+      "sequence": 3,
+      "narrativeRole": "在请求发出前拦截必然超限的输入",
+      "subtitle": "七， Token 阻断检查， 触硬顶就本地失败， 别把注定失败的请求打出去。 原则就一句： 先付最小代价。",
+      "type": "object",
+      "region": {
+        "x": 215,
+        "y": 490,
+        "width": 1300,
+        "height": 155
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 11395,
+        "durationMs": 9982,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 1060,
+            "y": 490,
+            "width": 400,
+            "height": 100
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          865,
+          567.5
+        ],
+        "end": [
+          1515,
+          567.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_04",
+      "label": "马车载重隐喻",
+      "sequence": 4,
+      "narrativeRole": "用缰绳、载荷和车轴表现预算约束",
+      "subtitle": "马车意象也在这里： 辔绳收得住， 长途才跑得远。 上下文窗口就是舆的载重； 乱堆不压缩， 车轴会断。",
+      "type": "object",
+      "region": {
+        "x": 1060,
+        "y": 390,
+        "width": 400,
+        "height": 200
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 21377,
+        "durationMs": 9780,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1260,
+          490
+        ],
+        "end": [
+          1460,
+          490
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "sceneId": "scene-02",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "异步生成器把中间事件交给 UI",
+  "sceneDurationMs": 29414,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "心脏脉搏",
+      "sequence": 1,
+      "narrativeRole": "异步生成器把过程事件逐次交给界面",
+      "subtitle": "答案写在本章标题里——异 步生成器 AsyncGe nerator。 每一次 yield， 就像一次脉搏： 把「正在发生的事」推给 UI， 而不是等整场手术做完才开门。",
+      "type": "object",
+      "region": {
+        "x": 320,
+        "y": 320,
+        "width": 500,
+        "height": 280
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 13090,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 650,
+            "y": 260,
+            "width": 170,
+            "height": 360
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          570,
+          460
+        ],
+        "end": [
+          820,
+          460
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "显示窗与控制",
+      "sequence": 2,
+      "narrativeRole": "补出生成器的持续运行、暂停、恢复与取消",
+      "subtitle": "书稿第二节开篇就说： Claude Code 的对话主循环， 是一个由 async f unction 星号驱动 的异步生成器。 它不是普通函数跑完再返回， 而是一条可暂停、 可恢复、 可取消的「心」。",
+      "type": "object",
+      "region": {
+        "x": 650,
+        "y": 180,
+        "width": 800,
+        "height": 440
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 13090,
+        "durationMs": 15824,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          650,
+          400
+        ],
+        "end": [
+          1450,
+          400
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "sceneId": "scene-16",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "常规回环与截断恢复走不同分支",
+  "sceneDurationMs": 26372,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "工具后的常规回合",
+      "sequence": 1,
+      "narrativeRole": "工具完成后把历史接回下一轮",
+      "subtitle": "七条 Continue 路径要能叫出名字。 next_turn： 工具跑完， 历史扩展， 最常见。",
+      "type": "object",
+      "region": {
+        "x": 200,
+        "y": 340,
+        "width": 480,
+        "height": 280
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 9269,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 655,
+            "y": 340,
+            "width": 25,
+            "height": 255
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          200,
+          480
+        ],
+        "end": [
+          680,
+          480
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "首次提高上限",
+      "sequence": 2,
+      "narrativeRole": "第一次截断后调整输出上限",
+      "subtitle": "max_output_t okens_escala te： 首次截断先抬输出上限。",
+      "type": "object",
+      "region": {
+        "x": 655,
+        "y": 325,
+        "width": 320,
+        "height": 270
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 9269,
+        "durationMs": 7827,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 945,
+            "y": 325,
+            "width": 30,
+            "height": 270
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          655,
+          460
+        ],
+        "end": [
+          975,
+          460
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "恢复消息与有限重试",
+      "sequence": 3,
+      "narrativeRole": "仍然截断时加入恢复消息并限制重试次数",
+      "subtitle": "max_output_t okens_recove ry： 仍截断就注入恢复消息， 最多再试三次。",
+      "type": "object",
+      "region": {
+        "x": 945,
+        "y": 315,
+        "width": 500,
+        "height": 290
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 17256,
+        "durationMs": 8616,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          945,
+          460
+        ],
+        "end": [
+          1445,
+          460
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

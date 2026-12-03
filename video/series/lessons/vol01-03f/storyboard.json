@@ -1,0 +1,16 @@
+{
+  "id": "vol01-03f",
+  "title": "只改一行，为什么整份文件都变了？",
+  "next": "03G · 先定位文件，再搜索内容",
+  "scenes": [
+    {"id":1,"layout":"hook","beats":[["你只想把服务的超时","target","目标：30 → 60 秒"],["可配置文件里","duplicate","同一片段出现两次"],["咱们先不急着动手","question","先确认改哪一处"]],"writing":"分别要核对什么","takeaway":"先确认目标，再动文件","hold_seconds":2},
+    {"id":2,"layout":"read","beats":[["文件读取工具 FileReadTool","tool","FileReadTool · 读取"],["也会维护读取记录","record","记录曾读过什么"],["文件之后仍可能发生变化","stale","读过不等于永远最新"]],"writing":"先读，是为了知道现状","takeaway":"先看当前文件","hold_seconds":2},
+    {"id":3,"layout":"edit","beats":[["FileEditTool 把一段","pair","old_string → new_string"],["它按内容找位置","content","按内容定位"],["精确的上下文仍能找到它","unique","先确保目标唯一"]],"writing":"换完要确认","takeaway":"小范围修改，先确认唯一","hold_seconds":2},
+    {"id":4,"layout":"match","beats":[["目标只出现一次","unique","唯一匹配：可以继续"],["出现两次","duplicate","两处匹配：不要猜"],["文件已被别人更新","changed","旧内容不在：重新读取"]],"writing":"拒绝猜，正是保护","takeaway":"重复或过期，先停下来","hold_seconds":2,"sound_events":["duplicate"]},
+    {"id":5,"layout":"risk","beats":[["根据改动内容判断","content","看改动本身"],["删掉一大段","large","影响范围更大"],["这个判断仍处在","policy","权限、路径、上下文一起看"]],"writing":"改了什么","takeaway":"工具名不等于权限结论","hold_seconds":2},
+    {"id":6,"layout":"write","beats":[["FileWriteTool 可以新建文件","create","创建新文件"],["也可以把已有文件的内容","replace","整份替换"],["再看完整差异","diff","逐项核对要保留什么"]],"writing":"要重写","takeaway":"Write 前，核对完整文件","hold_seconds":2},
+    {"id":7,"layout":"trio","beats":[["这里故意没把删除","missing","三件套不含 Delete"],["FileReadTool 读取","read","Read · 读取"],["FileWriteTool 创建或整体写入","write","Write · 写入"]],"writing":"要删之前","takeaway":"删除要单独核对","hold_seconds":2},
+    {"id":8,"layout":"exercise","beats":[["练习包里有四份配置","cases","A · 唯一　B · 重复　C · 已变化　D · 整份写入"],["你判断","decide","读 / 精确编辑 / 补上下文 / 整体审查"],["先暂停","pause","选一份，写下下一步"]],"writing":"先暂停","takeaway":"轮到你：先判断，再操作","hold_seconds":7},
+    {"id":9,"layout":"review","beats":[["唯一且仍匹配的目标","edit","Edit · 精确修改"],["需要整体创建或覆盖","write","Write · 审查完整差异"],["下一集","next","先定位文件，再搜索内容"]],"writing":"记住这个顺序","takeaway":"先读当前版本 · 再选合适的写法","hold_seconds":2}
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 2 讲 · 动效样片对比</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#f6eedd;color:#30302d;font:17px/1.6 system-ui,sans-serif}
+  main{max-width:1180px;margin:auto;padding:32px 24px 60px}h1{font-size:32px;margin:4px 0 12px}
+  .label{color:#416f86;font-weight:700}p{max-width:850px}video{display:block;width:100%;background:#272e31;border-radius:12px}
+  .controls{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}button{font:inherit;padding:9px 15px;border:1px solid #bbaf98;
+  border-radius:7px;color:#30302d;background:#fff9ed;cursor:pointer}button:hover,button[aria-pressed=true]{background:#416f86;color:white}
+  .note{color:#6f6a61;font-size:15px}details{margin-top:30px;border-top:1px solid #d4c7af;padding-top:20px}summary{cursor:pointer}
+  img{width:100%;height:auto;margin-top:16px}button:focus-visible{outline:3px solid #a64841;outline-offset:3px}
+  @media(max-width:600px){main{padding:20px 14px}h1{font-size:25px}.controls{gap:7px}button{font-size:14px}}
+</style>
+<main>
+  <div class="label">小电讲电路 / AGENT HARNESS 第 02 讲</div>
+  <h1>从“看笔画图”到“看系统运转”</h1>
+  <p>约 63 秒动效样片：加速手绘、局部推近、提问选项、心跳脉冲、事件流动和代码高亮。
+  使用原旁白，字幕位置固定。新旧版可在同一时间点切换比较。</p>
+  <div class="controls" aria-label="版本对比">
+    <button id="new" aria-pressed="true">动效样片</button>
+    <button id="old" aria-pressed="false">原手绘版 · 同时间点</button>
+  </div>
+  <video id="player" controls playsinline preload="metadata" poster="../out/motion-pilot/sample-01.jpg"
+    src="../out/motion-pilot/ch02-motion-pilot-v1.mp4"></video>
+  <div class="controls" aria-label="镜头导航">
+    <button data-time="0">00:00 片头心跳</button><button data-time="6.873">00:07 加速手绘</button>
+    <button data-time="14.4">00:14 局部推近</button><button data-time="21.802">00:22 提问选项</button>
+    <button data-time="33.566667">00:34 答案揭晓</button><button data-time="39.153">00:39 事件流动</button>
+    <button data-time="48.299">00:48 代码联动</button><button data-time="56.625">00:57 控制状态</button>
+  </div>
+  <p class="note" id="status" role="status">当前：动效样片。只覆盖前两幕，完整视频尚未按此风格重剪。</p>
+  <p class="note">界面与代码均为概念示意。取消操作仍依赖底层 I/O 响应信号和清理资源。
+    本页不自动播放声音；点击播放即可试听。</p>
+  <details><summary>查看八个镜头的静态联系表</summary><img src="../out/motion-pilot/contact-sheet.jpg" alt="八个镜头：片头、手绘、推近、提问、答案、事件流、代码和状态控制"></details>
+</main>
+<script>
+  const video=document.querySelector('#player');
+  const sources={new:'../out/motion-pilot/ch02-motion-pilot-v1.mp4',old:'../assets/whiteboard/ch02-whiteboard-xiaodian-narrated-v1.mp4'};
+  let selected='new';
+  for(const id of ['new','old'])document.getElementById(id).addEventListener('click',()=>{
+    if(selected===id)return;
+    const time=Math.min(video.currentTime,62.9),playing=!video.paused;
+    selected=id;video.pause();video.src=sources[id];
+    video.addEventListener('loadedmetadata',()=>{video.currentTime=time;if(playing)video.play().catch(()=>{});},{once:true});
+    for(const name of ['new','old'])document.getElementById(name).setAttribute('aria-pressed',String(name===id));
+    document.querySelector('#status').textContent=id==='new'?'当前：动效样片。只覆盖前两幕，完整视频尚未按此风格重剪。':'当前：原手绘版。保留同一旁白时间点，便于比较画面节奏。';
+  });
+  document.querySelectorAll('[data-time]').forEach(button=>button.addEventListener('click',()=>{video.currentTime=Number(button.dataset.time);}));
+</script>
+</html>

@@ -1,0 +1,142 @@
+"""Synthesize versioned narration with provider word boundaries, never estimates."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import html
+import json
+import math
+from pathlib import Path
+import subprocess
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def caption_cues(text: str, events: list[dict], duration: float) -> list[dict]:
+    positions = [i for i, char in enumerate(text) if char.isalnum()]
+    expected = "".join(text[i] for i in positions)
+    words = [event for event in events if event["type"] == "WordBoundary"]
+    actual = "".join(char for word in words for char in html.unescape(word["text"])
+                     if char.isalnum())
+    if not words or expected != actual:
+        raise ValueError("Narration text does not match provider boundaries")
+    cursor, tokens, previous = 0, [], 0.0
+    for word in words:
+        count = sum(char.isalnum() for char in html.unescape(word["text"]))
+        if not count:
+            continue
+        start, end = word["offset"] / 1e7, (word["offset"] + word["duration"]) / 1e7
+        if not all(math.isfinite(t) for t in (start, end)) or not (
+                previous <= start < end <= duration + .08):
+            raise ValueError("Invalid or overlapping provider timestamps")
+        first = positions[cursor] if cursor else 0
+        cursor += count
+        last = positions[cursor] if cursor < len(positions) else len(text)
+        tokens.append({"start": start, "end": end, "text": text[first:last]})
+        previous = end
+    cues, group = [], None
+    for token in tokens:
+        if group and (len(group["text"]) + len(token["text"]) > 29
+                      or token["end"] - group["start"] > 4.8
+                      or token["start"] - group["end"] > .6):
+            cues.append(group)
+            group = None
+        if group is None:
+            group = dict(token)
+        else:
+            group["text"] += token["text"]
+            group["end"] = token["end"]
+        if group["text"].endswith(tuple("。！？；")):
+            cues.append(group)
+            group = None
+    if group:
+        cues.append(group)
+    return cues
+
+
+def probe(path: Path, ffprobe: str) -> float:
+    return float(subprocess.check_output([
+        ffprobe, "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(path),
+    ]))
+
+
+async def synthesize(bundle: Path, output: Path, count: int, voice: str,
+                     rate: str, ffprobe: str) -> dict:
+    import edge_tts
+
+    manifest_path = bundle / "manifest.json"
+    source = json.loads(manifest_path.read_text(encoding="utf-8"))
+    selected = source["scenes"][:count]
+    if count < 1 or len(selected) != count:
+        raise ValueError("Requested scene count is not present in the bundle")
+    output.mkdir(parents=True, exist_ok=True)
+    records = []
+    for scene in selected:
+        path = bundle / scene["text_file"]
+        if digest(path) != scene["text_sha256"]:
+            raise ValueError(f"Text changed after preparation: {path}")
+        speech = path.read_text(encoding="utf-8").strip()
+        identity = {"text_sha256": scene["text_sha256"], "voice": voice,
+                    "rate": rate, "pitch": "+0Hz", "engine": "edge-tts",
+                    "engine_version": edge_tts.__version__}
+        audio_path = output / f"scene-{scene['id']:02d}.mp3"
+        metadata_path = audio_path.with_suffix(".json")
+        if metadata_path.exists():
+            record = json.loads(metadata_path.read_text(encoding="utf-8"))
+            if record["identity"] != identity or digest(audio_path) != record["audio_sha256"]:
+                raise ValueError(f"Existing recording differs; choose a new output: {audio_path}")
+            record["cues"] = caption_cues(record["text"], record["events"], record["duration"])
+            metadata_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
+                                     encoding="utf-8")
+        else:
+            if audio_path.exists():
+                raise FileExistsError(audio_path)
+            temporary = audio_path.with_suffix(".partial")
+            events = []
+            talk = edge_tts.Communicate(speech, voice, rate=rate, pitch="+0Hz",
+                                       boundary="WordBoundary")
+            with temporary.open("wb") as stream:
+                async for event in talk.stream():
+                    if event["type"] == "audio":
+                        stream.write(event["data"])
+                    else:
+                        events.append(event)
+            duration = probe(temporary, ffprobe)
+            cues = caption_cues(speech, events, duration)
+            record = {"id": scene["id"], "title": scene["title"], "identity": identity,
+                      "audio_file": audio_path.name, "duration": duration,
+                      "audio_sha256": digest(temporary), "text": speech,
+                      "timing_method": "provider-word-boundaries-not-forced-alignment",
+                      "events": events, "cues": cues}
+            temporary.replace(audio_path)
+            metadata_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
+                                     encoding="utf-8")
+        records.append(record)
+        print(f"VOICE {scene['id']:02d}: {record['duration']:.2f}s, {len(record['cues'])} cues",
+              flush=True)
+    result = {"source_manifest_sha256": digest(manifest_path), "scenes": records}
+    (output / "recordings.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bundle", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--count", type=int, default=3)
+    parser.add_argument("--voice", default="zh-CN-YunxiNeural")
+    parser.add_argument("--rate", default="-3%")
+    parser.add_argument("--ffprobe", default="ffprobe")
+    args = parser.parse_args()
+    asyncio.run(synthesize(args.bundle, args.output, args.count, args.voice,
+                           args.rate, args.ffprobe))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,444 @@
+{
+  "id": "vol01-03d",
+  "title": "同一份目录，为什么清单不一样",
+  "level": "工具筛选与配置",
+  "volume": "卷一 · 御舆",
+  "next": "03E · 命令执行工具",
+  "sources": [
+    "第一部分-基础篇/03-工具系统-Agent的双手.md",
+    "examples/harness/tool_visibility.py",
+    "examples/harness/tool_roundtrip.py",
+    "examples/harness/tool-visibility.md"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "hook",
+      "objective": "目录、清单、执行分别核对",
+      "beats": [
+        [
+          "总目录摊开",
+          "catalog",
+          "总目录"
+        ],
+        [
+          "今天的配置",
+          "config",
+          "配置条件"
+        ],
+        [
+          "交出去的清单",
+          "request",
+          "实际请求"
+        ],
+        [
+          "具体这张单",
+          "execute",
+          "权限与执行"
+        ]
+      ],
+      "takeaway": "目录、清单、执行分别核对",
+      "writing": "先把总目录",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 2,
+      "layout": "rules",
+      "objective": "先读规则，再看实际清单",
+      "beats": [
+        [
+          "总目录里有两项业务",
+          "catalog",
+          "stock / reserve"
+        ],
+        [
+          "配置则回答",
+          "config",
+          "本课自定配置"
+        ],
+        [
+          "数量限额",
+          "limit",
+          "调用时判断"
+        ],
+        [
+          "把目录想成",
+          "scope",
+          "目录与办理条件"
+        ]
+      ],
+      "takeaway": "先读规则，再看实际清单",
+      "writing": "先读清楚规则",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 3,
+      "layout": "mode",
+      "objective": "没选入，要能说出原因",
+      "beats": [
+        [
+          "先选只读模式",
+          "mode",
+          "read_only"
+        ],
+        [
+          "原因写成",
+          "exclude",
+          "mode_excluded"
+        ],
+        [
+          "然后准备请求",
+          "request",
+          "只提供 stock"
+        ],
+        [
+          "权限函数还没有",
+          "result",
+          "执行 0 / 库存 5"
+        ]
+      ],
+      "takeaway": "没选入，要能说出原因",
+      "writing": "别只凭界面",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "exclude"
+      ]
+    },
+    {
+      "id": 4,
+      "layout": "disabled",
+      "objective": "错误相同，筛选原因可能不同",
+      "beats": [
+        [
+          "第二组改回营业模式",
+          "mode",
+          "service"
+        ],
+        [
+          "预留开关关着",
+          "toggle",
+          "reserve_enabled: false"
+        ],
+        [
+          "请求还是只有",
+          "request",
+          "只提供 stock"
+        ],
+        [
+          "差别藏在筛选原因",
+          "reason",
+          "disabled"
+        ]
+      ],
+      "takeaway": "错误相同，筛选原因可能不同",
+      "writing": "先找到具体原因",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "reason"
+      ]
+    },
+    {
+      "id": 5,
+      "layout": "contrast",
+      "objective": "整项隐藏和调用拒绝分开看",
+      "beats": [
+        [
+          "左边把 reserve",
+          "hidden",
+          "隐藏整项"
+        ],
+        [
+          "右边保留 reserve",
+          "limit",
+          "限制具体调用"
+        ],
+        [
+          "权限判断处被拒绝",
+          "deny",
+          "定义仍然提供"
+        ],
+        [
+          "清单却不一样",
+          "compare",
+          "对照作用范围"
+        ]
+      ],
+      "takeaway": "整项隐藏和调用拒绝分开看",
+      "writing": "看到拒绝两个字",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 6,
+      "layout": "snapshot",
+      "objective": "配置变了，再确认哪一轮生效",
+      "beats": [
+        [
+          "把预留开关打开",
+          "config",
+          "新配置"
+        ],
+        [
+          "新清单有了预留",
+          "new",
+          "新请求带上定义"
+        ],
+        [
+          "旧请求仍然只有",
+          "old",
+          "旧请求保持原样"
+        ],
+        [
+          "程序会复制定义",
+          "copy",
+          "独立快照"
+        ]
+      ],
+      "takeaway": "配置变了，再确认哪一轮生效",
+      "writing": "先确认变更落到了",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 7,
+      "layout": "denied",
+      "objective": "填得对，还要看这次让不让办",
+      "beats": [
+        [
+          "预留完整定义带上",
+          "request",
+          "本轮已提供"
+        ],
+        [
+          "数量限额却是一本",
+          "limit",
+          "quantity 2 / limit 1"
+        ],
+        [
+          "权限记录写下拒绝",
+          "deny",
+          "permission_denied"
+        ],
+        [
+          "参数约束看成",
+          "separate",
+          "参数与权限分别检查"
+        ]
+      ],
+      "takeaway": "填得对，还要看这次让不让办",
+      "writing": "先分别找到",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "deny"
+      ]
+    },
+    {
+      "id": 8,
+      "layout": "ready",
+      "objective": "许可看规则，成功看结果",
+      "beats": [
+        [
+          "只把限额从一本改成两本",
+          "limit",
+          "limit: 2"
+        ],
+        [
+          "权限也允许",
+          "allow",
+          "allow"
+        ],
+        [
+          "两本书移到预留区",
+          "move",
+          "库存 5 → 3"
+        ],
+        [
+          "工具定义完全一样",
+          "compare",
+          "清单相同，决定不同"
+        ]
+      ],
+      "takeaway": "许可看规则，成功看结果",
+      "writing": "最后还得查实际结果",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 9,
+      "layout": "identity",
+      "objective": "名称和顺序都留下记录",
+      "beats": [
+        [
+          "还要核对名字",
+          "names",
+          "名字要明确"
+        ],
+        [
+          "按名称排序",
+          "order",
+          "reserve / stock"
+        ],
+        [
+          "不能单独证明缓存命中了",
+          "cache",
+          "本课未测缓存"
+        ],
+        [
+          "没有发送模型请求",
+          "scope",
+          "只做本地对照"
+        ]
+      ],
+      "takeaway": "名称和顺序都留下记录",
+      "writing": "先把名称",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 10,
+      "layout": "diagnose",
+      "objective": "按证据找停点",
+      "beats": [
+        [
+          "先看目录",
+          "catalog",
+          "目录"
+        ],
+        [
+          "配置和筛选原因",
+          "config",
+          "全部排除原因"
+        ],
+        [
+          "本次请求",
+          "request",
+          "实际提供的定义"
+        ],
+        [
+          "权限和执行结果",
+          "execute",
+          "实际停点与副作用"
+        ]
+      ],
+      "takeaway": "按证据找停点",
+      "writing": "这样修完一个设置",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 11,
+      "layout": "prediction",
+      "objective": "每次核对一个具体条件",
+      "beats": [
+        [
+          "第一条，请求没有预留",
+          "first",
+          "未提供 / 未启用"
+        ],
+        [
+          "第二条，请求有预留",
+          "second",
+          "已提供 / 超出限额"
+        ],
+        [
+          "先暂停想一想",
+          "pause",
+          "分别检查什么？"
+        ],
+        [
+          "第一条应该核对",
+          "answer",
+          "开关与新请求 / 权限规则"
+        ]
+      ],
+      "takeaway": "每次核对一个具体条件",
+      "writing": "先在纸上写出",
+      "hold_seconds": 5
+    },
+    {
+      "id": 12,
+      "layout": "exercise",
+      "objective": "先预测，再运行，最后查记录",
+      "beats": [
+        [
+          "四个案例",
+          "cases",
+          "独立运行 A—D"
+        ],
+        [
+          "展开 selection",
+          "selection",
+          "配置和筛选原因"
+        ],
+        [
+          "展开 request",
+          "request",
+          "本轮工具列表"
+        ],
+        [
+          "检查权限次数",
+          "result",
+          "执行与库存"
+        ]
+      ],
+      "takeaway": "先预测，再运行，最后查记录",
+      "writing": "先完成一组",
+      "hold_seconds": 8
+    },
+    {
+      "id": 13,
+      "layout": "answers",
+      "objective": "相同结果，沿记录分清原因",
+      "beats": [
+        [
+          "A 的预留",
+          "A",
+          "mode_excluded"
+        ],
+        [
+          "B 的预留",
+          "B",
+          "disabled"
+        ],
+        [
+          "C 的请求",
+          "C",
+          "permission_denied"
+        ],
+        [
+          "D 只把限额",
+          "D",
+          "成功；库存 3"
+        ]
+      ],
+      "takeaway": "相同结果，沿记录分清原因",
+      "writing": "你如果能拿记录",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 14,
+      "layout": "recap",
+      "objective": "从清单走到实际操作",
+      "beats": [
+        [
+          "先核对目录",
+          "catalog",
+          "候选目录"
+        ],
+        [
+          "配置与筛选原因",
+          "config",
+          "实际条件"
+        ],
+        [
+          "再确认本次请求",
+          "request",
+          "请求快照"
+        ],
+        [
+          "权限和实际结果",
+          "execute",
+          "执行记录"
+        ]
+      ],
+      "takeaway": "从清单走到实际操作",
+      "writing": "先把今天的筛选记录",
+      "hold_seconds": 0.8
+    }
+  ]
+}

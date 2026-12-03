@@ -1,0 +1,47 @@
+"""Course preparation must trace every actual book chapter without inventing completion."""
+
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from video.pipeline import collection_curriculum as curriculum
+
+
+class Curriculum(unittest.TestCase):
+    def test_fenced_examples_are_not_counted_as_lesson_sections(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            raw = ("# 课程\r\n## 真小节\r\n````python\r\n## 假小节\r\n```\r\n"
+                   "````not-a-close\r\n## 仍在代码内\r\n````\r\n### 下一节\r\n"
+                   "~~~text\r\n## 又是假小节\r\n~~~\r\n").encode("utf-8")
+            (root / "chapter.md").write_bytes(raw)
+            with patch.object(curriculum, "ROOT", root):
+                result = curriculum.source_record("chapter.md")
+            self.assertEqual([h["title"] for h in result["headings"]], ["真小节", "下一节"])
+            self.assertEqual(result["sha256"], hashlib.sha256(raw).hexdigest())
+
+    def test_missing_title_is_an_error(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "chapter.md").write_text("## 没有标题", encoding="utf-8")
+            with patch.object(curriculum, "ROOT", root), self.assertRaises(ValueError):
+                curriculum.source_record("chapter.md")
+
+    def test_full_collection_matches_manifests_and_stays_planned(self):
+        result, documents = curriculum.generate()
+        source = json.loads((curriculum.ROOT / result["source"]).read_text(encoding="utf-8"))
+        self.assertEqual(len(result["volumes"]), len(source["volumes"]))
+        for volume in result["volumes"]:
+            manifest = json.loads((curriculum.ROOT / "yuyu-book" / volume["manifest"]).read_text(encoding="utf-8"))
+            expected = [(u["id"], u["zh"]) for p in manifest["parts"] for u in p["units"]]
+            self.assertEqual([(c["id"], c["path"]) for c in volume["chapters"]], expected)
+            self.assertTrue(all(c["production_status"] == "planned" for c in volume["chapters"]))
+        for name, expected in documents.items():
+            self.assertEqual((curriculum.SERIES / name).read_text(encoding="utf-8"), expected, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -24,15 +24,19 @@ class TrackedVideoInventory(unittest.TestCase):
                  ".png", ".jpg", ".jpeg", ".webp"}
         generated_names = ("vo-concat.txt", "short-meta.json", "chunks.json",
                            "vo-manifest", "transcript", "captions-")
+        whiteboard_source = "video/ch02/assets/whiteboard/"
+        lesson_source = "video/series/lessons/"
         problems = []
         for path in tracked:
             suffix = Path(path).suffix.lower()
             name = Path(path).name
             if suffix in media:
-                problems.append(f"media: {path}")
+                if not (path.startswith(whiteboard_source) and suffix == ".png"):
+                    problems.append(f"media: {path}")
             elif suffix in {".srt", ".vtt"}:
                 problems.append(f"captions: {path}")
-            elif suffix == ".py" and not path.startswith("video/pipeline/"):
+            elif (suffix == ".py" and not path.startswith("video/pipeline/")
+                  and not path.startswith(lesson_source)):
                 problems.append(f"legacy script: {path}")
             elif name in generated_names or any(
                     name.startswith(prefix) for prefix in generated_names):
@@ -48,7 +52,7 @@ class TrackedVideoInventory(unittest.TestCase):
                     "video/ch04/assets/sample-short.txt",
                     "video/ch05/assets/sample-short.txt",
                 }
-                if path not in allowed:
+                if path not in allowed and not path.startswith(whiteboard_source):
                     problems.append(f"intermediate: {path}")
         self.assertEqual(problems, [])
 

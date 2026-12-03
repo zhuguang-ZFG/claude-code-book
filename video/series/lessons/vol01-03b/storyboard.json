@@ -1,0 +1,447 @@
+{
+  "id": "vol01-03b",
+  "title": "工具明明登记了，为什么还是不能用？",
+  "level": "工具范围与权限",
+  "volume": "卷一 · 御舆",
+  "next": "03C · 按需要发现与加载工具",
+  "sources": [
+    "第一部分-基础篇/03-工具系统-Agent的双手.md",
+    "examples/harness/tool_visibility.py",
+    "examples/harness/tool_roundtrip.py",
+    "examples/harness/tool-visibility.md"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "hook",
+      "objective": "先分清目录、请求和执行",
+      "beats": [
+        [
+          "两张卡",
+          "catalog",
+          "目录里的两把工具"
+        ],
+        [
+          "这一轮递给模型",
+          "offered",
+          "本轮提供哪一把"
+        ],
+        [
+          "执行前还要看",
+          "permission",
+          "这次是否允许"
+        ],
+        [
+          "上集检查的是",
+          "recap",
+          "从调用单走到工具清单"
+        ]
+      ],
+      "takeaway": "先分清目录、请求和执行",
+      "writing": "桌上这家书店",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 2,
+      "layout": "positions",
+      "objective": "位置分清，记录才对得上",
+      "beats": [
+        [
+          "左边是",
+          "catalog",
+          "程序目录"
+        ],
+        [
+          "中间是",
+          "offered",
+          "本轮请求"
+        ],
+        [
+          "右边是",
+          "permission",
+          "执行入口"
+        ],
+        [
+          "三处分别留记录",
+          "records",
+          "拿对应记录来核对"
+        ]
+      ],
+      "takeaway": "位置分清，记录才对得上",
+      "writing": "先记住这三个位置",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 3,
+      "layout": "catalog",
+      "objective": "查本轮请求，别只数目录",
+      "beats": [
+        [
+          "先看目录",
+          "catalog",
+          "stock 与 reserve"
+        ],
+        [
+          "这次只放查库存",
+          "offered",
+          "本轮只提供 stock"
+        ],
+        [
+          "目录仍然有两个",
+          "counts",
+          "目录 2 个；本轮 1 个"
+        ],
+        [
+          "复制一份定义",
+          "copy",
+          "请求保留独立副本"
+        ]
+      ],
+      "takeaway": "查本轮请求，别只数目录",
+      "writing": "判断有没有提供",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 4,
+      "layout": "prediction",
+      "objective": "先找入口前的检查",
+      "beats": [
+        [
+          "请求里只有查库存",
+          "offered",
+          "只提供 stock"
+        ],
+        [
+          "一张预留单",
+          "call",
+          "调用 reserve，要两本"
+        ],
+        [
+          "权限开关",
+          "policy",
+          "开关设为 allow"
+        ],
+        [
+          "库存会从五本变成三本吗",
+          "question",
+          "会进入权限判断吗？"
+        ]
+      ],
+      "takeaway": "先找入口前的检查",
+      "writing": "想多想一会儿",
+      "hold_seconds": 5
+    },
+    {
+      "id": 5,
+      "layout": "hidden",
+      "objective": "没有提供，入口就拦住",
+      "beats": [
+        [
+          "库存还是五本",
+          "counts",
+          "库存 5；执行 0"
+        ],
+        [
+          "not_offered",
+          "result",
+          "本轮未提供 reserve"
+        ],
+        [
+          "权限函数一次都没调用",
+          "policy",
+          "权限函数也没到"
+        ],
+        [
+          "宿主程序里明确写下",
+          "guard",
+          "执行入口主动检查"
+        ]
+      ],
+      "takeaway": "没有提供，入口就拦住",
+      "writing": "排查时",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "result"
+      ]
+    },
+    {
+      "id": 6,
+      "layout": "deny",
+      "objective": "这轮提供了，仍要过权限",
+      "beats": [
+        [
+          "请求里放预留工具",
+          "offered",
+          "本轮提供 reserve"
+        ],
+        [
+          "参数也合格",
+          "valid",
+          "输入检查通过"
+        ],
+        [
+          "开关设成拒绝",
+          "deny",
+          "权限拒绝"
+        ],
+        [
+          "执行零次",
+          "counts",
+          "执行 0；库存 5"
+        ]
+      ],
+      "takeaway": "这轮提供了，仍要过权限",
+      "writing": "记录里写清",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "deny"
+      ]
+    },
+    {
+      "id": 7,
+      "layout": "ask",
+      "objective": "需要确认，还没有执行",
+      "beats": [
+        [
+          "等待确认",
+          "ask",
+          "权限：ask"
+        ],
+        [
+          "permission_required",
+          "result",
+          "返回需要确认"
+        ],
+        [
+          "执行次数还是零",
+          "counts",
+          "执行 0；库存 5"
+        ],
+        [
+          "没有弹窗",
+          "scope",
+          "本例返回，不继续等待"
+        ]
+      ],
+      "takeaway": "需要确认，还没有执行",
+      "writing": "这一幕先抓住",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "result"
+      ]
+    },
+    {
+      "id": 8,
+      "layout": "allow",
+      "objective": "把结果和实际账本对起来",
+      "beats": [
+        [
+          "开关改成允许",
+          "allow",
+          "权限：allow"
+        ],
+        [
+          "进入执行函数",
+          "execute",
+          "进入执行一次"
+        ],
+        [
+          "两本书移到预留区",
+          "move",
+          "预留两本"
+        ],
+        [
+          "账本里多了一条",
+          "result",
+          "库存 3；预留记录 1 条"
+        ]
+      ],
+      "takeaway": "把结果和实际账本对起来",
+      "writing": "要判断这次办成没有",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 9,
+      "layout": "failure",
+      "objective": "进入执行，不等于办成",
+      "beats": [
+        [
+          "预留六本",
+          "input",
+          "请求 6；库存 5"
+        ],
+        [
+          "执行函数照样进入了一次",
+          "execute",
+          "进入执行一次"
+        ],
+        [
+          "返回 tool_error",
+          "failed",
+          "库存不足"
+        ],
+        [
+          "预留账本没有新增记录",
+          "ledger",
+          "库存 5；预留记录 0 条"
+        ]
+      ],
+      "takeaway": "进入执行，不等于办成",
+      "writing": "先核对请求数量与库存",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "failed"
+      ]
+    },
+    {
+      "id": 10,
+      "layout": "comparison",
+      "objective": "工具数量解释不了执行结果",
+      "beats": [
+        [
+          "登记数量都是二",
+          "counts",
+          "数量相同"
+        ],
+        [
+          "第一组只提供查库存",
+          "hidden",
+          "未提供"
+        ],
+        [
+          "第二组需要确认",
+          "denied",
+          "需要确认 / 拒绝"
+        ],
+        [
+          "第四组允许并预留成功",
+          "executed",
+          "执行成功 / 执行失败"
+        ]
+      ],
+      "takeaway": "工具数量解释不了执行结果",
+      "writing": "以后看到一条",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 11,
+      "layout": "rounds",
+      "objective": "每一轮，核对自己的请求",
+      "beats": [
+        [
+          "刚才请求里只有查库存",
+          "old",
+          "旧请求：stock"
+        ],
+        [
+          "把预留也放进去",
+          "new",
+          "新请求：stock + reserve"
+        ],
+        [
+          "库存从五本变成三本",
+          "result",
+          "新请求成功预留"
+        ],
+        [
+          "旧请求的工具列表",
+          "copy",
+          "旧请求没有被覆盖"
+        ]
+      ],
+      "takeaway": "每一轮，核对自己的请求",
+      "writing": "今天的小实验",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 12,
+      "layout": "exercise",
+      "objective": "用记录说明它停在哪里",
+      "beats": [
+        [
+          "四个案例",
+          "cases",
+          "A / B / C / D"
+        ],
+        [
+          "重新创建库存",
+          "reset",
+          "每组从 5 本开始"
+        ],
+        [
+          "请你先填一张小表",
+          "questions",
+          "工具 / 停点 / 执行 / 库存"
+        ],
+        [
+          "先自己写",
+          "pause",
+          "暂停填写，再看答案"
+        ]
+      ],
+      "takeaway": "用记录说明它停在哪里",
+      "writing": "需要 Python 标准库",
+      "hold_seconds": 8
+    },
+    {
+      "id": 13,
+      "layout": "answers",
+      "objective": "库存一样，停点也可能不同",
+      "beats": [
+        [
+          "A 停在",
+          "A",
+          "A：本轮未提供"
+        ],
+        [
+          "B 是明确",
+          "B",
+          "B：权限拒绝"
+        ],
+        [
+          "C 返回",
+          "C",
+          "C：需要确认"
+        ],
+        [
+          "D 请求六本",
+          "D",
+          "D：进入执行后失败"
+        ]
+      ],
+      "takeaway": "库存一样，停点也可能不同",
+      "writing": "能解释每一行的依据",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 14,
+      "layout": "recap",
+      "objective": "从这一轮的证据开始查",
+      "beats": [
+        [
+          "先找目录",
+          "catalog",
+          "程序知道哪些工具"
+        ],
+        [
+          "再找这一轮请求",
+          "offered",
+          "本轮提供哪些定义"
+        ],
+        [
+          "然后看调用参数",
+          "permission",
+          "权限、执行和实际状态"
+        ],
+        [
+          "下一单元",
+          "next",
+          "03C：按需要发现工具"
+        ]
+      ],
+      "takeaway": "从这一轮的证据开始查",
+      "writing": "先把今天这条路线走熟",
+      "hold_seconds": 0.8
+    }
+  ]
+}

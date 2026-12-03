@@ -1,0 +1,15 @@
+{
+  "id": "vol01-03e",
+  "title": "命令跑完了，为什么账本查错了？",
+  "next": "03F · 读、改、写文件",
+  "scenes": [
+    {"id": 1, "layout": "shop", "beats": [["你请助手", "question", "五本怎么变三本"], ["两个文件夹", "folders", "当天账本和旧账本"], ["执行器从哪儿启动", "origin", "相对路径从哪儿找"]], "writing": "先别急着重跑", "takeaway": "先查它在哪儿跑的", "hold_seconds": 2},
+    {"id": 2, "layout": "route", "beats": [["这张执行单", "input", "程序、参数、工作目录"], ["进程退出以后", "output", "两路输出和退出码"], ["还要留一个独立状态", "state", "状态单独保存"]], "writing": "先认清调用单", "takeaway": "调用单和回执对着看", "hold_seconds": 2},
+    {"id": 3, "layout": "compare", "beats": [["第一份从当天目录", "current", "当天目录"], ["第二份从归档目录", "archive", "归档目录"], ["两个退出码", "exit", "都正常退出"], ["只有这次的工作目录", "cwd", "切换了起点"]], "writing": "对上目录", "takeaway": "换了起点，就读了另一本", "hold_seconds": 2},
+    {"id": 4, "layout": "streams", "beats": [["普通输出通常放结果", "normal", "普通输出"], ["诊断输出常放提示", "note", "诊断输出"], ["目录里根本没有账本", "missing", "输出仍在，但文件缺失"], ["进程以二退出", "exit", "非零退出"]], "writing": "读日志时", "takeaway": "两路文字，配着退出码看", "hold_seconds": 1, "sound_events": ["missing"]},
+    {"id": 5, "layout": "timeout", "beats": [["慢案例先打印", "running", "收到了开头一行"], ["等待时间先用完", "deadline", "到达等待上限"], ["已经接到的那句", "partial", "保留有限的输出"], ["要是换成真实任务", "scope", "确认退出和动作结果"]], "writing": "先看进程", "takeaway": "超时后，查进程和结果", "hold_seconds": 2, "sound_events": ["deadline"]},
+    {"id": 6, "layout": "rules", "beats": [["外层按规则判断", "gate", "这次能启动吗"], ["运行环境还可以限制", "boundary", "能访问什么"], ["界面把一条命令折叠", "ui", "画面怎么显示"]], "writing": "看见一个标签", "takeaway": "提示、许可、范围是三件事", "hold_seconds": 2},
+    {"id": 7, "layout": "exercise", "beats": [["四张回执", "cases", "从任意案例开始"], ["找工作目录", "place", "定位起点和结束方式"], ["最后把普通输出", "result", "再对照文字与退出码"]], "writing": "停一会儿", "takeaway": "今天还剩几本？依据在哪儿？", "hold_seconds": 6},
+    {"id": 8, "layout": "review", "beats": [["第一张回执", "a", "当天的账本"], ["第二张拿到三本", "b", "归档的账本"], ["第三张找不到文件", "c", "读取失败"], ["最后一张超时", "d", "输出未完成"]], "writing": "顺着查起点", "takeaway": "起点 → 结束方式 → 两路文字", "hold_seconds": 1}
+  ]
+}

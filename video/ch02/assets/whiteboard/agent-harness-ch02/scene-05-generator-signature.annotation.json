@@ -1,0 +1,82 @@
+{
+  "sceneId": "scene-05",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "签名区分参数、过程事件与终局",
+  "sceneDurationMs": 21652,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "过程事件与终点",
+      "sequence": 1,
+      "narrativeRole": "分开表示过程中的事件和终局结果",
+      "subtitle": "函数签名本身就是契约。 Yield 出来的是联合 类型事件； 真正的终局用 Termi nal 表达；",
+      "type": "object",
+      "region": {
+        "x": 175,
+        "y": 335,
+        "width": 390,
+        "height": 330
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 9379,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 530,
+            "y": 335,
+            "width": 35,
+            "height": 325
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          175,
+          500
+        ],
+        "end": [
+          565,
+          500
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "结构化输入",
+      "sequence": 2,
+      "narrativeRole": "补齐历史、提示、权限、工具与压缩入口",
+      "subtitle": "参数则收成一个结构体—— 消息历史、 系统提示、 权限检查、 工具执行上下文、 压缩策略入口， 都从这里进， 不在散落的全局里偷拿。",
+      "type": "object",
+      "region": {
+        "x": 530,
+        "y": 330,
+        "width": 940,
+        "height": 330
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 9379,
+        "durationMs": 11773,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          530,
+          495
+        ],
+        "end": [
+          1470,
+          495
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

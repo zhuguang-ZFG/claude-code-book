@@ -1,0 +1,121 @@
+{
+  "sceneId": "scene-04",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "多次产出需要清楚的主流程",
+  "sceneDurationMs": 24093,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "分散的回调支路",
+      "sequence": 1,
+      "narrativeRole": "展示回调逻辑散落在多个注册点",
+      "subtitle": "为什么不选回调？ 回调会把逻辑撕碎在各个注册点。",
+      "type": "object",
+      "region": {
+        "x": 120,
+        "y": 330,
+        "width": 370,
+        "height": 250
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 5065,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 480,
+            "y": 330,
+            "width": 10,
+            "height": 250
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          120,
+          455
+        ],
+        "end": [
+          490,
+          455
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "一次性应答",
+      "sequence": 2,
+      "narrativeRole": "Promise 只抵达单个结果",
+      "subtitle": "为什么不选 Promise 链？ Promise 只能 r esolve 一次， 装不下一路涌出的增量事件。",
+      "type": "object",
+      "region": {
+        "x": 480,
+        "y": 330,
+        "width": 470,
+        "height": 250
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 5225,
+        "durationMs": 8364,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 900,
+            "y": 330,
+            "width": 50,
+            "height": 250
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          715,
+          455
+        ],
+        "end": [
+          950,
+          455
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "连续事件主路",
+      "sequence": 3,
+      "narrativeRole": "对照额外分流，再收束到连续事件路径",
+      "subtitle": "Observable 很强， 但学习与类型成本更高。 AsyncGenerat or 刚刚好： 原生语法、 类型友好、 取消路径清晰。",
+      "type": "object",
+      "region": {
+        "x": 900,
+        "y": 315,
+        "width": 560,
+        "height": 280
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 13589,
+        "durationMs": 10004,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          900,
+          455
+        ],
+        "end": [
+          1460,
+          455
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

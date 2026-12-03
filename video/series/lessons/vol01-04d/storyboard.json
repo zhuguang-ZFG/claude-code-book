@@ -1,0 +1,17 @@
+{
+  "id": "vol01-04d",
+  "title": "确认单上该核对什么？",
+  "next": "卷一 04E · 谁作出的权限决定",
+  "records": "请求编号 / 工具和命令 / 工作目录 / 确认范围 / 执行回条",
+  "task": "第 6 幕暂停。17 号的本次允许还在旧单上，18 号也要在归档目录运行同一条命令。先填 18 号的确认状态和执行回条，再看答案。",
+  "scenes": [
+    {"id": 1, "layout": "opening", "beats": [["上集咱们", "ticket", "找回 17 号确认单"], ["单子是十七号", "command", "工具和命令"], ["要在归档目录", "directory", "工作目录"]], "writing": "你可以照着单子", "takeaway": "做什么在哪做", "hold_seconds": 3},
+    {"id": 2, "layout": "waiting", "beats": [["先把手放开", "sent", "确认单已发出"], ["目前还在等人答复", "waiting", "等待答复"], ["执行回条那一格", "receipt", "执行回条空着"]], "writing": "交接时", "takeaway": "写明在等谁", "hold_seconds": 2},
+    {"id": 3, "layout": "matching", "beats": [["现在你只同意这一次", "once", "17 号本次允许"], ["执行前", "recheck", "执行前复核"], ["等示例工具返回", "receipt", "收到执行回条"]], "writing": "拿到这张回条", "takeaway": "复核后再执行", "hold_seconds": 4},
+    {"id": 4, "layout": "changed", "beats": [["左边还是你刚确认", "approved", "原确认目录"], ["右边的执行参数", "candidate", "复核发现目录变化"], ["这套练习里", "stop", "先停止并重新检查"]], "writing": "回条格留空", "takeaway": "目录不同先停", "hold_seconds": 3},
+    {"id": 5, "layout": "scope", "beats": [["再看一眼", "scope", "本次允许"], ["它盖在十七号上", "request", "对应 17 号请求"], ["下次又出现相同的命令", "next_request", "新请求重新检查"]], "writing": "你查交接记录", "takeaway": "对上编号再看批准", "hold_seconds": 2},
+    {"id": 6, "layout": "prediction", "beats": [["左边这张旧单", "old", "17 号已确认"], ["右边又来了一次调用", "new", "18 号新单"], ["交接本里应该怎么写", "task", "填确认状态和回条"]], "writing": "确认状态该怎么写", "takeaway": "新单怎么填", "hold_seconds": 9},
+    {"id": 7, "layout": "answer", "beats": [["看右边的编号", "id", "核对两张单的编号"], ["十八号走自己的权限检查", "ask", "18 号待确认"], ["执行回条继续空着", "empty", "没有新回条"]], "writing": "刚才换目录那一题", "takeaway": "回条跟着请求走", "hold_seconds": 2},
+    {"id": 8, "layout": "recap", "beats": [["先读工具打算做什么", "action", "读命令和工作目录"], ["接着看你同意", "scope", "核对编号和允许范围"], ["等工具返回", "receipt", "回条填回对应的一单"]], "writing": "课件里有四张示例单", "takeaway": "一张单一条记录", "hold_seconds": 3}
+  ]
+}

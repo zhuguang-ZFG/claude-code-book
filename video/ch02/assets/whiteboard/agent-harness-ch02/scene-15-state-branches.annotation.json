@@ -1,0 +1,121 @@
+{
+  "sceneId": "scene-15",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "状态有继续、终止两类去向",
+  "sceneDurationMs": 25438,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "三元状态模型",
+      "sequence": 1,
+      "narrativeRole": "建立本轮 State、Continue 和 Terminal 分支",
+      "subtitle": "状态机三元模型： State、 Continue、 Terminal。",
+      "type": "object",
+      "region": {
+        "x": 170,
+        "y": 385,
+        "width": 295,
+        "height": 295
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 6898,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 435,
+            "y": 385,
+            "width": 30,
+            "height": 295
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          317.5,
+          532.5
+        ],
+        "end": [
+          465,
+          532.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "状态转换记录",
+      "sequence": 2,
+      "narrativeRole": "继续时创建新状态并记下转换原因",
+      "subtitle": "State 可变但可控， 每次 continue 造新对象， transition 字 段记下「为什么继续」。",
+      "type": "object",
+      "region": {
+        "x": 435,
+        "y": 320,
+        "width": 480,
+        "height": 360
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 7058,
+        "durationMs": 8009,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 905,
+            "y": 340,
+            "width": 10,
+            "height": 340
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          675,
+          500
+        ],
+        "end": [
+          915,
+          500
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "继续与终止",
+      "sequence": 3,
+      "narrativeRole": "分别描出返回下一轮与交还调用方的终点",
+      "subtitle": "Continue 是继续信号， 带原因与附件。 Terminal 是终止信号， 带原因交还给调用方。 类型系统逼你把路走清楚。",
+      "type": "object",
+      "region": {
+        "x": 905,
+        "y": 340,
+        "width": 485,
+        "height": 340
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 15067,
+        "durationMs": 9871,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1147.5,
+          510
+        ],
+        "end": [
+          1390,
+          510
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

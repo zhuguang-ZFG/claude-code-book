@@ -1,0 +1,82 @@
+{
+  "sceneId": "scene-18",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "用探针追踪工具调用并复现截断",
+  "sceneDurationMs": 26929,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "工具调用的四个探针",
+      "sequence": 1,
+      "narrativeRole": "从请求启动依次追踪到工具、执行和下一轮",
+      "subtitle": "练习可以很具体。 第一， 追一次工具调用： 在 stream_req uest_start、 首个 tool_use 到达、 runTools 启动、 continue 前打四个点， 看事件如何从 API 流 进执行再回到下一轮。",
+      "type": "object",
+      "region": {
+        "x": 150,
+        "y": 180,
+        "width": 830,
+        "height": 530
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 18416,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 950,
+            "y": 180,
+            "width": 30,
+            "height": 530
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          565,
+          445
+        ],
+        "end": [
+          980,
+          445
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "截断恢复实验",
+      "sequence": 2,
+      "narrativeRole": "给假模型输入截断，观察两条恢复路径",
+      "subtitle": "第二， 在测试里注入「半截就截断 」的假模型， 观察 escalate 与 recovery 怎 么切换。",
+      "type": "object",
+      "region": {
+        "x": 950,
+        "y": 180,
+        "width": 540,
+        "height": 530
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 18576,
+        "durationMs": 7853,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1220,
+          445
+        ],
+        "end": [
+          1490,
+          445
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

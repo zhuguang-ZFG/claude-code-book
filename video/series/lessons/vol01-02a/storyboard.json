@@ -1,0 +1,94 @@
+{
+  "id": "vol01-02a",
+  "title": "工具做完了，模型就知道了吗？",
+  "level": "入门",
+  "volume": "卷一 · 御舆",
+  "next": "02B · 进度如何送出来，停止如何传下去",
+  "sources": ["第一部分-基础篇/02-对话循环-Agent的心跳.md", "examples/harness/tool_roundtrip.py", "examples/harness/tool-roundtrip.md"],
+  "scenes": [
+    {"id": 1, "layout": "hook", "objective": "从读文件建立交接疑问", "beats": [
+      ["屏幕上已经出现了", "display", "屏幕：读取完成"],
+      ["中间还隔着几步", "gap", "模型收到内容了吗？"],
+      ["我是小电讲电路", "route", "先认角色，再跑实验"]],
+      "takeaway": "查动作，查记录，查请求", "writing": "看完以后", "hold_seconds": 0.6},
+    {"id": 2, "layout": "roles", "objective": "分清模型、工具、界面、运行时", "beats": [
+      ["你提出问题", "model", "模型：根据材料作判断"],
+      ["工具是具体干活", "tool", "工具：打开文件，取出内容"],
+      ["屏幕上的界面", "ui", "界面：展示进度"],
+      ["叫运行时", "runtime", "运行时：检查、安排、交接"]],
+      "takeaway": "先认清，谁在做哪件事", "writing": "这集用蓝色", "hold_seconds": 0.6},
+    {"id": 3, "layout": "file_route", "objective": "看完一次读文件往返", "beats": [
+      ["模型提出请求", "request", "请求：读会议记录"],
+      ["运行时先检查", "check", "检查参数与权限"],
+      ["工具拿到内容", "read", "结果：今晚八点开会"],
+      ["把结果放进", "history", "结果追加到历史"],
+      ["发起下一次模型请求", "send", "第二次请求带上结果"]],
+      "takeaway": "取到资料，还要交回模型", "writing": "所以，一次提问", "hold_seconds": 0.6},
+    {"id": 4, "layout": "checkpoints", "objective": "分开结果产生、历史追加和后续发送", "beats": [
+      ["第一个时点", "result", "① 结果产生"],
+      ["第二个时点", "history", "② 存入历史"],
+      ["第三个时点", "request", "③ 发出下一次请求"],
+      ["今天的实验把历史放在内存里", "memory", "内存历史，不保证重启后保留"]],
+      "takeaway": "三个时点，分别找证据", "writing": "咱们先把这一趟", "hold_seconds": 0.8},
+    {"id": 5, "layout": "prediction", "objective": "先预测预算耗尽时库存状态", "beats": [
+      ["小书店有五本书", "stock", "初始库存：5 本"],
+      ["只允许向模型请求一次", "budget", "模型请求预算：1 次"],
+      ["你猜", "question", "停止时：5 本，还是 3 本？"]],
+      "takeaway": "先选一个，再写下依据", "writing": "猜错也没关系", "hold_seconds": 5.0},
+    {"id": 6, "layout": "terminal", "objective": "运行原书实验，认识输出字段", "beats": [
+      ["画面上的命令", "command", "在仓库根目录运行"],
+      ["这里的模型回答是事先写好的", "scope", "预设模型响应 · 仅内存库存"],
+      ["你会看见五行输出", "output", "允许 / 拒绝 / 待确认 / 输入错误 / 次数上限"]],
+      "takeaway": "每组都从五本书开始", "writing": "每个场景都重新", "hold_seconds": 1.0},
+    {"id": 7, "layout": "metrics", "objective": "请求、执行、预留记录和书数量分开", "beats": [
+      ["请求模型两次", "requests", "requests = 2"],
+      ["工具执行一次", "executions", "executions = 1"],
+      ["这条记录里预留了两本书", "quantity", "1 条预留记录，数量 2 本"],
+      ["展开那次请求", "inspect", "还要检查第二次请求的内容"]],
+      "takeaway": "次数与数量，分开数", "writing": "不能只凭数字是二", "hold_seconds": 0.6},
+    {"id": 8, "layout": "inventory_route", "objective": "用实际记录解释成功往返", "scenario": "allow", "beats": [
+      ["第一次模型响应", "request", "请求预留 2 本"],
+      ["运行时检查参数和权限", "check", "检查通过"],
+      ["两本书移到", "execute", "执行：库存 5 → 3"],
+      ["工具随后交回", "result", "成功结果：预留 2，剩余 3"],
+      ["追加到消息历史", "history", "记录结果"],
+      ["再发起第二次请求", "send", "携带结果，再请求模型"]],
+      "takeaway": "先有结果，再记录和发送", "writing": "这个动画按随书程序", "hold_seconds": 0.6},
+    {"id": 9, "layout": "messages", "objective": "用调用编号匹配工具调用与结果", "beats": [
+      ["前一条是助手", "call", "助手消息：工具调用"],
+      ["后一条是对应的工具结果", "result", "用户消息：工具结果"],
+      ["同一个调用编号", "match", "call-1 ↔ call-1"],
+      ["用户角色", "role", "角色标签，不代表亲手输入"]],
+      "takeaway": "看内容，再对编号", "writing": "先看里面的内容类型", "hold_seconds": 0.6},
+    {"id": 10, "layout": "inventory_route", "objective": "预算用完不撤销工具动作", "scenario": "limit", "beats": [
+      ["只允许请求模型一次", "request", "模型请求预算：1"],
+      ["工具还是预留了两本", "execute", "执行：库存 5 → 3"],
+      ["把结果放进了历史", "history", "结果已进入历史"],
+      ["没有发出第二次请求", "blocked", "请求上限：不再发送"],
+      ["不会自动把库存变回五本", "no_rollback", "停止循环，没有撤销预留"]],
+      "takeaway": "停了循环，先查实际改动", "writing": "今天这个小实验", "hold_seconds": 0.6},
+    {"id": 11, "layout": "inventory_route", "objective": "区分正常结束和业务成功", "scenario": "deny", "beats": [
+      ["权限明确拒绝预留", "deny", "权限拒绝，工具未执行"],
+      ["拒绝也要作为结果记下来", "history", "历史记录：拒绝结果"],
+      ["下一次请求才知道", "send", "第二次请求带上拒绝结果"],
+      ["这个场景最后也能显示正常结束", "end", "对话结束；预留没有成功"]],
+      "takeaway": "对话结束，业务还要验收", "writing": "看到“完成”", "hold_seconds": 0.6},
+    {"id": 12, "layout": "exercise", "objective": "独立用三份证据填写表格", "beats": [
+      ["先把答案遮住", "blank", "填四项：库存、次数、历史、请求"],
+      ["先查库存", "evidence", "状态 → 历史 → 请求快照"],
+      ["暂停一下", "pause", "暂停填写，下一幕核对"]],
+      "takeaway": "用记录作答，不靠最后一句话", "writing": "这一步不用赶", "hold_seconds": 8.0},
+    {"id": 13, "layout": "answers", "objective": "对照三种场景并解释差异", "beats": [
+      ["允许执行", "allow", "允许：3 / 1 / 有 / 有"],
+      ["拒绝执行", "deny", "拒绝：5 / 0 / 有 / 有"],
+      ["只请求一次", "limit", "上限：3 / 1 / 有 / 无"],
+      ["区别就清楚了", "compare", "有结果 ≠ 成功；有历史 ≠ 已发送"]],
+      "takeaway": "数字对了，还要说出依据", "writing": "能说出依据", "hold_seconds": 1.0},
+    {"id": 14, "layout": "recap", "objective": "形成检查路线，连接下一集", "beats": [
+      ["内容有没有进入历史", "history", "内容记下了吗？"],
+      ["带着内容的请求有没有发给模型", "request", "实际交出去了吗？"],
+      ["查动作，查记录，查实际请求", "recap", "动作 → 历史 → 请求"],
+      ["下一集", "next", "02B：进度与停止"]],
+      "takeaway": "顺着接力过程，一步步查", "writing": "这一集先把", "hold_seconds": 1.0}
+  ]
+}

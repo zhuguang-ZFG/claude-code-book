@@ -1,0 +1,17 @@
+{
+  "id": "vol01-04b",
+  "title": "权限规则怎么判",
+  "next": "卷一 04C · 权限模式怎么选",
+  "records": "工具和命令 / 命中的规则 / 规则结果 / 下一站 / 执行回条",
+  "task": "第 6 幕暂停。当前调用是 git status，规则卡写着拒绝 git diff、允许 git log。填写规则结果和执行回条，再用案例 D 核对。",
+  "scenes": [
+    {"id": 1, "layout": "opening", "beats": [["今天命令照旧", "command", "同一条命令"], ["绿卡写着允许", "cards", "三张卡都在"], ["三张都写着这条命令", "matches", "同时命中"]], "writing": "先别急着背顺序", "takeaway": "先看卡上写了什么", "hold_seconds": 2},
+    {"id": 2, "layout": "matching", "beats": [["屏幕左边", "command", "本次调用"], ["上面写的是", "miss", "git diff 没命中"], ["下面这张写着", "match", "git status 命中"]], "writing": "看到右边有张红卡", "takeaway": "先挑出命中的规则", "hold_seconds": 2},
+    {"id": 3, "layout": "allow", "beats": [["它管的就是", "match", "只有允许命中"], ["这时执行回条", "empty", "回条还是空的"], ["等到示例里的工具返回", "receipt", "收到模拟回条"]], "writing": "你查记录的时候", "takeaway": "两格分开看", "hold_seconds": 2},
+    {"id": 4, "layout": "ask", "beats": [["现在多放一张黄卡", "matches", "询问和允许都命中"], ["规则先检查询问", "prompt", "送出确认单"], ["还没人回复", "pending", "待确认，回条空着"]], "writing": "遇上这种情况", "takeaway": "等人确认", "hold_seconds": 2},
+    {"id": 5, "layout": "deny", "beats": [["最后把红卡摆进来", "matches", "三张规则都命中"], ["先查拒绝", "priority", "拒绝排在前面"], ["确认单也不用送", "decision", "规则拒绝"]], "writing": "你在配置里", "takeaway": "拒绝先查", "hold_seconds": 3},
+    {"id": 6, "layout": "prediction", "beats": [["命令还是", "command", "本次调用"], ["上面写着拒绝", "cards", "两张规则卡"], ["把规则这一格填上", "task", "填规则结果和回条"]], "writing": "画面留几秒", "takeaway": "你来填两格", "hold_seconds": 9},
+    {"id": 7, "layout": "answer", "beats": [["两张都没对上", "miss", "两张都未命中"], ["规则这格写未命中", "answer", "未命中，回条空着"], ["管线接着看调用上下文", "context", "继续评估上下文"]], "writing": "刚才这四轮", "takeaway": "接着看上下文", "hold_seconds": 2},
+    {"id": 8, "layout": "recap", "beats": [["先把命令和规则对一遍", "match", "挑出命中的规则"], ["就看拒绝", "rank", "拒绝 → 询问 → 允许"], ["然后再翻执行回条", "receipt", "用回条核对执行"]], "writing": "下一集我们", "takeaway": "回条里找执行", "hold_seconds": 3}
+  ]
+}
