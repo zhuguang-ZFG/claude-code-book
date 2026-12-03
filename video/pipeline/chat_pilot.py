@@ -25,7 +25,16 @@ MUTED, LINE, WHITE = "#666d70", "#d8d0c3", "#fffcf5"
 @lru_cache(maxsize=32)
 def font(size, bold=False, mono=False):
     name = "consola.ttf" if mono else "msyhbd.ttc" if bold else "msyh.ttc"
-    return ImageFont.truetype("C:/Windows/Fonts/" + name, size)
+    windows_font = Path("C:/Windows/Fonts") / name
+    try:
+        return ImageFont.truetype(str(windows_font), size)
+    except OSError:
+        if mono:
+            fallback = Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf")
+        else:
+            fallback_name = "NotoSansCJK-Bold.ttc" if bold else "NotoSansCJK-Regular.ttc"
+            fallback = Path("/usr/share/fonts/opentype/noto") / fallback_name
+        return ImageFont.truetype(str(fallback), size)
 
 
 def text(im, xy, value, size=36, color=INK, bold=False, mono=False):

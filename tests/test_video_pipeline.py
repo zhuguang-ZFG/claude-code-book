@@ -13,6 +13,23 @@ sys.path.insert(0, str(ROOT / "video"))
 from pipeline import captions, model, quality, timeline, voice
 
 
+class ChatPilotFonts(unittest.TestCase):
+    def test_font_falls_back_to_noto_when_the_windows_font_is_missing(self):
+        from pipeline import chat_pilot
+
+        loaded_font = object()
+        chat_pilot.font.cache_clear()
+        with mock.patch.object(
+                chat_pilot.ImageFont, "truetype",
+                side_effect=[OSError("font unavailable"), loaded_font]) as load_font:
+            result = chat_pilot.font(28)
+        chat_pilot.font.cache_clear()
+        self.assertIs(result, loaded_font)
+        self.assertEqual(load_font.call_count, 2)
+        fallback = load_font.call_args.args[0].replace("\\", "/")
+        self.assertTrue(fallback.endswith("NotoSansCJK-Regular.ttc"))
+
+
 class TrackedVideoInventory(unittest.TestCase):
     def test_only_authored_sources_and_pipeline_code_are_tracked(self):
         result = subprocess.run(["git", "ls-files", "video"], cwd=ROOT,
