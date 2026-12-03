@@ -10,6 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 SERIES = ROOT / "video/series"
 
 
+def stable_sha256(content):
+    canonical = content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(canonical).hexdigest()
+
+
 def source_record(path):
     source = ROOT / path
     raw = source.read_bytes()
@@ -32,8 +37,7 @@ def source_record(path):
     title = next((h["title"] for h in headings if h["level"] == 1), None)
     if not title:
         raise ValueError(f"Missing source title: {path}")
-    canonical = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
-    return {"path": path, "title": title, "sha256": hashlib.sha256(canonical).hexdigest(),
+    return {"path": path, "title": title, "sha256": stable_sha256(raw),
             "headings": [h for h in headings if h["level"] > 1], "production_status": "planned"}
 
 
@@ -67,7 +71,7 @@ def generate():
                 if "zh" in unit:
                     supplements.append({"id": unit["id"], "kind": kind, **source_record(unit["zh"])})
         entry = {"id": volume["id"], "order": order, "title": volume["title"]["zh"],
-                 "manifest": volume["manifest"], "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+                 "manifest": volume["manifest"], "manifest_sha256": stable_sha256(manifest_path.read_bytes()),
                  "reading": volume["reading"]["zh"], "chapters": chapters, "supplements": supplements}
         volumes.append(entry)
         lines = [f"# 卷 {order:02d} · {entry['title']}", "", entry["reading"], "",

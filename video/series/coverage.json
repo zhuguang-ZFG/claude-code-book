@@ -10,7 +10,7 @@
       "order": 1,
       "title": "御舆：解码 Agent Harness",
       "manifest": "manifest.json",
-      "manifest_sha256": "81c67677d8535d96255de24dd2460b4723dd235d08a0bc3314a9b7ddf7dcb156",
+      "manifest_sha256": "cec204942c2c13b07196b077f674e5eba89bfa868a4c7d1f747e7ae6c034e726",
       "reading": "先理解对话循环、工具、权限与上下文。其余各卷围绕具体实现或实践任务展开，遇到共通问题时可回本卷查阅。",
       "chapters": [
         {
@@ -3207,7 +3207,7 @@
       "order": 2,
       "title": "大模型：写给 Agent 工程师的原理与实战",
       "manifest": "manifest-llm.json",
-      "manifest_sha256": "a0aa08636e01735410d0100dbf47c74509a650eb6751d7bcde10b4bd79172816",
+      "manifest_sha256": "1d663eacda7f9c38bd3b441a3fd31b41c79adf0356278c87c07b9eb02b363083",
       "reading": "从 token、向量与注意力开始，逐步理解训练、推理、RAG 和评测；读工具分册时可回本卷核对模型侧概念。",
       "chapters": [
         {
@@ -4116,7 +4116,7 @@
       "order": 3,
       "title": "Omp 从入门到精通：原理与实战",
       "manifest": "manifest-omp.json",
-      "manifest_sha256": "89afbde95a38c1e3d32d851816d9bc5e05b58143f6906dca282c6493b3eaeb23",
+      "manifest_sha256": "23248a9a4aa23e69f9519e866865ddd2bc66fc6ac5cecd4c644a467f68854e20",
       "reading": "第 2 章先解释 token、上下文窗口、工具调用和推理强度，再把这些概念放回 Omp 的配置与运行过程。",
       "chapters": [
         {
@@ -7620,7 +7620,7 @@
       "order": 4,
       "title": "Pi Agent：从原理到实战",
       "manifest": "manifest-pi.json",
-      "manifest_sha256": "abd2b7121a22e0258c8cf224813e08af4b408e11ff81c65f7864ac5c49d4e168",
+      "manifest_sha256": "c3de99531e9fb57bf1cbfe64be1b73bf9de48aa2bcbd7063203b54e48e8f4a5c",
       "reading": "从核心循环与扩展接口理解 Pi 的取舍。第 12.8 节可先复跑会话恢复与扩展加载，再读源码。",
       "chapters": [
         {
@@ -9431,7 +9431,7 @@
       "order": 5,
       "title": "OpenCode：从原理到实战",
       "manifest": "manifest-opencode.json",
-      "manifest_sha256": "6bfd1af41f607889db54d9e6fa643e94c9cd0614c8cdf57044df0921cec22874",
+      "manifest_sha256": "7d3d242cadc2a258d24d2b73c75887c12b1babb896499163e96e740412e690f2",
       "reading": "沿一次任务追踪客户端、服务、工具、权限与插件。先确认项目身份和配置来源，再检查实际请求。",
       "chapters": [
         {
@@ -11021,7 +11021,7 @@
       "order": 6,
       "title": "DeepSeek Harness：插件化运行时",
       "manifest": "manifest-deepseek.json",
-      "manifest_sha256": "bf754b8ca1bde37ca1248863b098b5c0e24382571aa71c56043d701b5eab453f",
+      "manifest_sha256": "783334398ebeed3c2b812cd2615cd207241984083e504ec461613d89f58345b0",
       "reading": "先做 Cordis 的依赖等待、失败与清理实验，再读插件生命周期。第 17.11 节补上持久化日志的恢复。",
       "chapters": [
         {
@@ -12711,7 +12711,7 @@
       "order": 7,
       "title": "Hermes Agent：记忆、技能与持续任务",
       "manifest": "manifest-hermes.json",
-      "manifest_sha256": "0e779795416a813299f6789393cb9b1ffd2be97f7f3e97f242631c4bbec71624",
+      "manifest_sha256": "d71a1bea8a562809a3f2218abc7ef7ce1678916757a40caca30745385cd8bd76",
       "reading": "从记忆组件走到资料库、技能和持续任务。第 3.11、11.11 节分别检查数据库恢复与任务暂停状态。",
       "chapters": [
         {
@@ -14310,7 +14310,7 @@
       "order": 8,
       "title": "Codex CLI：执行边界与工程实践",
       "manifest": "manifest-codex.json",
-      "manifest_sha256": "09f8c87279d3a33531c4fe38cb5424124d614835894af670345de709af489dc9",
+      "manifest_sha256": "d61e5ead4edef3a917c1fcc3d17c2df4543cc763dce9c5ea21b50be0e7f4ff6f",
       "reading": "分清规则、审批、沙箱与执行记录各管什么。第 8.10 节从 Windows 沙箱启动错误追到 Hook 和 MCP 进程。",
       "chapters": [
         {
@@ -18627,7 +18627,7 @@
       "order": 12,
       "title": "T3 Code：coding agent 的控制平面",
       "manifest": "manifest-t3code.json",
-      "manifest_sha256": "048fb4f84b02f13905fe45424e941de0a09bf4aad61952f20b2b52a14275cafc",
+      "manifest_sha256": "174890291cb5e156a650709fb6181a374daa920ef3c3341a9e3b0f35487d123b",
       "reading": "从所有权边界出发，沿线程、权限、工作树与远程鉴权追一条命令；最后用事件溯源解释一次确认承诺了什么。",
       "chapters": [
         {

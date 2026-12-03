@@ -23,6 +23,41 @@ class Curriculum(unittest.TestCase):
                     hashes.append(curriculum.source_record("chapter.md")["sha256"])
             self.assertEqual(hashes[0], hashes[1])
 
+    def test_manifest_hash_is_independent_of_line_endings(self):
+        hashes = []
+        for newline in ("\n", "\r\n"):
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                book = root / "yuyu-book"
+                book.mkdir()
+                collected = {
+                    "volumes": [{
+                        "id": "volume-1",
+                        "manifest": "manifest.json",
+                        "title": {"zh": "Volume 1"},
+                        "reading": {"zh": "Read"},
+                    }],
+                }
+                manifest = {
+                    "parts": [{
+                        "title": {"zh": "Part 1"},
+                        "units": [{"id": "chapter-1", "zh": "chapter.md"}],
+                    }],
+                }
+                (book / "manifest-collected.json").write_bytes(
+                    json.dumps(collected, indent=2).replace("\n", newline).encode("utf-8")
+                )
+                (book / "manifest.json").write_bytes(
+                    json.dumps(manifest, indent=2).replace("\n", newline).encode("utf-8")
+                )
+                (root / "chapter.md").write_bytes(b"# Chapter\n## Section\n".replace(
+                    b"\n", newline.encode("ascii")
+                ))
+                with patch.object(curriculum, "ROOT", root):
+                    result, _ = curriculum.generate()
+                hashes.append(result["volumes"][0]["manifest_sha256"])
+        self.assertEqual(hashes[0], hashes[1])
+
     def test_fenced_examples_are_not_counted_as_lesson_sections(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
