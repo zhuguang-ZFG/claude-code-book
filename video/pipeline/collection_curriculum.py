@@ -32,7 +32,8 @@ def source_record(path):
     title = next((h["title"] for h in headings if h["level"] == 1), None)
     if not title:
         raise ValueError(f"Missing source title: {path}")
-    return {"path": path, "title": title, "sha256": hashlib.sha256(raw).hexdigest(),
+    canonical = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return {"path": path, "title": title, "sha256": hashlib.sha256(canonical).hexdigest(),
             "headings": [h for h in headings if h["level"] > 1], "production_status": "planned"}
 
 

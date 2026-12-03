@@ -50,7 +50,7 @@
           },
           "path": "第一部分-基础篇/01-智能体编程的新范式.md",
           "title": "第 1 章 智能体编程的新范式",
-          "sha256": "08013353b0da1f8d9b4665e9ddfa1adce8f327d10507eb197d73ac55cb4babab",
+          "sha256": "5eeef4138d4af900d1828aad2beb747719c1b91a7f0ad17c0189a1aa1183a2be",
           "headings": [
             {
               "level": 2,
@@ -207,7 +207,7 @@
           },
           "path": "第一部分-基础篇/02-对话循环-Agent的心跳.md",
           "title": "第2章：对话循环 -- Agent 的心跳",
-          "sha256": "b7e24faf40496083469361d8600902f7622fce3ccb59ac8ae22f55a0adcf95fc",
+          "sha256": "7f00718844e8232e57b114334b341ba6ef1d3ff8fa4994d6555ab9dd954591df",
           "headings": [
             {
               "level": 2,
@@ -353,7 +353,7 @@
           },
           "path": "第一部分-基础篇/03-工具系统-Agent的双手.md",
           "title": "第3章：工具系统 -- Agent 的双手",
-          "sha256": "b8174f2b6d415961e9e588c250c052c9bd9004523cea16f8d6be84e68ca13726",
+          "sha256": "0ff1a006c908d6e9c4f8889250f639a5d74a87c03e91042c23109c8745dcfd86",
           "headings": [
             {
               "level": 2,
@@ -507,7 +507,7 @@
           },
           "path": "第一部分-基础篇/04-权限管线-Agent的护栏.md",
           "title": "第4章：权限管线 -- Agent 的护栏",
-          "sha256": "569b104df4785f7599331c87a65bf6d456eca18d74b490d6306ba9b1ad8f5775",
+          "sha256": "b532a49ef8e1a175c55fa2bf006bd7a080982f38f43fba85b31d1e3a78592f58",
           "headings": [
             {
               "level": 2,
@@ -697,7 +697,7 @@
           },
           "path": "第二部分-核心系统篇/05-设置与配置-Agent的基因.md",
           "title": "第5章：设置与配置 -- Agent 的基因",
-          "sha256": "54295b10036c0d6db51ce330c397cbd24826cec9233a0145d74345b02de9b102",
+          "sha256": "ad850906d5a0971df5d9b1295c8a5ebfec27050755cc7077bb0a4407ce81275a",
           "headings": [
             {
               "level": 2,
@@ -858,7 +858,7 @@
           },
           "path": "第二部分-核心系统篇/06-记忆系统-Agent的长期记忆.md",
           "title": "第6章：记忆系统 -- Agent 的长期记忆",
-          "sha256": "fce581869acc7fea532a408c29fb8783fc2d2172016d56646a8f3208322e2180",
+          "sha256": "455266ef285fc47eb17753bbd2808fbcb8e6b65777b31701c58fb2b0fa6972b9",
           "headings": [
             {
               "level": 2,
@@ -1031,7 +1031,7 @@
           },
           "path": "第二部分-核心系统篇/07-上下文管理-Agent的工作记忆.md",
           "title": "第7章：上下文管理 -- Agent 的工作记忆",
-          "sha256": "032ae14c87d207fcbfb0925f2e78c4fe71b06f84fbc9cbd317b1f810b5ee1699",
+          "sha256": "7664c5ad2f6ed3d95dd60ff9479aa0b6bed91d3a43123d12ce791130817096b0",
           "headings": [
             {
               "level": 2,
@@ -1198,7 +1198,7 @@
           },
           "path": "第二部分-核心系统篇/08-钩子系统-Agent的生命周期扩展点.md",
           "title": "第8章：钩子系统 -- Agent 的生命周期扩展点",
-          "sha256": "6327322d4d599c279f25639fd992797992e8fb4ba3bf9cae00db55f6d53431e8",
+          "sha256": "809a1d9d0edf88b29bc87a41ff153ad7e9c9ef39502436cb1044f46f948f4b46",
           "headings": [
             {
               "level": 2,
@@ -1390,7 +1390,7 @@
           },
           "path": "第三部分-高级模式篇/09-子智能体与Fork模式.md",
           "title": "第9章：子智能体与 Fork 模式",
-          "sha256": "680e2a92f75b3d26ead5af3246c7ee2ea282741f66ac6863847dad7b1749940a",
+          "sha256": "fc9c685da0633c3502c54a91c0063a13302d08b01d42fd3f780394e33417a320",
           "headings": [
             {
               "level": 2,
@@ -1576,7 +1576,7 @@
           },
           "path": "第三部分-高级模式篇/10-协调器模式-多智能体编排.md",
           "title": "第10章：协调器模式 -- 多智能体企业级编排",
-          "sha256": "a44037be3083393485a4b1777ad5f969958c0c70b356f16da446b95f15206aa9",
+          "sha256": "62b5968be6e62c7d88122914c3b9166bd748cd555d64e00c6dd53a0045fec465",
           "headings": [
             {
               "level": 2,
@@ -1749,7 +1749,7 @@
           },
           "path": "第三部分-高级模式篇/11-技能系统与插件架构.md",
           "title": "第11章 技能系统与插件架构",
-          "sha256": "0c8c1d97b1a7ce9aba96b433eca0b05e80cb9b3c968990482e191731c8e12fb8",
+          "sha256": "9452d26565cfe755f20bdb76e6c7e235c7c3eeb18e9d5b0cdefb6428e4b6a716",
           "headings": [
             {
               "level": 2,
@@ -1929,7 +1929,7 @@
           },
           "path": "第三部分-高级模式篇/12-MCP集成与外部协议.md",
           "title": "第12章 MCP 集成与外部协议",
-          "sha256": "dbb017bd2c37665190e4b5f2e2f5ddce0eb6e10861f0d6949bedc4ae9400b652",
+          "sha256": "af96c79792bf81d5f58efef0eaca7684225ddd38e6a460da6d11122f8f897ee2",
           "headings": [
             {
               "level": 2,
@@ -2110,7 +2110,7 @@
           },
           "path": "第四部分-工程实践篇/13-流式架构与性能优化.md",
           "title": "第13章：流式架构与性能优化",
-          "sha256": "b91a850b99cf9443aa819f1e18eea6247b936a4f54c2c5819289c4c61b396541",
+          "sha256": "8a9d0d0472722229533719f291bb1ad49c92f42cd542c3708e46e1a834b79812",
           "headings": [
             {
               "level": 2,
@@ -2311,7 +2311,7 @@
           },
           "path": "第四部分-工程实践篇/14-Plan模式与结构化工作流.md",
           "title": "第14章：Plan 模式与结构化工作流",
-          "sha256": "4501e89708b41130d101f5b0196c7ed7f1621e79b2a96064274436f160c74c58",
+          "sha256": "32788045d48f64c0c05dde65f6bf1dc9d6be7526f87b8059fc67bac662249b1f",
           "headings": [
             {
               "level": 2,
@@ -2503,7 +2503,7 @@
           },
           "path": "第四部分-工程实践篇/15-构建你自己的Agent-Harness.md",
           "title": "第15章：构建你自己的 Agent Harness",
-          "sha256": "2508fc044450a8b40770c016accaf1d5a3106125b0821c0640d1d34cdea2aa58",
+          "sha256": "0eae62f5b809c5d853f5a27ddf5ffeb2f2a834de1d1a9b4d2b49f4671fbdf19f",
           "headings": [
             {
               "level": 2,
@@ -2680,7 +2680,7 @@
           "kind": "front",
           "path": "00-前言.md",
           "title": "前言",
-          "sha256": "86d125ff9b2a8c45bfe973b0a16307f737a77809994dc9e1a31ff872e73e0f8e",
+          "sha256": "b4590847a0f15966c8f3ce6b89331b22bf88293be2fb3df716c3dc61c377c6ca",
           "headings": [
             {
               "level": 2,
@@ -2770,7 +2770,7 @@
           "kind": "appendices",
           "path": "附录/A-源码导航地图.md",
           "title": "附录 A：架构导航地图",
-          "sha256": "f4d348bafa4364b1562f581055a693a21cef9d9e7c2402c47bc144a5b4106ba7",
+          "sha256": "63b2361624f9ceb58f537e8aaec77f85ee043d78d8b0736ebf793417c5e86532",
           "headings": [
             {
               "level": 2,
@@ -2870,7 +2870,7 @@
           "kind": "appendices",
           "path": "附录/B-工具完整清单.md",
           "title": "附录 B：工具完整清单",
-          "sha256": "5ad47581b7a5b575c881fe0e16adf3939b3c4fc33962105bc08b44c390d329b9",
+          "sha256": "0d064e90d2c933994cf541566505514e4f9ad5a46dc3f9eb83f01fa57288f907",
           "headings": [
             {
               "level": 3,
@@ -2995,7 +2995,7 @@
           "kind": "appendices",
           "path": "附录/C-功能标志速查表.md",
           "title": "附录 C：功能标志速查表",
-          "sha256": "24f62690eafddb8fbcc5cbdf90c24fa5c4ad130c1c7fefc3e1c8775c733a217b",
+          "sha256": "54841768478e991ed792414074de3399979c540f388173816cff19836fc69f09",
           "headings": [
             {
               "level": 2,
@@ -3110,7 +3110,7 @@
           "kind": "appendices",
           "path": "附录/D-术语表.md",
           "title": "附录 D：术语表",
-          "sha256": "f63827154d58cbc0479acb115f757d421d09b2f2e005095868905796002d951f",
+          "sha256": "07a3a7b015f8667b63beee6844db55541b88b4e93f9de69cb8c41df4e8ef9319",
           "headings": [
             {
               "level": 2,
@@ -3217,7 +3217,7 @@
           "source_learning_guide": {},
           "path": "llm/ch01.md",
           "title": "第 1 章：token 不是字，也不是词",
-          "sha256": "0e27a4f2b55444c15914625c728b6eaf63fd536fac3f049e9879c237ecdcd609",
+          "sha256": "cda5288ffef40f917b1f1c3841dcaf06a348810c83d5f34dbbdfbff1057a0c4c",
           "headings": [
             {
               "level": 2,
@@ -3264,7 +3264,7 @@
           "source_learning_guide": {},
           "path": "llm/ch02.md",
           "title": "第 2 章：向量空间里的“像”",
-          "sha256": "753a20d2c996d4ffbe70a1a9773fd4c699faedc3e5152c249bb92e970712a6eb",
+          "sha256": "22a6665024a45513ebc43228e089de8d68fd179957aeb0449cc672ca0c7ca683",
           "headings": [
             {
               "level": 2,
@@ -3326,7 +3326,7 @@
           "source_learning_guide": {},
           "path": "llm/ch03.md",
           "title": "第 3 章：注意力在算什么",
-          "sha256": "4bca8bb74747148f832e588a76c66ae57dffff9ea3b9f855d6391a859baa6433",
+          "sha256": "44a6ac29d805574988afa50a735b2497f432415794c6f6332dc8f7e436841410",
           "headings": [
             {
               "level": 2,
@@ -3378,7 +3378,7 @@
           "source_learning_guide": {},
           "path": "llm/ch04.md",
           "title": "第 4 章：一层一层读懂模型卡",
-          "sha256": "313bba5595e9d6c170e6505d2e4965905c2f56dee831dc0de728da8a661cd3bc",
+          "sha256": "96b1044ae86610a8653ec22ac3258be7c9adaaa2a57b3731a72bb7f6c7ffad74",
           "headings": [
             {
               "level": 2,
@@ -3430,7 +3430,7 @@
           "source_learning_guide": {},
           "path": "llm/ch05.md",
           "title": "第 5 章：同一个提示，为什么每次答案不同",
-          "sha256": "90fedcad3c7995cd464e62ef9b0dba62138ed55b746151e6908199e7b444f283",
+          "sha256": "4a00dbac8d39d5673af8a04d503dc85fed0fb64578027fff6429a6c063571c8e",
           "headings": [
             {
               "level": 2,
@@ -3477,7 +3477,7 @@
           "source_learning_guide": {},
           "path": "llm/ch06.md",
           "title": "第 6 章：上下文窗口不是免费的抽屉",
-          "sha256": "8f6c7d65fbea16f7544e4235451f5e2e9bfa6538fd21d6198be6430c05fea102",
+          "sha256": "332c717eb6efbfe8518d9cd220ddd481b28f2318b2ef9c2b02c5803202d080cd",
           "headings": [
             {
               "level": 2,
@@ -3519,7 +3519,7 @@
           "source_learning_guide": {},
           "path": "llm/ch07.md",
           "title": "第 7 章：预训练：一笔算力账",
-          "sha256": "2ab4d1470d0195160a2bc6da9b27e8ce702fa57f4e3d10b8e65c4d3f914257ae",
+          "sha256": "542ca820f3b40436837d0baae20712aa0dc87abdc873e9a8c22d72102a75cd38",
           "headings": [
             {
               "level": 2,
@@ -3571,7 +3571,7 @@
           "source_learning_guide": {},
           "path": "llm/ch08.md",
           "title": "第 8 章：SFT 与 LoRA：把通用模型改成你的助手",
-          "sha256": "a70208c95348db991cb0387bdcc7d6faae0a5ec8efadbe8048500c6514f943c9",
+          "sha256": "c6c7fe3e306b7574077a8aefcabfaa68195ffd68293970db6d86bbe68fd6aa67",
           "headings": [
             {
               "level": 2,
@@ -3618,7 +3618,7 @@
           "source_learning_guide": {},
           "path": "llm/ch09.md",
           "title": "第 9 章：对齐：模型为什么“听话”",
-          "sha256": "4cc102418da921840b8d34b997c9211c041b574328f1386b57ab45f69fccfad0",
+          "sha256": "617098c03f70215f87405713a3a082129bb2e14e2a1da541ab4fc955c2ed7efd",
           "headings": [
             {
               "level": 2,
@@ -3685,7 +3685,7 @@
           "source_learning_guide": {},
           "path": "llm/ch10.md",
           "title": "第 10 章：推理与部署：吞吐、延迟与显存",
-          "sha256": "64590eddeacec315e116d386eaa3056a9b004083c203aa426703891f5c3fc380",
+          "sha256": "3ffb772ecc7bf215244c2e1fa193a93013c57277d1558345c29dda5f68a16c26",
           "headings": [
             {
               "level": 2,
@@ -3742,7 +3742,7 @@
           "source_learning_guide": {},
           "path": "llm/ch11.md",
           "title": "第 11 章：RAG：切块、检索与重排",
-          "sha256": "99a4efbd0f43b25981ad77c9c0fe7035a4a5eb9c93237bf4aa0c6ae1d8d0bb42",
+          "sha256": "d9c7211de6b736100ec5de9e73a0de67ad325fad938f2384f7a4b1cda32b3de1",
           "headings": [
             {
               "level": 2,
@@ -3809,7 +3809,7 @@
           "source_learning_guide": {},
           "path": "llm/ch12.md",
           "title": "第 12 章：工具调用与 MCP：把动作写进协议",
-          "sha256": "c6cf44163fcaadedc2e1635386728178c70ba446b0a593d5dd06aea89c4bd6bb",
+          "sha256": "7b8163a8e0612db52c2a586eb1d603b81369da6df71352b6a9bfa3d9377c5e38",
           "headings": [
             {
               "level": 2,
@@ -3861,7 +3861,7 @@
           "source_learning_guide": {},
           "path": "llm/ch13.md",
           "title": "第 13 章：思维链与推理模型：多想一步值不值",
-          "sha256": "2c5a26a69abe13c6ca1f6de3dd3bce30576f6a80287f10b86ce45e3e2a3ac565",
+          "sha256": "cc07e714c95e926b26df817c3f920b693abac4294f471c7ad9aae42cca61cd3e",
           "headings": [
             {
               "level": 2,
@@ -3913,7 +3913,7 @@
           "source_learning_guide": {},
           "path": "llm/ch14.md",
           "title": "第 14 章：幻觉、评测与蒸馏：怎样判断它真的变好",
-          "sha256": "51c6fb30e9ed112878a881221f7a014e645d7e81bed72b3266cc1ea753865ac8",
+          "sha256": "6bd5dfcb0f85687a8a6c941fe00c6646215af2974fe0a985f1ac866b44353dda",
           "headings": [
             {
               "level": 2,
@@ -3960,7 +3960,7 @@
           "source_learning_guide": {},
           "path": "llm/ch15.md",
           "title": "第 15 章：多模态：让模型看图",
-          "sha256": "4e9681668679e9e690e9b9f07d73387fc4d9a532ab2a88a49255d11d70c88b5e",
+          "sha256": "398acf4346fd960a8eb6634b0974c1e220f3b0ccc5a91ca3749f51646ec57750",
           "headings": [
             {
               "level": 2,
@@ -4002,7 +4002,7 @@
           "source_learning_guide": {},
           "path": "llm/ch16.md",
           "title": "第 16 章：名词速查总表",
-          "sha256": "fa8e0f18a09d69e3ef1c055ad607b613e59f2412368102ec45c1b87921a6e9ed",
+          "sha256": "ff192f8b6fcc2b8889a06f40c0bd78ae17e90b2401a2d231dc2047af2715d2f9",
           "headings": [
             {
               "level": 2,
@@ -4064,7 +4064,7 @@
           "kind": "front",
           "path": "llm/00-前言.md",
           "title": "前言",
-          "sha256": "48dd387d4dbd253721dac019c9aeea5b495eb5281baac3d3a5eca1a1f810b60a",
+          "sha256": "1e528008b1c04b9f4dadd06534a1a981afe68c7f1f895b3759fe3e7e5e94ec21",
           "headings": [
             {
               "level": 2,
@@ -4147,7 +4147,7 @@
           },
           "path": "omp/ch01.md",
           "title": "第1章 AI 编程 agent 到底在干什么",
-          "sha256": "5a6e4fe7d588b4e0fce315ac528e96b8739970b2f66e74a68549782e541cc614",
+          "sha256": "c124bce49b65dd6f5a48894ff94ea442fa0f285ae04c38ea25b890299fdbc27c",
           "headings": [
             {
               "level": 2,
@@ -4229,7 +4229,7 @@
           },
           "path": "omp/ch02.md",
           "title": "第2章 大模型的最小必要知识",
-          "sha256": "597cf5a5e40ba884948196af1feda600c30ce629eaa39e379ec4f04fb1598927",
+          "sha256": "43c12a6c4a3b826baffbffe3ac450476eb51d51c4137faf2bb6ee10637d3a3eb",
           "headings": [
             {
               "level": 2,
@@ -4326,7 +4326,7 @@
           },
           "path": "omp/ch03.md",
           "title": "第3章 omp 的整体架构",
-          "sha256": "8927d30ee6838d65f076b8cadde0a186ecc54d76dab120d55b01f7cb14d008e7",
+          "sha256": "87c7392ae3bdfd1442be96e7cd3d39d5e8557c982df2d2f1a22fbdf35521d530",
           "headings": [
             {
               "level": 2,
@@ -4414,7 +4414,7 @@
           },
           "path": "omp/ch04.md",
           "title": "第4章 安装与环境",
-          "sha256": "c6744f7982fff6bdefa322d02b31600c675e4a2b83fc6bd5268c9835ad533492",
+          "sha256": "60c8836ef08b5d842e7a5c50e2f1f831e66a8d805dad1ed3dc1744c4e7c27b85",
           "headings": [
             {
               "level": 2,
@@ -4556,7 +4556,7 @@
           },
           "path": "omp/ch05.md",
           "title": "第5章 接上模型",
-          "sha256": "36e4fdefb0e32408e20b460496ad50250932f540fedf64eeba15b9927c1499ef",
+          "sha256": "b06f09844e29bc89e44667a090e398e1879307c1bb07268b1ac53a47182c1f48",
           "headings": [
             {
               "level": 3,
@@ -4679,7 +4679,7 @@
           },
           "path": "omp/ch06.md",
           "title": "第6章 第一次对话",
-          "sha256": "d013b945ad09ac72df5f796c5c8177d9830d2c0fb6ada86081d31ae82664c46d",
+          "sha256": "dd4a935e9a0fac73c6f8d45b3bad4ead7b36da5b1c91ce939187bf202f4de433",
           "headings": [
             {
               "level": 3,
@@ -4815,7 +4815,7 @@
           },
           "path": "omp/ch07.md",
           "title": "第7章 会话管理",
-          "sha256": "1deca2d7ec857348b783ba82a716b324e63b17f56386ec7714d207109ce2829a",
+          "sha256": "74237b97dbfc41318d281ed2b7622ffafcbb6acdfe62f7025b60681a8329323b",
           "headings": [
             {
               "level": 2,
@@ -4956,7 +4956,7 @@
           },
           "path": "omp/ch08.md",
           "title": "第8章 读与找",
-          "sha256": "0a8cadf962148e58276031f818c8d970da02f28637ffdb9844850306e0772cc3",
+          "sha256": "2ac9b286595b08947e5cadf858740dee98c59628fec61a5a298a29376a024ecc",
           "headings": [
             {
               "level": 2,
@@ -5042,7 +5042,7 @@
           },
           "path": "omp/ch09.md",
           "title": "第9章 改代码",
-          "sha256": "5e065e18f35826c949927e49924bf9d59fdb9f0a273b8923bbfe0df76b400f08",
+          "sha256": "75d70d0405321101a9e4ce8709a1f870743bc5a8d6830ef24995793c36a3b318",
           "headings": [
             {
               "level": 2,
@@ -5133,7 +5133,7 @@
           },
           "path": "omp/ch10.md",
           "title": "第10章 跑起来",
-          "sha256": "5521df3aaa68d25112161e1dbeb4f94740a401e13b25f9815177b471ab718a46",
+          "sha256": "a7c9041c18eb29a78d7111be03c108025f5184672a0cd954d329fb0578028181",
           "headings": [
             {
               "level": 2,
@@ -5214,7 +5214,7 @@
           },
           "path": "omp/ch11.md",
           "title": "第11章 像 IDE 一样懂代码",
-          "sha256": "9c282e1da88b4073c0db3f055d05de45ed42cfdfc9cab1e0eee359f1a8dcfd71",
+          "sha256": "b7b80589f4c8bb74ea741bdad1236e3a5b4f20f1de24776bdb155ea48828b511",
           "headings": [
             {
               "level": 2,
@@ -5295,7 +5295,7 @@
           },
           "path": "omp/ch12.md",
           "title": "第12章 浏览器、桌面与联网",
-          "sha256": "9559a9fc7cdd51027751c79ba2371d15abc7043f3817c885a2eadc59d7adb54a",
+          "sha256": "6bbb61522a4b2ac94e1401afbaec61933def3d72e23098c4bfb6d56384e377ad",
           "headings": [
             {
               "level": 2,
@@ -5371,7 +5371,7 @@
           },
           "path": "omp/ch13.md",
           "title": "第13章 计划与协作",
-          "sha256": "199d8baa3d574282e28ada558339fe8413ce33589124f4392b0c34ffb5649b75",
+          "sha256": "b489d98adefcb4548be562724a3e1f2a6b37c0fed6458963be103eff521505ce",
           "headings": [
             {
               "level": 2,
@@ -5452,7 +5452,7 @@
           },
           "path": "omp/ch14.md",
           "title": "第14章 上下文文件与规则",
-          "sha256": "3b5f5fdd9834fed3912293b351d2b44e655d05aae113f4689a6ec0b8bfb5811f",
+          "sha256": "88d727107f95b49822871a2d3372e32816d7ba3a5a217483eefcc27edcfe7adf",
           "headings": [
             {
               "level": 2,
@@ -5523,7 +5523,7 @@
           },
           "path": "omp/ch15.md",
           "title": "第15章 压缩（compaction）与长任务",
-          "sha256": "4dcd403f663d4348bc576d736bb9eb7817eaddb1c5d62542fbba996ab78b561f",
+          "sha256": "a96da97bec97ab84ae80cab84b8b09de3f66c8168c0a36fd88bb293ff0327aa2",
           "headings": [
             {
               "level": 2,
@@ -5604,7 +5604,7 @@
           },
           "path": "omp/ch16.md",
           "title": "第16章 记忆系统",
-          "sha256": "d1ebf4f0026276ef914a1aaf167c6a9308732dbcfdc5561d2727d96d9e8f6669",
+          "sha256": "5a877f9ca38c89b6cf6359798e126754c8d56cf44d8d22820a461cbc14bde251",
           "headings": [
             {
               "level": 2,
@@ -5685,7 +5685,7 @@
           },
           "path": "omp/ch17.md",
           "title": "第17章 模型角色路由",
-          "sha256": "754f333e9309d94525bcf4ffc751f8485c4f437315beeb85717aef7103c40461",
+          "sha256": "c45bd7136c85736a8e3b4ac5f40f232412e9968cd5f34842a53c9acdfaaef3bc",
           "headings": [
             {
               "level": 2,
@@ -5771,7 +5771,7 @@
           },
           "path": "omp/ch18.md",
           "title": "第18章 魔法关键词与模式",
-          "sha256": "d9a0721dfdc48c26f4107a2671ba077125876ec50e776f41b738b4269416d96a",
+          "sha256": "0326eb5786f002fcd2d607fdb42f53f78c960b6ff90522765c013cefa04d6319",
           "headings": [
             {
               "level": 2,
@@ -5847,7 +5847,7 @@
           },
           "path": "omp/ch19.md",
           "title": "第19章 Skills",
-          "sha256": "7f08cab661bd02873f931f1c11a467dd4c2212cd5ce10bf2a9d3c5a1dfc23f85",
+          "sha256": "c449c6a7ffb8619963f27f3978640525c7e03db5b0b1dd3f8415a4eec9089da1",
           "headings": [
             {
               "level": 2,
@@ -5938,7 +5938,7 @@
           },
           "path": "omp/ch20.md",
           "title": "第20章 MCP",
-          "sha256": "f09eaadd17ad0f52d3c7eb1f604cfd3b97210b8830e438c837a16feb402abe9f",
+          "sha256": "96b231710b8142e9f29457f5e7f67813c746cb7d75ff081cc7d2889320499c41",
           "headings": [
             {
               "level": 2,
@@ -6029,7 +6029,7 @@
           },
           "path": "omp/ch21.md",
           "title": "第21章 自定义工具与 Hooks",
-          "sha256": "4732fee069b1bd70538c357fc342183142c9913ae1fdd47f7d707e7e485688fd",
+          "sha256": "9cd4f35ee839244c662613cb1faf72f9a1387d745ab2d6cd24ddf2bf3cfddcc3",
           "headings": [
             {
               "level": 2,
@@ -6110,7 +6110,7 @@
           },
           "path": "omp/ch22.md",
           "title": "第22章 Extensions",
-          "sha256": "09a829f0af0270504cfdf7b1c824f0d855f726a8119df22a869a20b010a33209",
+          "sha256": "c22f2afa8bbccdaec2fdcd27e8061db4309e78346511444ab9d40c58d81cbb1e",
           "headings": [
             {
               "level": 2,
@@ -6201,7 +6201,7 @@
           },
           "path": "omp/ch23.md",
           "title": "第23章 配置与 profile",
-          "sha256": "e2e33cfa9f46d10f5d3009b446df6b528f10e23f40abad670285d2eb6e1ec30a",
+          "sha256": "d9a31e21e81ad66753328be26811e39ac979ce2631aea46b877775717fb69d5a",
           "headings": [
             {
               "level": 2,
@@ -6302,7 +6302,7 @@
           },
           "path": "omp/ch24.md",
           "title": "第24章 接手陌生代码库",
-          "sha256": "9e7adc4ce6276ce36aad131f12b22e90a196ef4d3cd778e4c25939634351e155",
+          "sha256": "9b703bfa324d3f018df0fe542fca6c9de10cc6fc186a1b2c25c2d8ebb1ae63cc",
           "headings": [
             {
               "level": 2,
@@ -6403,7 +6403,7 @@
           },
           "path": "omp/ch25.md",
           "title": "第25章 修一个真实 bug",
-          "sha256": "5d2afda408a9c70cd3bf7be7dd483347257042d5a1de08a369d41d343c5cf7f0",
+          "sha256": "063fa5c0ac5ea83bff019150bca61f4e8f38453de0ce434f81f30ab1d5593f69",
           "headings": [
             {
               "level": 2,
@@ -6529,7 +6529,7 @@
           },
           "path": "omp/ch26.md",
           "title": "第26章 重构与大规模改动",
-          "sha256": "565f01cfb7a6d3430c5e347b4ddb225728e662aa3ac863916e2689e35fb300c7",
+          "sha256": "64e3250335fcc2110afa9553a7f6e563687fd949c292c3948e0ea51730018d36",
           "headings": [
             {
               "level": 2,
@@ -6650,7 +6650,7 @@
           },
           "path": "omp/ch27.md",
           "title": "第27章 代码评审与原子提交",
-          "sha256": "919ce02f674800f86661690e01d53964901636772106d942bfdfde4f4b0a37ec",
+          "sha256": "c5a1b177abad666461b4ae3e333ac2a9a1b118f6d50ae0cf5edd2fe1a4c37d97",
           "headings": [
             {
               "level": 2,
@@ -6771,7 +6771,7 @@
           },
           "path": "omp/ch28.md",
           "title": "第28章 SDK 与 RPC 入门",
-          "sha256": "52d469e3888864ac3dc7fb26317777b2ad61acabcce953a70f6317e6a39936b2",
+          "sha256": "65a992bd42e21151bdf050737bcd0d38856cb60f34cc90e798d30d7b468cb867",
           "headings": [
             {
               "level": 2,
@@ -6862,7 +6862,7 @@
           },
           "path": "omp/ch29.md",
           "title": "第29章 团队扩展包",
-          "sha256": "8be0016252201a6b6e09542643c4e76f10f21fffeea911cab6d6618f29883b4e",
+          "sha256": "a3b26f22ddf81899ff40b1e7fe9247453a8ad35d4100b3cb18c3b0594fc36879",
           "headings": [
             {
               "level": 2,
@@ -6978,7 +6978,7 @@
           },
           "path": "omp/ch30.md",
           "title": "第30章 排障症状索引",
-          "sha256": "4045fbd79bbec692accaf5cd6b2e915aa69c6b2852a4bed3e16e6aea692bb90b",
+          "sha256": "3a531ffcece2d91d3855a281958d931e508f92807a523ee20889a6e03e67a626",
           "headings": [
             {
               "level": 2,
@@ -7074,7 +7074,7 @@
           },
           "path": "omp/ch31.md",
           "title": "第31章 安全：信任、无扩展与秘密遮罩",
-          "sha256": "7cbac34aa9f81578df96ce8a2479684eb84f8dcb41c53d57ea5baf3e324879a6",
+          "sha256": "ee0014b87b19245bb4ef3d34323ead599dea07b9890eed2f06765d5cd3de8c60",
           "headings": [
             {
               "level": 2,
@@ -7160,7 +7160,7 @@
           },
           "path": "omp/ch32.md",
           "title": "第32章 成本、角色与上下文节流",
-          "sha256": "f9a697ab73bdef2c38d839ecc2b42312ee87c8b4cdbf47148612ea9f14df46ba",
+          "sha256": "768b582241a0610eaba6e9448f8b0a5f2141d4f35d124b4a62f7b02bf046a679",
           "headings": [
             {
               "level": 2,
@@ -7246,7 +7246,7 @@
           },
           "path": "omp/ch33.md",
           "title": "第33章 总复习：从启动到工具注册",
-          "sha256": "c06cfdaae0a2df8b864827182abccd6031dc268a2dc97908a97b43226b9fb343",
+          "sha256": "2747dca3df2aee88830373d69b23b41924ab9b4dca568c89fd69f5f69ff46347",
           "headings": [
             {
               "level": 2,
@@ -7328,7 +7328,7 @@
           "kind": "appendices",
           "path": "omp/appendix-A.md",
           "title": "附录 A 命令行参数速查",
-          "sha256": "5243def1e6bfeb3b4a5a0936add07d602271997e4ea58ada9de5e13451b30952",
+          "sha256": "5045aa894cc22e676f3a950532688c50b9b834ca51936067a4e597c4a55197b3",
           "headings": [
             {
               "level": 2,
@@ -7388,7 +7388,7 @@
           "kind": "appendices",
           "path": "omp/appendix-B.md",
           "title": "附录 B 斜杠命令速查",
-          "sha256": "aa3ad7e5ffbf45733a6e5cb89a7361a2610943c5bb60ab425bcf1ee1753119b9",
+          "sha256": "ad1837b3738fdcb866da9b304233efba6e1f7c3b41e424ee7dbfed97e38d51f9",
           "headings": [
             {
               "level": 2,
@@ -7438,7 +7438,7 @@
           "kind": "appendices",
           "path": "omp/appendix-C.md",
           "title": "附录 C 配置键索引",
-          "sha256": "a30291640176d8766acb8201e5095ca20ae3181daaee9ab6fdf134a1143096e1",
+          "sha256": "56197d373b122dc7470b9873669321f0f4e80ae1e8901e447b813ca672eafb21",
           "headings": [
             {
               "level": 2,
@@ -7498,7 +7498,7 @@
           "kind": "appendices",
           "path": "omp/appendix-D.md",
           "title": "附录 D 术语表",
-          "sha256": "b3b736e52e20b8684f82714ffc2bda9e0f2943872f7b8d481bc01d7ec7ba91b3",
+          "sha256": "cb3a1460f925160142ead9c370369fde902f42f61a6c38ea71b562dfb23b6b86",
           "headings": [
             {
               "level": 2,
@@ -7558,7 +7558,7 @@
           "kind": "appendices",
           "path": "omp/appendix-E.md",
           "title": "附录 E 版本钉扎与页边核对",
-          "sha256": "b46f47e5f8248ee003a74b07713592ddd6bcd02bdc62810e966fc279c82e2793",
+          "sha256": "dfb7006641ed211a9dac22e0a9d4e60d17bfac371817edb32e21427e8aa123d4",
           "headings": [
             {
               "level": 2,
@@ -7646,7 +7646,7 @@
           },
           "path": "pi/ch01.md",
           "title": "第1章 小而可改：Pi 到底是什么",
-          "sha256": "f55813d2ae3f7199fbd2e3c9c0e996b1c26f356a81326ba0025d75f6e49d9c97",
+          "sha256": "46a7e23d85c9296ec28b46b22dfd7ebe8ce26c1e4102e722b4b36a8a2e6bdce7",
           "headings": [
             {
               "level": 2,
@@ -7714,7 +7714,7 @@
           },
           "path": "pi/ch02.md",
           "title": "第2章 装好，跑通第一圈",
-          "sha256": "3b567d8f1b6efc04997a9fb1c7c3cc56984998a9c9557b34a157af78c2eb7a20",
+          "sha256": "8ed784e7877e273e4527cd9813353c341788bc03750c766932d7ac134a0d3d37",
           "headings": [
             {
               "level": 2,
@@ -7777,7 +7777,7 @@
           },
           "path": "pi/ch03.md",
           "title": "第3章 模型、provider 与凭据",
-          "sha256": "3f760420f2160511c835a6bd46e5883fa3ffefd44eb6ba5ecdba06a86cd2c20e",
+          "sha256": "7b91dd15a35c23750311e41d60e6a6f3af9dfdf1dfc2c21b1fd007523d704bde",
           "headings": [
             {
               "level": 2,
@@ -7850,7 +7850,7 @@
           },
           "path": "pi/ch04.md",
           "title": "第4章 终端里的输入、@文件与排队转向",
-          "sha256": "aba7ab92b7ebe3d7fbd991ff81ea74c9f48ff0633f5fff55c1c097bc0fdc2012",
+          "sha256": "9c382e2f5808533b2d3e3869367763b77a79d9f8cab6f75de89f4713a19acee0",
           "headings": [
             {
               "level": 2,
@@ -7908,7 +7908,7 @@
           },
           "path": "pi/ch05.md",
           "title": "第5章 会话是一棵可以回退的树",
-          "sha256": "acb5ea65635683950fa4d27f36f0bc0f06827ef5de5262feaaa1408d0ddcf655",
+          "sha256": "0c6031f5c9340e042b8ae960807b7382c0551e38db8cf4ccf9885ece0a836d25",
           "headings": [
             {
               "level": 2,
@@ -7966,7 +7966,7 @@
           },
           "path": "pi/ch06.md",
           "title": "第6章 上下文从哪来：系统提示、AGENTS.md、技能描述",
-          "sha256": "0e83ae53da521efc9829f4fbe908e4964352f4d14e98075fd7f470aa59a2b015",
+          "sha256": "c286e3e8c17522c4ce9789c3995258972f3c1b097bbbb0f7bbd4627e10fb91b5",
           "headings": [
             {
               "level": 2,
@@ -8024,7 +8024,7 @@
           },
           "path": "pi/ch07.md",
           "title": "第7章 压缩、分支摘要与\"忘事\"",
-          "sha256": "482666296449112311ed4bb22d4590c542d2e4a9c072bce1727fd7b9c7f512c0",
+          "sha256": "76d279781adac5087b6544124c8b2eb8a7b5d8a3607069ee820c567fdd832c78",
           "headings": [
             {
               "level": 2,
@@ -8082,7 +8082,7 @@
           },
           "path": "pi/ch08.md",
           "title": "第8章 把结果带走：导出、print、JSON、RPC",
-          "sha256": "a2b0b1bf3b2bf33fdba8705bacf8ec6006a29c3b47a22ff1be28c93fd38f4dfb",
+          "sha256": "a2409d718aeacd04289ddeff50f07590a8915c59226b0c1d78581601c2227dbd",
           "headings": [
             {
               "level": 2,
@@ -8145,7 +8145,7 @@
           },
           "path": "pi/ch09.md",
           "title": "第9章 一次 turn 的生命周期",
-          "sha256": "a94614a6093a65a4efec3bce865dbb40e795022d8ab11552a3621219cffda981",
+          "sha256": "c78b6dcdb434094d136adf0484900e8c9afaf8feb7f4fb6730f140b4fdc3f5b9",
           "headings": [
             {
               "level": 2,
@@ -8208,7 +8208,7 @@
           },
           "path": "pi/ch10.md",
           "title": "第10章 模型层：统一接口与流式事件",
-          "sha256": "5b285f9c622a9e8332312a10bda0985f0cdf4a591cc12df86297ea1bdf6967e2",
+          "sha256": "adc186aca90c3be36f58f2e7978516d88e391a927923acec711e4ed292d58858",
           "headings": [
             {
               "level": 2,
@@ -8266,7 +8266,7 @@
           },
           "path": "pi/ch11.md",
           "title": "第11章 工具层：内置、开关与自定义",
-          "sha256": "4f057cab1f73d9133e206b6296630cc606cbae8a0b457107f820a959e857aa68",
+          "sha256": "328158609134705205cae4779edbc31b33b0d1d5182bf652336e1f9520df4414",
           "headings": [
             {
               "level": 2,
@@ -8324,7 +8324,7 @@
           },
           "path": "pi/ch12.md",
           "title": "第12章 会话格式与恢复",
-          "sha256": "3431df76e66f0e417cc2f47b47be4e7677b74c5edcee3a1b5a3ce7ccf37b7607",
+          "sha256": "bb9af97d46834c48ed928fb41dc64a9e3756d29df41fb6aea73924ff539b2850",
           "headings": [
             {
               "level": 2,
@@ -8392,7 +8392,7 @@
           },
           "path": "pi/ch13.md",
           "title": "第13章 TUI：差分渲染、事件与主题",
-          "sha256": "a1b37c1e94580adb2156659943976271bb22f45bac885d966461a2025f3fb4ee",
+          "sha256": "edba5c2972f8523418d4698d69d0de38e1aa409a2638656473df6434762c659e",
           "headings": [
             {
               "level": 2,
@@ -8455,7 +8455,7 @@
           },
           "path": "pi/ch14.md",
           "title": "第14章 扩展基础：加载、生命周期与事件",
-          "sha256": "65970cd70c65bf2ff34b2b3b8da98ac0ed8b3eaebc4a1dcdbea1da0ab6e422e2",
+          "sha256": "0f52cc435632d164b2fc1f14333acf6335108d1f061e1aa37667ec1a68d994e1",
           "headings": [
             {
               "level": 2,
@@ -8528,7 +8528,7 @@
           },
           "path": "pi/ch15.md",
           "title": "第15章 扩展实战：工具、命令、快捷键与 UI",
-          "sha256": "7bd6ce5a04479e7e8889aa5c45e88db1faed7be2b66274dd027206249c1c16be",
+          "sha256": "9c4d623f5bfa40e06b1585a2c2fa22f5654449c02b96a9e0623b7943626d527f",
           "headings": [
             {
               "level": 2,
@@ -8606,7 +8606,7 @@
           },
           "path": "pi/ch16.md",
           "title": "第16章 技能：按需加载的指令包",
-          "sha256": "77759b46918ddc3bf71542f7fd9c08841ff7e333d9cf5a2701dbeefbc99e9d90",
+          "sha256": "5f314393fcee12709df8aa3233762b8f9c0d67ee4510940d9d10fa05075c56d0",
           "headings": [
             {
               "level": 2,
@@ -8659,7 +8659,7 @@
           },
           "path": "pi/ch17.md",
           "title": "第17章 提示模板与主题",
-          "sha256": "871468579c587c14bdd7d00a248e2eb09797cd7fecd95b18291ff3b853e69b65",
+          "sha256": "87c1cd7308a63bf19a2a3eff3a55fc80fc08246a675c12e011ae1e6f9084ad5b",
           "headings": [
             {
               "level": 2,
@@ -8712,7 +8712,7 @@
           },
           "path": "pi/ch18.md",
           "title": "第18章 Pi 包：打包、安装与 pi-purge 实战",
-          "sha256": "8db59959a12c445345745c7ff2c6701108e994580629565ffe5e3b19069121c9",
+          "sha256": "7f902b00378aef3241090091c1a4d2e4b36ee7a2b6cda32becb5fff955fa32dd",
           "headings": [
             {
               "level": 2,
@@ -8825,7 +8825,7 @@
           },
           "path": "pi/ch19.md",
           "title": "第19章 SDK 与 RPC：把 Pi 嵌进程序",
-          "sha256": "b6926feaed502b59865b1141843f08cea3ca5616f293e89e61c5afe61289faac",
+          "sha256": "4e8715bb4f3b14d0bd2985b8535e8bef1fa81e401201b20344aa05f5f056a027",
           "headings": [
             {
               "level": 2,
@@ -8878,7 +8878,7 @@
           },
           "path": "pi/ch20.md",
           "title": "第20章 第一次真实交付：从需求到 diff",
-          "sha256": "2da57aed0160ebaf26a75022102fedff00125abc638598a3a5e83f9e8bd88a2c",
+          "sha256": "dba53f8208d31e25136c89711543273fd7d52afa7978d61234f4f32c99456ad2",
           "headings": [
             {
               "level": 2,
@@ -8936,7 +8936,7 @@
           },
           "path": "pi/ch21.md",
           "title": "第21章 无头自动化：print / JSON / RPC 进 CI",
-          "sha256": "645f1c3fd2502b7476aab150a8c7eb64b0093b989c3a4ad3bb2255fff0edd0bd",
+          "sha256": "fa69181b38eb594f189cd866843276d38e6aa0e944dce53c45cf7cc1d68fc3d6",
           "headings": [
             {
               "level": 2,
@@ -8999,7 +8999,7 @@
           },
           "path": "pi/ch22.md",
           "title": "第22章 不可信仓库：信任、沙箱与凭据边界",
-          "sha256": "d73a32b7b4a0112bcb7bc6796e81444ac419209208189fc0fd20c1dee59c20b0",
+          "sha256": "6423bfe4951900eecb992f0abb21af8117290287156fb150d063bfe23d955597",
           "headings": [
             {
               "level": 2,
@@ -9067,7 +9067,7 @@
           },
           "path": "pi/ch23.md",
           "title": "第23章 排错与诊断",
-          "sha256": "8d90fb7d5904d4df7365583373a8f93bf6b14964659318d3b7228156af39cc08",
+          "sha256": "102dfeb66dd3fa7f1d8d6feb9131a7d60e5c29ec610458a7a2320e898e8c93e2",
           "headings": [
             {
               "level": 2,
@@ -9125,7 +9125,7 @@
           },
           "path": "pi/ch24.md",
           "title": "第24章 源码地图：12 个包怎么分工",
-          "sha256": "4539f18aae773d806c56c651e4b340b5ad5cb493d186edff35fc93ad89bf6fcb",
+          "sha256": "ecf186c48e16e87d7ae441ca0d98b8544d464fa3921be82e01b17bd5824a35f6",
           "headings": [
             {
               "level": 2,
@@ -9183,7 +9183,7 @@
           },
           "path": "pi/ch25.md",
           "title": "第25章 三册对照：同构点与不能借用的数字",
-          "sha256": "8fd24ceb09b2c36d2332545dbf9221d0a143ea01faa6fb3e22b7dbb94197aaac",
+          "sha256": "733407fd629ee73ae3e9959deb32ca3856d57c6e0710e749fa21d33fb610dd38",
           "headings": [
             {
               "level": 2,
@@ -9260,7 +9260,7 @@
           "kind": "appendices",
           "path": "pi/appendix-A.md",
           "title": "附录 A 命令行参数速查",
-          "sha256": "61a939537041791dc2709ded1bcf0ea8aeb9afb4d269e3a9a8aca5793bf552cc",
+          "sha256": "52426b2c0e07cd89e8ac51100f8928fc1634515300af4c53a9d5847ced437a2b",
           "headings": [
             {
               "level": 2,
@@ -9305,7 +9305,7 @@
           "kind": "appendices",
           "path": "pi/appendix-B.md",
           "title": "附录 B 斜杠命令与键位速查",
-          "sha256": "c6d4714f744ee807367bb2cad55f1344334ac5f3306d4aece5478268de4dbda2",
+          "sha256": "1ef240aa1ace411ab1838f4a4696f9a8017bdbc62a3fc24a26c22b138d2dad72",
           "headings": [
             {
               "level": 2,
@@ -9340,7 +9340,7 @@
           "kind": "appendices",
           "path": "pi/appendix-C.md",
           "title": "附录 C 配置项与环境变量",
-          "sha256": "79f83633e630ef6569687c02a11c5c5c0e55d82ff4e31921e2711b8f278ba01f",
+          "sha256": "61c313ebe130144737b958ba5c1e119e3244e90b05cd805ed46fbbd6f8c60d57",
           "headings": [
             {
               "level": 2,
@@ -9380,7 +9380,7 @@
           "kind": "appendices",
           "path": "pi/appendix-D.md",
           "title": "附录 D 术语表",
-          "sha256": "4572bc0b20dc9908de96b670ecfc73eeb553dea0a16524e138d68914e80adcf4",
+          "sha256": "dda41d590031e23b180e39b444c31abcecb630d30c2fb7d30ba2d0a912841794",
           "headings": [],
           "production_status": "planned"
         },
@@ -9389,7 +9389,7 @@
           "kind": "appendices",
           "path": "pi/appendix-E.md",
           "title": "附录 E 版本追踪",
-          "sha256": "d5dbb7b970063df53d802b626818b65635bb19230d419d4973e840e0395a9da5",
+          "sha256": "6d0fa525865c47f02eb1e5d65f2b13ced37906e4371015888ac5f20d01a30d8d",
           "headings": [
             {
               "level": 2,
@@ -9460,7 +9460,7 @@
           },
           "path": "opencode/ch01.md",
           "title": "第 1 章：安装与第一项任务",
-          "sha256": "62d3be8feaecd5b87ee4df1fb4daf481ead8dd672d0f14802dd6765fc426f79f",
+          "sha256": "20b9df7f6d6c7bd9eda209da161ccae71a943aa78a62025ca4e7e74dd4055500",
           "headings": [
             {
               "level": 2,
@@ -9541,7 +9541,7 @@
           },
           "path": "opencode/ch02.md",
           "title": "第 2 章：从终端到服务端",
-          "sha256": "5be48607c9731f5f2d903f77ea4b9ef45d17346184dc70a5049460eedce94104",
+          "sha256": "6e80a9e1202d447f6a21079cb1ac1afc59a30ce99b0b50ab472f848c18d913f3",
           "headings": [
             {
               "level": 2,
@@ -9622,7 +9622,7 @@
           },
           "path": "opencode/ch03.md",
           "title": "第 3 章：配置与项目身份",
-          "sha256": "528ace4a2fc8d4f26126adf3ee63492b1334e5f69d171dba69696215620b7392",
+          "sha256": "2dd70584f8c04512fd4856612c0de74f1a0961cf1d2be8f97b3d9bb4315fc986",
           "headings": [
             {
               "level": 2,
@@ -9703,7 +9703,7 @@
           },
           "path": "opencode/ch04.md",
           "title": "第 4 章：会话、消息与持久化",
-          "sha256": "bccc0e5a31049995f8f9e2284f6629bbbc861904bb2e1351c53597ad5a64edba",
+          "sha256": "e6b38b946b5d9ec63d4b59033fcf3ac0ef9806041b5e59facee1d2e608a9b8c2",
           "headings": [
             {
               "level": 2,
@@ -9784,7 +9784,7 @@
           },
           "path": "opencode/ch05.md",
           "title": "第 5 章：模型接口与流式响应",
-          "sha256": "f6e8f07501834c42d9d599bdad0ca273b5b772d4ce41d1f29e06d6a2ced2344f",
+          "sha256": "a32fa70ad2a08a83ebdca30d91b2cae70dfc1a24e18718bc7534b992f11f3bd5",
           "headings": [
             {
               "level": 2,
@@ -9870,7 +9870,7 @@
           },
           "path": "opencode/ch06.md",
           "title": "第 6 章：工具注册与执行管线",
-          "sha256": "8acee38fb81ed1c802bc6a39ac8e91c3be283030610556f22025cdec411cd589",
+          "sha256": "31f9f6996dce958467f28f5004fe2e264d604a00a198533a4c2a76f46c2d22e8",
           "headings": [
             {
               "level": 2,
@@ -9951,7 +9951,7 @@
           },
           "path": "opencode/ch07.md",
           "title": "第 7 章：权限与审批",
-          "sha256": "6f53d60eb8b62cfb176ef078d0d25ea622805a212bc6a3d368804ac80d55e55e",
+          "sha256": "ee418cdee0756159bd717e715a8baface6828e56b05ca36ace8046569ba5c3cd",
           "headings": [
             {
               "level": 2,
@@ -10037,7 +10037,7 @@
           },
           "path": "opencode/ch08.md",
           "title": "第 8 章：插件 Hook——从返回对象到实际调用",
-          "sha256": "53363c5d9354cb3600783f79e70c6bb813614555b9739c5b4fe38a3bc0b15785",
+          "sha256": "8b1aeaeceaf33c6c84d5bfcea8b5a02900fda3da3ea799a2623a9273dd00a684",
           "headings": [
             {
               "level": 2,
@@ -10133,7 +10133,7 @@
           },
           "path": "opencode/ch09.md",
           "title": "第 9 章：插件加载、状态与 V1/V2",
-          "sha256": "49bde2ffda07233983bdb311261274007794d2ff0ca4473e49f0fb9f56d0d4ae",
+          "sha256": "9d535813783f8c01e33359dee5d6cd565b140ae73ee840c3277406b7335a9e79",
           "headings": [
             {
               "level": 2,
@@ -10239,7 +10239,7 @@
           },
           "path": "opencode/ch10.md",
           "title": "第 10 章：MCP 与外部工具",
-          "sha256": "2525a7ff86d34f45d0ca008c25a81dd3a82f8813f88e0e646c50fcef312771ac",
+          "sha256": "47e1cbe164077a6a8c191b4f20699858489a673542fc8b977db8934d9ae2e333",
           "headings": [
             {
               "level": 2,
@@ -10315,7 +10315,7 @@
           },
           "path": "opencode/ch11.md",
           "title": "第 11 章：LSP、搜索与代码上下文",
-          "sha256": "44d5e9955d01ef769661cf5d5325d6ada2e363ff42ed5034e984ed549a6aeef7",
+          "sha256": "093641399cd8d1fb7a299319a62cc7ad01d9470030c189ae56f8aa9763b01123",
           "headings": [
             {
               "level": 2,
@@ -10391,7 +10391,7 @@
           },
           "path": "opencode/ch12.md",
           "title": "第 12 章：Agent 配置与任务委派",
-          "sha256": "c7eba5c29edefd1371d1ba5d70799aeb3bcd5a5085f31eb6f174af5b0c4bdd21",
+          "sha256": "46e7ba19649689bb3f96e03149b923dab1212a3199368448dbb0647b783a27f7",
           "headings": [
             {
               "level": 2,
@@ -10467,7 +10467,7 @@
           },
           "path": "opencode/ch13.md",
           "title": "第 13 章：工作树、快照和撤销",
-          "sha256": "965eecacbf34f5a57c052dd8566b1f1dfe676d6d44ed1d672cfc8d74ce74a37a",
+          "sha256": "6b2854574ba1fb875eda2be5e4c9a2615e27ab3e69a991a7a2e11c0775753559",
           "headings": [
             {
               "level": 2,
@@ -10624,7 +10624,7 @@
           },
           "path": "opencode/ch15.md",
           "title": "第 15 章：调试与可观察性",
-          "sha256": "4e81a6e269ab15fda7a07d65cb2541b3983a0a3ed3c603665dfd983ae8915cc4",
+          "sha256": "1f6ac25b4f533277d72e56fbce1eefa15034270cbe5fc757e38ef4f586aea61e",
           "headings": [
             {
               "level": 2,
@@ -10690,7 +10690,7 @@
           },
           "path": "opencode/ch16.md",
           "title": "第 16 章：插件发布与兼容升级",
-          "sha256": "0e1095312ebc7c7f11a33e56be757b38542ab4b1411a6660e9d25a39cf0b6be6",
+          "sha256": "a6cc39dbbd751971286fbedaf2fb534406b317ee270999ee6c55302eb303d376",
           "headings": [
             {
               "level": 2,
@@ -10761,7 +10761,7 @@
           },
           "path": "opencode/ch17.md",
           "title": "第 17 章：把一次修复做成可审阅的结果",
-          "sha256": "f827376bff2e0cadf552c9f1dc1113c24c855483298a4f7c07f6c3f84c732a18",
+          "sha256": "4bb4f240a44f340aec0365a2fde0bc9ea740dfb228ec5313f87bf0125efb4495",
           "headings": [
             {
               "level": 2,
@@ -10832,7 +10832,7 @@
           },
           "path": "opencode/ch18.md",
           "title": "第 18 章：版本迁移与架构比较",
-          "sha256": "1a7c5f352b491b7f53d9f154dd71598cc224b2fcdc1f44a11b9a26849498f2e6",
+          "sha256": "b6fb442dc40b55b72ef15ed1868f82d6d0a20a4b1ada28d23dcedc7bcae73caf",
           "headings": [
             {
               "level": 2,
@@ -10879,7 +10879,7 @@
           "kind": "front",
           "path": "opencode/00-前言.md",
           "title": "前言",
-          "sha256": "2cdd32d9426361c2a9a4f2ad3d2ea11cf735dde66ecc3edf617807429582816a",
+          "sha256": "e54ee65fad38e9c0055dd9c1c3bbbd92a959c560ea6c5c46b98c73cd537e821b",
           "headings": [
             {
               "level": 2,
@@ -10904,7 +10904,7 @@
           "kind": "appendices",
           "path": "opencode/appendix-a.md",
           "title": "附录 A：固定版本与源码导航",
-          "sha256": "a1481d2bef9fce0c0c405500e59f0f9dca9ffcbee7a808646316f608e73f1a17",
+          "sha256": "587cd87287d29d9dd21fbdddb50f9200ea7a2bf0f4c52e4f86ade61c6f949e68",
           "headings": [
             {
               "level": 2,
@@ -10929,7 +10929,7 @@
           "kind": "appendices",
           "path": "opencode/appendix-b.md",
           "title": "附录 B：配置与命令速查",
-          "sha256": "6f0da12921ae33c20878c7777fd8314487d7b9ed33ee4cc5dba7ae3dba1436e5",
+          "sha256": "d030b440f0b8a3b2535f591f9b8a8efaa62c8d493166097ae94c375495a5ea29",
           "headings": [
             {
               "level": 2,
@@ -10964,7 +10964,7 @@
           "kind": "appendices",
           "path": "opencode/appendix-c.md",
           "title": "附录 C：实验复现与证据范围",
-          "sha256": "55dbdd6c6e8f347ec14acb779ff6f8b370551b0b62248b09318cabf01d059d6f",
+          "sha256": "76b1c5ec3e309de106274e85b7337bc6518ad183c22ebf0c56b1db8d6c695bb5",
           "headings": [
             {
               "level": 2,
@@ -10994,7 +10994,7 @@
           "kind": "appendices",
           "path": "opencode/appendix-d.md",
           "title": "附录 D：术语、来源与跨册对照",
-          "sha256": "6f4ccbeee4041e6441f0283f982392f8b2fe2a0f46e3e079ebfa9c841e1fcb76",
+          "sha256": "12eaa97adcb28db4eeece86aa4bbedcfe6ac00e4139a5fef77cd64e21fe010a8",
           "headings": [
             {
               "level": 2,
@@ -11050,7 +11050,7 @@
           },
           "path": "deepseek/ch01.md",
           "title": "第 1 章：项目入口与第一次运行",
-          "sha256": "642ee6a8bcb461195d184cbb0f1aa30c0b845078840d7c0eea142a4b562894f7",
+          "sha256": "ad64ba24a24500848fecb4ef37aaa1bfcd487310d32342cb3cf440952bc4263c",
           "headings": [
             {
               "level": 2,
@@ -11121,7 +11121,7 @@
           },
           "path": "deepseek/ch02.md",
           "title": "第 2 章：Cordis 上下文与服务注入",
-          "sha256": "728e1dc12b32d23bf256b4f915752135a2f26104f26428decc93430dcad35786",
+          "sha256": "76006d7881738cf1b524f847207519844118eaeab6ed380566136d335198b3fd",
           "headings": [
             {
               "level": 2,
@@ -11207,7 +11207,7 @@
           },
           "path": "deepseek/ch03.md",
           "title": "第 3 章：插件注册、卸载与资源清理",
-          "sha256": "a12f4d1a37a60dcde70f6d1ca406026486cd744da128c07d8b5c705e45957eba",
+          "sha256": "de7ec5f95c6dd4248ea9ad9d3d4c5f08ab5c0c164efa321e1fe3281050b3d03b",
           "headings": [
             {
               "level": 2,
@@ -11298,7 +11298,7 @@
           },
           "path": "deepseek/ch04.md",
           "title": "第 4 章：配置变更与故障隔离",
-          "sha256": "286b97cf5eca6a37a181bdb5119c138cf584da0e355834de88077ffec13eef1b",
+          "sha256": "6323fb8c85212508e3e293b9f420cbac065b138a6ef53a1ce89e792b1081b849",
           "headings": [
             {
               "level": 2,
@@ -11369,7 +11369,7 @@
           },
           "path": "deepseek/ch05.md",
           "title": "第 5 章：Agent 契约与具体循环",
-          "sha256": "36e54313e800e05226522c134e79d152a476f07551e3040504965fea1140a676",
+          "sha256": "9013d8966670adc24771ace4868ac7db5bd503e203f5c7b80762f9a330137c0a",
           "headings": [
             {
               "level": 2,
@@ -11455,7 +11455,7 @@
           },
           "path": "deepseek/ch06.md",
           "title": "第 6 章：Turn、Step 与输入队列",
-          "sha256": "dc8051e79b875df474c752105a511a3b8279ac4302b98fca40aa79e96635045b",
+          "sha256": "30f1faded1e277e8d4ab1045c62ea101a6064aaf267177338a4fef316dba8e9a",
           "headings": [
             {
               "level": 2,
@@ -11541,7 +11541,7 @@
           },
           "path": "deepseek/ch07.md",
           "title": "第 7 章：Session 事件日志",
-          "sha256": "9f83c0b750028114f8b5ab84c2840337a7c26f837bedb840ad0bdb426baa479b",
+          "sha256": "84eb39cd0909db1b397cf3ae159e9f72ae96c00a765f211c1ea71e5df013914f",
           "headings": [
             {
               "level": 2,
@@ -11637,7 +11637,7 @@
           },
           "path": "deepseek/ch08.md",
           "title": "第 8 章：System Prompt 组装",
-          "sha256": "f374e733f50d1c1d868dfc530b6a63b16156c3217ddafc13505f9e8e1ded9658",
+          "sha256": "a6204fac5dc99232d1c31a37f44e0701b158a3423eb9df634a86dfa3442df28f",
           "headings": [
             {
               "level": 2,
@@ -11713,7 +11713,7 @@
           },
           "path": "deepseek/ch09.md",
           "title": "第 9 章：模型适配器与流式协议",
-          "sha256": "8186c14c2d13e48303483144eae833566090d5936563b57a042e1586c2540279",
+          "sha256": "91aca89a0fa5bd170252231ccc7e9acd8ea9f0632d77889d6c5db1173c3302c7",
           "headings": [
             {
               "level": 2,
@@ -11789,7 +11789,7 @@
           },
           "path": "deepseek/ch10.md",
           "title": "第 10 章：工具注册与执行管线",
-          "sha256": "93085903bba5d383283ae26860b12a7e4d6dfb9342229a9c34e21abdd1e5aa1e",
+          "sha256": "60ac294db69073269d88cdc0d28b15ba7d1b87c7d102547a20ada462ddcd0d34",
           "headings": [
             {
               "level": 2,
@@ -11890,7 +11890,7 @@
           },
           "path": "deepseek/ch11.md",
           "title": "第 11 章：插件事件与 next",
-          "sha256": "1550856dbdb840a931b476be2dfb6ce65f9625b6187031c7ec4033bd8b248835",
+          "sha256": "3596382681f28c3a90746fc5e95074a26d6082a6b8d0f778720a885ebac46f1d",
           "headings": [
             {
               "level": 2,
@@ -11986,7 +11986,7 @@
           },
           "path": "deepseek/ch12.md",
           "title": "第 12 章：作用域与并发",
-          "sha256": "1398bffefe45abd98a7333d5b7a4d4bcd6068e316b1e679741eb7d953f806925",
+          "sha256": "1c74afd30b29ddbfb83ceb58c30cc91d58c20e06de4d1c584811922a50f70d25",
           "headings": [
             {
               "level": 2,
@@ -12082,7 +12082,7 @@
           },
           "path": "deepseek/ch13.md",
           "title": "第 13 章：上下文恢复与缓存",
-          "sha256": "ac42ac95bbead1e42bfe096d6ad034f8a3a50af7d08c4fcdd0c3e3e5ed9c166a",
+          "sha256": "e0f767e5e2c156fb5ae60dd03d4cfc5599eb180cc3adc004499a46d944db1678",
           "headings": [
             {
               "level": 2,
@@ -12158,7 +12158,7 @@
           },
           "path": "deepseek/ch14.md",
           "title": "第 14 章：Web 界面和远程消费者",
-          "sha256": "55ba7abba633faecaa31cfd632d4b5cd086ca0ad2e28a295ac166e00f27e8ea7",
+          "sha256": "82abe800691e84a5d56b2373e426750a3232c4196752636d14e92e3956eb957b",
           "headings": [
             {
               "level": 2,
@@ -12234,7 +12234,7 @@
           },
           "path": "deepseek/ch15.md",
           "title": "第 15 章：安全、权限与执行环境",
-          "sha256": "bede1ea85b2ff772ca73a777a22318c44fe4fce74c99205f431449f7f721e726",
+          "sha256": "80e042114a4581b004a24461b94cff4ec6e2e4d147af61c93c8ea8263e29207f",
           "headings": [
             {
               "level": 2,
@@ -12310,7 +12310,7 @@
           },
           "path": "deepseek/ch16.md",
           "title": "第 16 章：发布一个插件包",
-          "sha256": "9291744a25e2f10dcaf6b0df479f7c7cf23a3b54d40f0edaa2f01554de0d2673",
+          "sha256": "2cb931592f507e00295e4f12ccd421534bceb3c74853ee8d27f2043343c75d7d",
           "headings": [
             {
               "level": 2,
@@ -12396,7 +12396,7 @@
           },
           "path": "deepseek/ch17.md",
           "title": "第 17 章：组装自己的 Harness",
-          "sha256": "35b699054b3a68b696e71582b9e812b774081eca41b3c163a75bb18e365f0e7b",
+          "sha256": "0f818873518bb61572a7a61dad520aa85465628e5c320cb96d6f2d7210959576",
           "headings": [
             {
               "level": 2,
@@ -12487,7 +12487,7 @@
           },
           "path": "deepseek/ch18.md",
           "title": "第 18 章：升级与架构比较",
-          "sha256": "7a8809bf05eb85f74ef09f77ca46c611593ff2c31433abf1acabd694359c598e",
+          "sha256": "5ce36c2b611ea407d029191e410c25e809c7020578977274ab51645981073e83",
           "headings": [
             {
               "level": 2,
@@ -12544,7 +12544,7 @@
           "kind": "front",
           "path": "deepseek/00-前言.md",
           "title": "前言",
-          "sha256": "01dbf7615a9a832865ba8098bcc8379fda1400c70698eab3328e053445d7eb8e",
+          "sha256": "3a7e1a829ca6c7bee2cc397fbfcadca162f53a77b37b4e8cf0616b09780bdf12",
           "headings": [
             {
               "level": 2,
@@ -12574,7 +12574,7 @@
           "kind": "appendices",
           "path": "deepseek/appendix-a.md",
           "title": "附录 A：固定版本与源码导航",
-          "sha256": "0c1ba53a2fcce5aeb3732bed6dfd68ecb8d36d5d4002e8707fe565c97b4068cf",
+          "sha256": "7d34d6f8a824c553a3fbdb5d72ba0a5f532184972663b1414c5793d350a5a63c",
           "headings": [
             {
               "level": 2,
@@ -12604,7 +12604,7 @@
           "kind": "appendices",
           "path": "deepseek/appendix-b.md",
           "title": "附录 B：配置与命令速查",
-          "sha256": "d4bc96eff3e441c73c09618d66a5eb8caed79b5cb0bf8af347445bf2f55be239",
+          "sha256": "9a1c3e681f43450b425784f4020d8f0b6ff7d656be943a51162c888cb28fb908",
           "headings": [
             {
               "level": 2,
@@ -12634,7 +12634,7 @@
           "kind": "appendices",
           "path": "deepseek/appendix-c.md",
           "title": "附录 C：实验复现与未验证项",
-          "sha256": "a465dcc3498f64d5f93d7e0cecdc4b503070139a148716077bb38aebdfcc4c4d",
+          "sha256": "f2d092078dd94f6c9a7a9cc9a1330fb5ce08b7c0e7ecef0519959ef02df716f6",
           "headings": [
             {
               "level": 2,
@@ -12674,7 +12674,7 @@
           "kind": "appendices",
           "path": "deepseek/appendix-d.md",
           "title": "附录 D：术语、来源和跨册对照",
-          "sha256": "786d4e549e9bf63e9c27db29717e93a317074328bff24d301a4e7b041799584c",
+          "sha256": "de5db85502da3a8d2616dee30160c89697d8b18d6c024b9232b100ddb428d7f3",
           "headings": [
             {
               "level": 2,
@@ -12741,7 +12741,7 @@
           },
           "path": "hermes/ch01.md",
           "title": "第 1 章：安装与隔离配置",
-          "sha256": "c897cc7c5d8f7676b6598d1b34b8887757733240dc8112dc5e8249c0a243dd41",
+          "sha256": "41f979315c4816433d7b43454a21cb42b9196ab137a90607f45eb4d16d271de8",
           "headings": [
             {
               "level": 2,
@@ -12813,7 +12813,7 @@
           },
           "path": "hermes/ch02.md",
           "title": "第 2 章：Agent 循环与工具集",
-          "sha256": "3ca823e3f2b589e4cd23b006e730b45a4fa8751dfa347ca63b767e3a1ddc0cf3",
+          "sha256": "a48cbb27f436c43f09a9978c2750d6767cc1f6937a3c3341b8ba689b08244158",
           "headings": [
             {
               "level": 2,
@@ -12881,7 +12881,7 @@
           },
           "path": "hermes/ch03.md",
           "title": "第 3 章：会话状态与恢复",
-          "sha256": "3867d108fbc3e51c2fc169d86d7dd8a8f08fbbb9aac56079371971de33d4e2a9",
+          "sha256": "6357ea8720fb2ed7ffd9df5457cf48f9b351fcdf27e0ba757c51368d5a529f9a",
           "headings": [
             {
               "level": 2,
@@ -12969,7 +12969,7 @@
           },
           "path": "hermes/ch04.md",
           "title": "第 4 章：Memory 的存储、预算与冻结快照",
-          "sha256": "a7c3eb8815b54f689c5b286051bfb8763b8d011c0db2d9604a83890706120d0d",
+          "sha256": "bc545b8db833a8f61b862d25b22a4a8eb017f34ebbdfa8a52e62174f5d0763e8",
           "headings": [
             {
               "level": 2,
@@ -13071,7 +13071,7 @@
           },
           "path": "hermes/ch05.md",
           "title": "第 5 章：Skills 的组织与按需加载",
-          "sha256": "3c5fa2ac4feadee7ff1dfca2db56e4d4e6180e27b19975ffd7cc571988711866",
+          "sha256": "707a2118a1e5be01b10b4108ad4556978eb831a9433aeb7db9f0b3fb04068c7f",
           "headings": [
             {
               "level": 2,
@@ -13147,7 +13147,7 @@
           },
           "path": "hermes/ch06.md",
           "title": "第 6 章：从任务经验到技能修订",
-          "sha256": "5b7cb4704bc718ec002a492221d2f34b0b5cf0b12f52995debef22061a8f5f5c",
+          "sha256": "f44e539497843c31e99da8eb228dd13a191630a91c3cfa72b4c2b859fd0f1908",
           "headings": [
             {
               "level": 2,
@@ -13224,7 +13224,7 @@
           },
           "path": "hermes/ch07.md",
           "title": "第 7 章：历史检索与知识召回",
-          "sha256": "574fb43d05f2d9f6f647e8a8dd50ad07f2200bfb37c4105fe07e08aac40eb43f",
+          "sha256": "b73a86e8398d77e8fc9809e991de498c97c07917b89fe59f2f729ef594f1cc79",
           "headings": [
             {
               "level": 2,
@@ -13296,7 +13296,7 @@
           },
           "path": "hermes/ch08.md",
           "title": "第 8 章：知识冲突、过期与遗忘",
-          "sha256": "04a50660ffbaa23c56c4febd75abf554a94db7567034b91f3141b6be1de8864b",
+          "sha256": "cebe1b0f2f67b93b1cebf49bda21d4c2dcb6a82c014161cffd3eae3d01a0b09b",
           "headings": [
             {
               "level": 2,
@@ -13375,7 +13375,7 @@
           },
           "path": "hermes/ch09.md",
           "title": "第 9 章：工具与插件扩展",
-          "sha256": "a049b0b37ac2264197d5f64d638b89c6b4189b9de9e92d66aa72a469188bafe6",
+          "sha256": "a236bca5bc3634277707a07785e236469518daad6b1e314ce040be9eabf47395",
           "headings": [
             {
               "level": 2,
@@ -13471,7 +13471,7 @@
           },
           "path": "hermes/ch10.md",
           "title": "第 10 章：MCP 与外部服务",
-          "sha256": "47b68c27fd782f37aab293092dc35229baef917ab28626a0ebcf250436bf30c4",
+          "sha256": "4358875eabd6e83a6d857e2dd5a80b5e824e30b9df4edc2ebb176521be9500fc",
           "headings": [
             {
               "level": 2,
@@ -13543,7 +13543,7 @@
           },
           "path": "hermes/ch11.md",
           "title": "第 11 章：Cron 与持续任务",
-          "sha256": "fb7111737bdef34257aa709a8697d0e71d4194fe88540d87341c2b3c1e05973e",
+          "sha256": "e41680d9b5061c1a469baed5ff908d1d85429db231dda896dae6fdf96831fd03",
           "headings": [
             {
               "level": 2,
@@ -13629,7 +13629,7 @@
           },
           "path": "hermes/ch12.md",
           "title": "第 12 章：Gateway 与多平台会话",
-          "sha256": "fb025ff6454bb7c80311a0c505be502064ae1fae170ff35a804ee6a785b0627e",
+          "sha256": "005a3393c2dd64340d1af9b4e2131082676eceedea1bb2734d841f96bf3b1925",
           "headings": [
             {
               "level": 2,
@@ -13705,7 +13705,7 @@
           },
           "path": "hermes/ch13.md",
           "title": "第 13 章：终端后端与隔离",
-          "sha256": "6b5cc9199f225f89c451d9c78ba4ebfba4d6bec9cbfba14804bde101b2c5a42f",
+          "sha256": "4230cc7d6b27701861d9f0d2496e102a7b68a9267421e6eeccc11a59ffcea139",
           "headings": [
             {
               "level": 2,
@@ -13776,7 +13776,7 @@
           },
           "path": "hermes/ch14.md",
           "title": "第 14 章：任务委派与并行",
-          "sha256": "ac3668031441e9881d27ac862c9e62f2aab3a228b668abc2bedea8befb4f2e38",
+          "sha256": "955dbcd247319a0a145c02869b0fe30d64c42b8b0a2c7273c863dd741d126bba",
           "headings": [
             {
               "level": 2,
@@ -13858,7 +13858,7 @@
           },
           "path": "hermes/ch15.md",
           "title": "第 15 章：迁移、备份和隐私",
-          "sha256": "e58712c84983817f735a8e238e6ab2fa3d67e2820e924c22d51bb21c44611e9e",
+          "sha256": "02cf62fd50c2d5753bcc6c10627e860e9909d7b2f6039d1a6129cb9d2e51049f",
           "headings": [
             {
               "level": 2,
@@ -13935,7 +13935,7 @@
           },
           "path": "hermes/ch16.md",
           "title": "第 16 章：观察与调试",
-          "sha256": "fe4478163508754a3c73e24334c44f9f2c364160bab6524010608b50080dc79c",
+          "sha256": "b279ea7332f818f210bc32c45e50ee108d810c39efd109209648e9af59b6dc22",
           "headings": [
             {
               "level": 2,
@@ -14014,7 +14014,7 @@
           },
           "path": "hermes/ch17.md",
           "title": "第 17 章：长期项目实战",
-          "sha256": "8ba654844a4a54be0e69f975cb5c97aea71322c2f501af9f45f12950ff2b1b47",
+          "sha256": "5dd5806893429787a26d0e161a470da61bde92ddd9906529b61c93d419cbc6f8",
           "headings": [
             {
               "level": 2,
@@ -14096,7 +14096,7 @@
           },
           "path": "hermes/ch18.md",
           "title": "第 18 章：自我改进的证据边界",
-          "sha256": "6767cd64a408bc99d4f4e6c555a8424fb0ef45ab79d3dcefe762d87dbfe1aaf5",
+          "sha256": "67c4113b418f52eea22f6ac1cf3a066e2a59ab18f582d6860838583004aaabce",
           "headings": [
             {
               "level": 2,
@@ -14188,7 +14188,7 @@
           "kind": "appendices",
           "path": "hermes/appendix-a.md",
           "title": "附录 A：固定版本与源码导航",
-          "sha256": "f872648887308ed390b455ab898d35a165028326f4395f1027832f6224decb6d",
+          "sha256": "b1eb4f268d141b42d65437d09b20e06bfc942b9ed03e8b7244cf5e69ad7fbc7c",
           "headings": [
             {
               "level": 2,
@@ -14213,7 +14213,7 @@
           "kind": "appendices",
           "path": "hermes/appendix-b.md",
           "title": "附录 B：配置与命令速查",
-          "sha256": "a11aa57605737d1885e2b0e282230095a8b948e90107bffe408a9cab660913de",
+          "sha256": "ae4daf5900c9c8ca35dc219899c5bb40191ebaf53b3e164623a2bd75a53b23c4",
           "headings": [
             {
               "level": 2,
@@ -14243,7 +14243,7 @@
           "kind": "appendices",
           "path": "hermes/appendix-c.md",
           "title": "附录 C：实验复现与验证范围",
-          "sha256": "a4cf86d3138e81a0be5d71903bfeb1f7534e159adbcd082b94f9c900ab317981",
+          "sha256": "9f876b02f970919fc9829b55d281b0e9d3b811242de78542224ba8ca85cd2ecb",
           "headings": [
             {
               "level": 2,
@@ -14283,7 +14283,7 @@
           "kind": "appendices",
           "path": "hermes/appendix-d.md",
           "title": "附录 D：术语、来源与跨册对照",
-          "sha256": "0bb1591909547fcb200414fa3a8c7145ffaf27fa9c5280dc5ad52bc13bbf0bf0",
+          "sha256": "712c76666a0049494827a8b76bf7ab083a546e44758d16a95600b924d1144e44",
           "headings": [
             {
               "level": 2,
@@ -14340,7 +14340,7 @@
           },
           "path": "codex/ch01.md",
           "title": "第 1 章：安装之后，先确认正在运行谁",
-          "sha256": "4efed3cd5187e6a45a08a4192a04d7f5995fa0db85625fa463554bea59937527",
+          "sha256": "62c28aab7bde174c8274b08670ceb8b297cece168ebf679791447565eafe233e",
           "headings": [
             {
               "level": 3,
@@ -14421,7 +14421,7 @@
           },
           "path": "codex/ch02.md",
           "title": "第 2 章：沿一次任务读 Rust Workspace",
-          "sha256": "cde7e1864651110c44076cb3f0fd74476752c7106e3be2e150185e221ad67621",
+          "sha256": "8a6620ea7e6fdb20af81358b95b233e08a97ceca1be6a67fcaddbdafaa8e2bba",
           "headings": [
             {
               "level": 2,
@@ -14497,7 +14497,7 @@
           },
           "path": "codex/ch03.md",
           "title": "第 3 章：配置、项目指令与信任范围",
-          "sha256": "d24a373cb15d500b4289b7794f6c7e2651e527ce17aa3a218af3e35f3da8358e",
+          "sha256": "d51e1f022c3f12d2ff9a38df2d577560a0748faa30b4be4209b8d8ddc75ad593",
           "headings": [
             {
               "level": 2,
@@ -14573,7 +14573,7 @@
           },
           "path": "codex/ch04.md",
           "title": "第 4 章：会话恢复不会替你恢复文件",
-          "sha256": "0b113f3dc3baafaaabdf3b21a5bde7c162ba1ad7d157051c6cb93182dbd78550",
+          "sha256": "19605ccc71a5115370a83fe0c8de64f1e87f52efffef5176e7b7ba2211ea9ae5",
           "headings": [
             {
               "level": 2,
@@ -14654,7 +14654,7 @@
           },
           "path": "codex/ch05.md",
           "title": "第 5 章：模型请求与流式事件",
-          "sha256": "33850de81cf2ffc472a954fbc1c2b786a6ff09d38588b89c6ede75df90bbf3a9",
+          "sha256": "e1979d1eff06ada05b9ea1e08bb269c3a59b5a6144b06538511209d8680a73a4",
           "headings": [
             {
               "level": 2,
@@ -14730,7 +14730,7 @@
           },
           "path": "codex/ch06.md",
           "title": "第 6 章：工具调用怎样成为本机操作",
-          "sha256": "4f38c6a0da16414248d036f28aaf3360741d7c8bca71f6dc6f5b98d275a341e9",
+          "sha256": "2502a6c5ee27ba685885ef9d8fcb02ed27f07a59b7d105f3edf063b0d8eeb01e",
           "headings": [
             {
               "level": 2,
@@ -14811,7 +14811,7 @@
           },
           "path": "codex/ch07.md",
           "title": "第 7 章：审批决定谁来作出下一步判断",
-          "sha256": "5e2ae896835cdf5440325968c1e4db85dd482af30d7c3bf511c5d71653efe279",
+          "sha256": "bace85b4c6e7d1a7fbcf0a75014dc4e233333bad478187739c255ab4415ca06b",
           "headings": [
             {
               "level": 2,
@@ -14887,7 +14887,7 @@
           },
           "path": "codex/ch08.md",
           "title": "第 8 章：沙箱限制的是执行能力",
-          "sha256": "206ed10497947340cbf2b08ebd4b3dace1bb1805843a64b109d95923fafe53e0",
+          "sha256": "a23420a3280ef291ce11c93ca79e0ba7c8a1762f8c1cd00ab13dcf3c081eea02",
           "headings": [
             {
               "level": 2,
@@ -14978,7 +14978,7 @@
           },
           "path": "codex/ch09.md",
           "title": "第 9 章：跨平台不是换一个终端窗口",
-          "sha256": "dddee3f86dab80b154104095d3df54b714d93913714c10040c2241a79b91d94b",
+          "sha256": "5f3a297ef31b8a6062c2bab71eb8330d85320499a8859ee6022e279284b0b1dc",
           "headings": [
             {
               "level": 2,
@@ -15054,7 +15054,7 @@
           },
           "path": "codex/ch10.md",
           "title": "第 10 章：命令规则要用真实参数检验",
-          "sha256": "f76bd834bf1295c526550ae72e1f649e4960525e26da52bd1f2490715d97a843",
+          "sha256": "fc131233d556faa612264f9252f8508065ffd787486c6420096eed18f27a126f",
           "headings": [
             {
               "level": 2,
@@ -15140,7 +15140,7 @@
           },
           "path": "codex/ch11.md",
           "title": "第 11 章：补丁、Git 与可审阅的修改",
-          "sha256": "308a5fb94c15d8bdd61b98912583a7bf6204cc80a0489aefad13af79345733a4",
+          "sha256": "b1597d31a52448a22b500901e650f58329c917b9e2fb646f83f8c5b73d329980",
           "headings": [
             {
               "level": 2,
@@ -15231,7 +15231,7 @@
           },
           "path": "codex/ch12.md",
           "title": "第 12 章：Skills、Hooks 与插件如何配合",
-          "sha256": "0295c320bc8ff95ffa5ce05f3ec9a2ce2fa0ac50be70390a694f7d97649ebdec",
+          "sha256": "eec6a3c63327c1fa9eef011f102a5b3f307ce474c5d17a39f9f53d629b3aac0b",
           "headings": [
             {
               "level": 2,
@@ -15357,7 +15357,7 @@
           },
           "path": "codex/ch13.md",
           "title": "第 13 章：MCP 把工具接进来，也把另一套边界接进来",
-          "sha256": "d069d5ad746bc8637e59193d54d9c75484b96caf9fd0ba39d50e05395661aa7f",
+          "sha256": "4f133209fe7750bfeba5e34f40f2151d856dd6993aa6b73dc393b04cca9d7016",
           "headings": [
             {
               "level": 2,
@@ -15438,7 +15438,7 @@
           },
           "path": "codex/ch14.md",
           "title": "第 14 章：把 exec 放进脚本，完成条件要自己写清楚",
-          "sha256": "c94278f550d7c1074a3b363a96a8775e472d9c41e7eaa21631a4a0750c7f2468",
+          "sha256": "76bf36557cef77fd816ec700c4c8bae732b8c991bd0eb5e671268cd4d4ecaf39",
           "headings": [
             {
               "level": 2,
@@ -15524,7 +15524,7 @@
           },
           "path": "codex/ch15.md",
           "title": "第 15 章：App Server 客户端要理解状态",
-          "sha256": "0ebee59e3b87ccba85bb3a8a3c909f16ebd889ef302be7d99b1676cf2e763752",
+          "sha256": "2699f75e6963b576b6e4a5e729d1dd6bffc3d1d508b116ec403c636d19fb4c49",
           "headings": [
             {
               "level": 2,
@@ -15620,7 +15620,7 @@
           },
           "path": "codex/ch16.md",
           "title": "第 16 章：并行任务先隔离工作树",
-          "sha256": "4b45c20647496a2cbbec4f94b2fa3dbc2d94219299cd5ca9a5d244feafed5bbd",
+          "sha256": "f0db06416b613f8b4febda9f0b424fb56907eb4677c0505c5a1cf42e6cede5ff",
           "headings": [
             {
               "level": 2,
@@ -15701,7 +15701,7 @@
           },
           "path": "codex/ch17.md",
           "title": "第 17 章：从失败现场恢复任务",
-          "sha256": "39c8071d4c7235dc3a1c07217ca3af8d297e0bf6bb3b7f4358cc63a071a14355",
+          "sha256": "842da6bfb03026affc3397d04996ee1ccd1e79fc2a33ceda25b3fc111ec29483",
           "headings": [
             {
               "level": 2,
@@ -15792,7 +15792,7 @@
           },
           "path": "codex/ch18.md",
           "title": "第 18 章：把一次修复做成可交付工作",
-          "sha256": "89d2d2cf409a04c25575f612d63f9e09930b1e627f555c6010b00c35e4a6fe53",
+          "sha256": "2497c0ca6eb3a663053d3a948fcd553ccd203ae48c7d352ce5a1dc36ee313f3f",
           "headings": [
             {
               "level": 2,
@@ -15894,7 +15894,7 @@
           "kind": "appendices",
           "path": "codex/appendix-a.md",
           "title": "附录 A：固定版本与源码导航",
-          "sha256": "084231978359da0a0d62c617f3822c852443508ea97b6b007dafb812462d49a7",
+          "sha256": "5f5220043da27b9dd486f31b97b55e7ebd9cce86c2254f08673ca5aa54961815",
           "headings": [
             {
               "level": 2,
@@ -15929,7 +15929,7 @@
           "kind": "appendices",
           "path": "codex/appendix-b.md",
           "title": "附录 B：命令与配置速查",
-          "sha256": "982c2831aaed221ac053ec682266326ffd906b306e53dda7ba80f6fc0fe5e715",
+          "sha256": "f7d07459d3c5bb8ffc5cae4272ae674b429dec715627ed8ef4c21bedbb669430",
           "headings": [
             {
               "level": 2,
@@ -15969,7 +15969,7 @@
           "kind": "appendices",
           "path": "codex/appendix-c.md",
           "title": "附录 C：实验复现与证据边界",
-          "sha256": "18a79dedef4be5f9515090d82664eaf7f34236d48d58bebecccacd0a89eb35de",
+          "sha256": "52ce863ac6b60554eb67143ee30501b30816730056b849292153254eb12164db",
           "headings": [
             {
               "level": 2,
@@ -16019,7 +16019,7 @@
           "kind": "appendices",
           "path": "codex/appendix-d.md",
           "title": "附录 D：术语与跨册对照",
-          "sha256": "d4c42731bb39aad481a4fd37dfcae926cff1cc750db5b5885afa2f1e0acb26ff",
+          "sha256": "a41baa96bb19bcafef7772cdd8a026ccdabac7df811dd1b57f200f173196a836",
           "headings": [
             {
               "level": 2,
@@ -16066,7 +16066,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch01.md",
           "title": "第 1 章：确认程序，然后复现第一处错误",
-          "sha256": "532ba815897d0ffaa765f6165e1359fb86154d1787d981d32437b292fa910c2a",
+          "sha256": "9f8aaae556bca036dc426c9fdc61b267608f789e360f09259f85739e56800b03",
           "headings": [
             {
               "level": 2,
@@ -16103,7 +16103,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch02.md",
           "title": "第 2 章：一条请求经过哪些层",
-          "sha256": "33022eddea1cd8f4a2b1bcbc7b08e885a601f466990c0d7551523effa01b5671",
+          "sha256": "b1fe4f419f90df4d861026fc96985c1eaf8635cc3cd8c017d4f9dd6536bb21df",
           "headings": [
             {
               "level": 2,
@@ -16150,7 +16150,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch03.md",
           "title": "第 3 章：配置、模型别名与实验数据目录",
-          "sha256": "45229437bd29d4f221e6af98854f9614645cbffa7d858cd335edec6632a538cf",
+          "sha256": "395a46b6e086ee7e3284775b24df64ed779b04b0c2401be32fb38c3ca420a8da",
           "headings": [
             {
               "level": 2,
@@ -16187,7 +16187,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch04.md",
           "title": "第 4 章：准备工作区，把业务规则放对地方",
-          "sha256": "30e24d9b306040a6e36de92e84014791374eca12348161b46c6942273421e305",
+          "sha256": "0a5437256379483d512b0b6ad36acbb73a90a13e62f53e4af86baf340f7e9a95",
           "headings": [
             {
               "level": 2,
@@ -16224,7 +16224,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch05.md",
           "title": "第 5 章：工具结果怎样进入下一步推理",
-          "sha256": "3d9ebf59fa2108bbd45952c339c769453ea3cca51e2b6c9be45fec7a20a73a6b",
+          "sha256": "201fc11d0b219983f4a2f3cd65730c118068f91a2b698dfd25772d36ec9de771",
           "headings": [
             {
               "level": 2,
@@ -16261,7 +16261,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch06.md",
           "title": "第 6 章：工具集合、审批模式与 Plan",
-          "sha256": "cfcd6b8d44621cd65537c75b5af5cbe4c0a83d91580a243a69620b0ca961079a",
+          "sha256": "e92c03ea9440eb57dfceb3de8d1ccaa32cc34b1de90eeef73d247f9f24682f03",
           "headings": [
             {
               "level": 2,
@@ -16298,7 +16298,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch07.md",
           "title": "第 7 章：恢复、分叉和导出会话",
-          "sha256": "afd46b71b26ab75939145349d35a738e83d16bfd67e788b4c12f5f8900fb565b",
+          "sha256": "66c6c47615bfc36109030250f73998436c87d065c72a9da33bf5cdf889a4371b",
           "headings": [
             {
               "level": 2,
@@ -16340,7 +16340,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch08.md",
           "title": "第 8 章：长任务里的上下文与压缩",
-          "sha256": "7f4215c4a9d58f97f493c72485e8e94200ccee1644a427d586556d04ba8ec1f4",
+          "sha256": "64335e9df908a04f79683fb485ed5c0bbace2af8620a1e05097bd533cee1c5ba",
           "headings": [
             {
               "level": 2,
@@ -16377,7 +16377,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch09.md",
           "title": "第 9 章：把审查步骤写成 Skill",
-          "sha256": "e49c90fb7e44bd1d724b44ffdf2f2b24d0c1877a309d3182a3f39229d4cbc3dc",
+          "sha256": "3b447ff6007ac7ba877dd53058e4e25facd8acf68aa3b225458ee345ce775974",
           "headings": [
             {
               "level": 2,
@@ -16419,7 +16419,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch10.md",
           "title": "第 10 章：定义一个只读审查 Agent",
-          "sha256": "4a7ffb0ca31275b77cfba6209fcb77faca5b98ecc00e90b8406a189567197baa",
+          "sha256": "d27ee1d744ded0e3c6ea2d45f9264c94c4b34040e728894be23e56b73b3a47a1",
           "headings": [
             {
               "level": 2,
@@ -16461,7 +16461,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch11.md",
           "title": "第 11 章：把技能、角色和命令装成插件",
-          "sha256": "2de6e4dc573c44f55ae7b17c849f5cfccfebbf79fe51e1f79889019b937b612b",
+          "sha256": "db51825515568a82043c951d50d9485862ff4df29c924b564d410f5a55dcae55",
           "headings": [
             {
               "level": 2,
@@ -16508,7 +16508,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch12.md",
           "title": "第 12 章：Hook 的输入、拒绝与失败放行",
-          "sha256": "e23e0698c39c6d4714ed3ce61bf6a40b68781927e7cc74ddb4dfde750798c5f4",
+          "sha256": "d0594853c6dcc820c56431f86da9deaded14b655594975d621e02667dafa8e18",
           "headings": [
             {
               "level": 2,
@@ -16550,7 +16550,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch13.md",
           "title": "第 13 章：用 MCP 查询业务规则",
-          "sha256": "8820c582276d94477ce1b2fd00261fc0a39c899ba73015a1af5a09343143f509",
+          "sha256": "f870cb13412bcfcc570a6013af6badd3d63a32084c67dd7b4e93223a56fcf624",
           "headings": [
             {
               "level": 2,
@@ -16597,7 +16597,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch14.md",
           "title": "第 14 章：通过 ACP 与客户端握手",
-          "sha256": "61f180dc0c7d5754d4e4bed6b3aadc3e0093803e3c94800f62cb6e302800046c",
+          "sha256": "37f0ac889e6db8a5f8479c438c5fbf2b27f971742fc6e67f3ff3220d213dbb47",
           "headings": [
             {
               "level": 2,
@@ -16639,7 +16639,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch15.md",
           "title": "第 15 章：让子 Agent 接到完整任务",
-          "sha256": "c55e0ab6309e213edb528a202d41f103ae9c900b20b628dc6caed2e1f5d06e2a",
+          "sha256": "f8c33934328dcc218e64c6f3203b19238f1cfc69839115e6ab2ee46f9591fbb6",
           "headings": [
             {
               "level": 2,
@@ -16681,7 +16681,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch16.md",
           "title": "第 16 章：在脚本中读取 JSONL 输出",
-          "sha256": "9c68922716cfd6e09b43c452719fc3c9f6363d44eeeab0e1221495b287d399c8",
+          "sha256": "0ad00d0e1480464626beecff19f83fd830f30fe613e8fd1c5217ccc65f216278",
           "headings": [
             {
               "level": 2,
@@ -16718,7 +16718,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch17.md",
           "title": "第 17 章：中断之后，先判断停在哪里",
-          "sha256": "d78f4f0be2c89edd799e9c6ccdafa713a820cb08e658cdd7bda0b3d773bb4570",
+          "sha256": "f67efc64e5753fa1e3adb8e011ae9a1be799b4862c2fbc51cb0fab23b71ff5bb",
           "headings": [
             {
               "level": 2,
@@ -16760,7 +16760,7 @@
           "source_learning_guide": {},
           "path": "kimi/ch18.md",
           "title": "第 18 章：交付澄明库存审查助手",
-          "sha256": "dda424561521bac814b26b7eba83bfffaaf75790205026ffc4d0e4779d6aa94f",
+          "sha256": "5eaa79163be4a7735575593d3df336f080a14208251e8c1a9adde0cd3afe90c4",
           "headings": [
             {
               "level": 2,
@@ -16964,7 +16964,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch01.md",
           "title": "第 1 章：从“帮我处理一下”到一份明确交付",
-          "sha256": "e75a6d70e66bd3f843bd1ef4deea54d6a1f25583d3b55d066bbba2a4824305f1",
+          "sha256": "e870443f780b406293027851ff6e00ef0dcadf2ca044f726d4467abbd974a459",
           "headings": [
             {
               "level": 2,
@@ -17016,7 +17016,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch02.md",
           "title": "第 2 章：缺了什么信息，先问哪一个问题",
-          "sha256": "70862e529fbadcf065c4dbc5dde09649849e4b170366f31eb6735792ed9a92fe",
+          "sha256": "fa65ffac699f7b1c23065e2b8a22a442c8eca2fa014e72baef81fa288b58af07",
           "headings": [
             {
               "level": 2,
@@ -17053,7 +17053,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch03.md",
           "title": "第 3 章：让结果便于阅读，也便于检查",
-          "sha256": "70eb37e57e93719b595681a65963ffedf1433b9c2beba20cea7f40524aa969b8",
+          "sha256": "666cc8f961b58664d78f3ab6e682dfd8830a89814f1243c52571d42a0193eb22",
           "headings": [
             {
               "level": 2,
@@ -17095,7 +17095,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch04.md",
           "title": "第 4 章：用示例说明规则，避免示例带偏任务",
-          "sha256": "59d8db70be41e44ecce8b2d6c349255c15d2464f7a54b2c770f73e4118bce768",
+          "sha256": "157db9bf52028a39de1a93bf0309bb300a129f0c1c3e23b556c8af82b7717e15",
           "headings": [
             {
               "level": 2,
@@ -17137,7 +17137,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch05.md",
           "title": "第 5 章：指令、原文和参考答案各放在哪里",
-          "sha256": "db14007b19b22f214a4286270915ce5d5f1efe67e13e25f7527f4f8d812f7e0a",
+          "sha256": "21b665c1404693e9749fe0ae78826ff053f329ee44814359434422e45693b5d6",
           "headings": [
             {
               "level": 2,
@@ -17179,7 +17179,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch06.md",
           "title": "第 6 章：多轮修改怎样保留原来的要求",
-          "sha256": "469fe1cd9cb8530768660baa4a35e9a03a11781307b40f5d5608dea87d04e632",
+          "sha256": "41cc62cc08c59c8fb79df6652304e4c19b49ed02e204c3a72a8764a7223acfe0",
           "headings": [
             {
               "level": 2,
@@ -17268,7 +17268,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch08.md",
           "title": "第 8 章：把长任务交给下一次会话",
-          "sha256": "17e9434996df20f3e7bea344d9261ef499fd254584fdd006048990e6b732f7e2",
+          "sha256": "643d4b621dc6a698eec8112268c534397538d0231b78471f53e0dfcd0e25f62e",
           "headings": [
             {
               "level": 2,
@@ -17310,7 +17310,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch09.md",
           "title": "第 9 章：需要哪一步中间结果，怎样核对",
-          "sha256": "80560921eead8d8136bd7e5cbb568bcf508f2f8b021eb15f5b7965b9a5083b2b",
+          "sha256": "70a1d041f45fb584a9d2e50ee8f8a552b94f55949771796bc4657538a9b56612",
           "headings": [
             {
               "level": 2,
@@ -17352,7 +17352,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch10.md",
           "title": "第 10 章：从“建议执行”到真实工具回执",
-          "sha256": "1dc91d07c708089d0c1c6477363312c1fd6d0582588c931101ca793384231d96",
+          "sha256": "6f61f79c4a048a2ad0b8153cee89c3745da1c5de957f31ff6e4d958d521101aa",
           "headings": [
             {
               "level": 2,
@@ -17394,7 +17394,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch11.md",
           "title": "第 11 章：审查与修复怎样分开交代",
-          "sha256": "77f7b1c964da50f27600a40396353a786d99a6e70256ad94da25236b1821ad4a",
+          "sha256": "bf995ccf140d253ba41f7baa69f0f3284cfb3a671272fe67b47d5b6635a9e142",
           "headings": [
             {
               "level": 2,
@@ -17436,7 +17436,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch12.md",
           "title": "第 12 章：把有效做法保存成项目规则与 Skill",
-          "sha256": "fb61cf21619588d5fcadd333a7f2b6a25b86e9874110986028321815980a040e",
+          "sha256": "04324f2392ce4063614dd8b06e62dad64520b5c6122d385ac07aaa9eb2f83a7c",
           "headings": [
             {
               "level": 2,
@@ -17478,7 +17478,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch13.md",
           "title": "第 13 章：多个 Agent 如何分工、合并和接手",
-          "sha256": "19dac28ca2827d6b2b609bb28d744c7642fc5aac792f7acd6247e668a9270e3b",
+          "sha256": "33dfa05c8445c5428f25bee7687d86f347849fb39b14004856fd685cb2d8430f",
           "headings": [
             {
               "level": 2,
@@ -17515,7 +17515,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch14.md",
           "title": "第 14 章：外部材料夹带指令时怎样处理",
-          "sha256": "f4f68d1645c1bc4aa53ca2892041065c0c75109762c6f62ecbb41a7dc87d5217",
+          "sha256": "a335404324b5b117d31647ed2e3f30978b13e3e0abf969f67ac0ee6a73b14560",
           "headings": [
             {
               "level": 2,
@@ -17552,7 +17552,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch15.md",
           "title": "第 15 章：先定怎样评，再改一句提示",
-          "sha256": "c2e143fa23b172356aa1c5599cd672c7f5ef6ac543fbf3fa801fea986d116609",
+          "sha256": "544707307408297622bb98d49236ed2b118677fab673b058da9ea27c50acd6e7",
           "headings": [
             {
               "level": 2,
@@ -17599,7 +17599,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch16.md",
           "title": "第 16 章：提示变好了，结果一定更好吗",
-          "sha256": "b0760afec1f7cba8e0368d6604185a314d2b52cf2f2b1ccb080527cd05ad3c6e",
+          "sha256": "ef70a027b4e12ca32b1d051e97c03fc391b79957969d377f3b781991ebac36a8",
           "headings": [
             {
               "level": 2,
@@ -17651,7 +17651,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch17.md",
           "title": "第 17 章：换模型或换工具后，哪些需要重做",
-          "sha256": "f19d1c33edbf97daaf98fc254152552902117f6a0348448c4b5127eef6e40942",
+          "sha256": "f1d398c4365aeeaabc33724bc88cca7b6e4261fc51171b6d7799c0930ee8e276",
           "headings": [
             {
               "level": 2,
@@ -17693,7 +17693,7 @@
           "source_learning_guide": {},
           "path": "prompt/ch18.md",
           "title": "第 18 章：交付一套别人能够接着用的任务方法",
-          "sha256": "e004d133dba25ce6e136cbab7f21c6db72e7650f120d91316d2a09e4601b8b8c",
+          "sha256": "09d0133763c3d88c011d585792e018a63aaf57812298b8e164aef9f7980956da",
           "headings": [
             {
               "level": 2,
@@ -17882,7 +17882,7 @@
           "source_learning_guide": {},
           "path": "vibe/ch01.md",
           "title": "第 1 章：Vibe coding 是什么，不是什么",
-          "sha256": "a2667da2ee908309d9ed54440b25e999e30577034cfaec6c9069fae12951115a",
+          "sha256": "2b70e82aaf934b21f2ea9e35becaa35d3948e8d01368e4657baa589e0bab50f6",
           "headings": [
             {
               "level": 2,
@@ -17976,7 +17976,7 @@
           "source_learning_guide": {},
           "path": "vibe/ch03.md",
           "title": "第 3 章：先给例子，再让模型写",
-          "sha256": "c2ac6a38bde553ccd6f1a4d31638b54da613434ad152a9f42be7e841fa480d92",
+          "sha256": "d158cd029011b2d93b910e68a253188ebab96bc16be271b11e7c1b723d42528c",
           "headings": [
             {
               "level": 2,
@@ -18070,7 +18070,7 @@
           "source_learning_guide": {},
           "path": "vibe/ch05.md",
           "title": "第 5 章：十分钟一圈",
-          "sha256": "4fe874415dcfaac9a703b6cb034d225fd056421a06d09fac11fd1a550d87e90c",
+          "sha256": "322c9de81738372a2a3c5e1e31f03ace814f092a37023a6d5379c98c8a481e78",
           "headings": [
             {
               "level": 2,
@@ -18112,7 +18112,7 @@
           "source_learning_guide": {},
           "path": "vibe/ch06.md",
           "title": "第 6 章：把报错变成证据",
-          "sha256": "e850fa9d6138e6f7ce95b4f07c2dae12d60291117ecf50edf965f0c4ec87fad3",
+          "sha256": "ce58628500284b9ad020b797384db42b1097ba4e2ba7085c8cc2f5d899062c19",
           "headings": [
             {
               "level": 2,
@@ -18206,7 +18206,7 @@
           "source_learning_guide": {},
           "path": "vibe/ch08.md",
           "title": "第 8 章：什么时候必须停下来读代码",
-          "sha256": "bb0b28c1d658d6392f735b456a16ea950f031ecd91af648cb44ca3a4835afa87",
+          "sha256": "9a035736fbda32d3c951339bb190fe2df88ee2620eeed2fe2fc7932dc5f0df30",
           "headings": [
             {
               "level": 2,
@@ -18258,7 +18258,7 @@
           "source_learning_guide": {},
           "path": "vibe/ch09.md",
           "title": "第 9 章：验收、回滚与发布前检查",
-          "sha256": "79e030b0372799e5accec8583a8b7690af7625027f2fbcff2eaf54b181cc8583",
+          "sha256": "9bd957f12784b61604bc57143bba4c39b7b1995ca4e59ae077576c7d99b02bd2",
           "headings": [
             {
               "level": 2,
@@ -18424,7 +18424,7 @@
           "source_learning_guide": {},
           "path": "vibe/ch12.md",
           "title": "第 12 章：交给下一个人",
-          "sha256": "3bef2dd097b38e9880e6cf61f6f809b426458d745f412744926a0b65bb196273",
+          "sha256": "1e25698aac33bbe8c2f895a19109f466486d5eaf69155aae86bed4503b418df6",
           "headings": [
             {
               "level": 2,
@@ -18657,7 +18657,7 @@
           },
           "path": "t3code/ch01.md",
           "title": "第 1 章：T3 Code 不是另一个 harness",
-          "sha256": "cc2cfbab2372b3b9257e21407f69a8203350a5eead6a9c0aac215b7df2cce7fc",
+          "sha256": "acc74fcad171f4443f17c0afd4ad07c5ca62fef05670100fd34e765c7f7e5a18",
           "headings": [
             {
               "level": 2,
@@ -18875,7 +18875,7 @@
           },
           "path": "t3code/ch04.md",
           "title": "第 4 章：线程：一个任务的容器",
-          "sha256": "22071dacdfea52fb99bfee9d25760b7bd62a0f2bd1ec0183f9221e895e6b8b8e",
+          "sha256": "c3769574f6081bcd1c15929737bf095d111999748a7497ebf0708e29ea74769b",
           "headings": [
             {
               "level": 2,
@@ -19017,7 +19017,7 @@
           },
           "path": "t3code/ch06.md",
           "title": "第 6 章：权限四档：谁决定「可以动手」",
-          "sha256": "1dd14cec61f7be1b6ef4db8575a0503828444aa307c4a18f1e26f8393f5d3a15",
+          "sha256": "ac63d3d467eaa2a3a12e935d120568f00b1a79a223668c561d0be15c9d5328e0",
           "headings": [
             {
               "level": 2,
@@ -19088,7 +19088,7 @@
           },
           "path": "t3code/ch07.md",
           "title": "第 7 章：工作树、检查点与回滚",
-          "sha256": "28d9593a3c43f083f5fd6ab55a568bde70703684338384b47a7c44fdb276f43b",
+          "sha256": "87038dac7315591c936c83d4e8ee85ffa3922804788b5c7127b5d28dbaee6bdc",
           "headings": [
             {
               "level": 2,
@@ -19159,7 +19159,7 @@
           },
           "path": "t3code/ch08.md",
           "title": "第 8 章：从 diff 到一键 PR",
-          "sha256": "d200fa450edc4522dd63f57cc68adf7adb262b86e812deadd488bdf935c23675",
+          "sha256": "38ea503586d3624190ac5f32b748934b3075973bd6e1ddf38e570a3b2d40dbdc",
           "headings": [
             {
               "level": 2,
@@ -19230,7 +19230,7 @@
           },
           "path": "t3code/ch09.md",
           "title": "第 9 章：终端、快照与工作痕迹",
-          "sha256": "eac19252f2a95f6f5409e9f245e433dadcbd7199b7c500018d0a2b3ae7981077",
+          "sha256": "a26be23ac813d165c1ff6a72e09594763272c405d0cdfda240a7926cfefba1d6",
           "headings": [
             {
               "level": 2,
@@ -19301,7 +19301,7 @@
           },
           "path": "t3code/ch10.md",
           "title": "第 10 章：项目、多仓库与设置边界",
-          "sha256": "5d7803adcfee48d22c4600cab21412d7daceeb927221215ac45090af562adc92",
+          "sha256": "28a12941c21971d8c931ac40d4723fd6c12ecd5ae04e8841d03459bafa082b36",
           "headings": [
             {
               "level": 2,
@@ -19372,7 +19372,7 @@
           },
           "path": "t3code/ch11.md",
           "title": "第 11 章：远程访问：手机、Tailscale 与 T3 Connect",
-          "sha256": "76ddfc51733811c282a73da671c1dc0dd884d5b85b6293b29b8b20da9befda99",
+          "sha256": "7781670d5cb24079db1a3b42ebda8791327f28cab16ba64112771044f94b859f",
           "headings": [
             {
               "level": 2,
@@ -19443,7 +19443,7 @@
           },
           "path": "t3code/ch12.md",
           "title": "第 12 章：关联环境：统一鉴权与作用域",
-          "sha256": "09f7cf9dc94af75d7efbc72a77e927aa93ea0f8a44af34699b29cbf9f35bb4bb",
+          "sha256": "47172b05fdbdb68f20e6c6ed43442574abfcfb2ec63864d86ca3052a6d4b0640",
           "headings": [
             {
               "level": 2,
@@ -19590,7 +19590,7 @@
           },
           "path": "t3code/ch14.md",
           "title": "第 14 章：设备与移动界面",
-          "sha256": "40f9e5ded1ee79afed68de478a306b21dc7d49a5d57d7ae6ee3fb7c9b1172205",
+          "sha256": "7be8c68297da4b082a1cd2813ff76429e9d3fe4a2246fa93800d0d7bc9fefdad",
           "headings": [
             {
               "level": 2,
@@ -19661,7 +19661,7 @@
           },
           "path": "t3code/ch15.md",
           "title": "第 15 章：秘密、隔离与遥测",
-          "sha256": "4c71a227a73765c7828fbc6c9f3ee46c135ad86f8f5049353c85c7e06ae0e310",
+          "sha256": "bc1af5abd5f8babf3d1a9f4347149f8a8e7d73166ff0b21719b00ef1b3bc0e66",
           "headings": [
             {
               "level": 2,
@@ -19732,7 +19732,7 @@
           },
           "path": "t3code/ch16.md",
           "title": "第 16 章：事件溯源：一条 command 的旅程",
-          "sha256": "8400efd7ca3edae20fcbf9b1631323df703a3383833b060eb823b520df659fbc",
+          "sha256": "a343fbee0285b8707d09c010d5e264e613231197c31ff780a27e9402ed23e84b",
           "headings": [
             {
               "level": 2,
@@ -19808,7 +19808,7 @@
           },
           "path": "t3code/ch17.md",
           "title": "第 17 章：性能是被测出来的",
-          "sha256": "ed79332e4f5831420dbafc42581c6c53107607b8731158d851926dbc61cc150c",
+          "sha256": "657e94b6310eaee73b29e28fbb72e5cc33e29f3a1c78d193f5dd122bdb94496b",
           "headings": [
             {
               "level": 2,
@@ -19879,7 +19879,7 @@
           },
           "path": "t3code/ch18.md",
           "title": "第 18 章：更新、后台服务与排障",
-          "sha256": "d212fbce273783baeae584bea9e2b2fd0a4243a8f39bb9171632b80dc097a4bf",
+          "sha256": "b015d9a40fb1184a9c778e02b0f0175803f9726bc60b3d9007db703d1b528c5f",
           "headings": [
             {
               "level": 2,
@@ -19931,7 +19931,7 @@
           "kind": "front",
           "path": "t3code/00-前言.md",
           "title": "前言",
-          "sha256": "c39d7af7f491e8394a6682916ad76dcb07b45dfef9b82379061610fce9e4bbc9",
+          "sha256": "36c98cd7ef1581db269a9985374849c598042604f38527c604370f9351474721",
           "headings": [
             {
               "level": 2,
@@ -19956,7 +19956,7 @@
           "kind": "appendices",
           "path": "t3code/appendix-a.md",
           "title": "附录 A：命令参考",
-          "sha256": "69f27ee938dffce98a40f1256e5f32dc3ba294e442709c5e555baddd95b80497",
+          "sha256": "1a785660fda781fb75b630d702655180835e140ff3c7ac4ef081fec5120dd9b6",
           "headings": [
             {
               "level": 2,
@@ -19986,7 +19986,7 @@
           "kind": "appendices",
           "path": "t3code/appendix-b.md",
           "title": "附录 B：术语表",
-          "sha256": "9eff483cb06d287eed55169727f8d41dcca8d09464b2455c1b02c4183c34b8e6",
+          "sha256": "43d07e344f752b6c642e74cd092dcee54ebc9afd73cc9bd7e1beb5a1313e1a2f",
           "headings": [
             {
               "level": 2,
@@ -20001,7 +20001,7 @@
           "kind": "appendices",
           "path": "t3code/appendix-c.md",
           "title": "附录 C：常见问题",
-          "sha256": "d19ec26a8e86eb0e6050938d84808346603b2580bd94963dd8767e659343b0f3",
+          "sha256": "4f437de7c65464dd5942eba28931a7bb872c5bee70fe052bbb6ee8bbcfa7d879",
           "headings": [
             {
               "level": 2,
@@ -20026,7 +20026,7 @@
           "kind": "appendices",
           "path": "t3code/appendix-d.md",
           "title": "附录 D：来源与版本",
-          "sha256": "3e412ca3a81b95ef5f293d1b854dc08bd34cc172bbe9a3821af0b56119552747",
+          "sha256": "a9b15eefb34ccd2cbb6af8079e8094efafa3da0105c9490af20ac5610bdf8ef3",
           "headings": [
             {
               "level": 2,

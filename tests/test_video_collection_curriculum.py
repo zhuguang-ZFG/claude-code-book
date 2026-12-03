@@ -11,6 +11,18 @@ from video.pipeline import collection_curriculum as curriculum
 
 
 class Curriculum(unittest.TestCase):
+    def test_source_hash_is_independent_of_line_endings(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "chapter.md"
+            line_feed = b"# Title\n## Section\n"
+            hashes = []
+            with patch.object(curriculum, "ROOT", root):
+                for content in (line_feed, line_feed.replace(b"\n", b"\r\n")):
+                    source.write_bytes(content)
+                    hashes.append(curriculum.source_record("chapter.md")["sha256"])
+            self.assertEqual(hashes[0], hashes[1])
+
     def test_fenced_examples_are_not_counted_as_lesson_sections(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -21,7 +33,8 @@ class Curriculum(unittest.TestCase):
             with patch.object(curriculum, "ROOT", root):
                 result = curriculum.source_record("chapter.md")
             self.assertEqual([h["title"] for h in result["headings"]], ["真小节", "下一节"])
-            self.assertEqual(result["sha256"], hashlib.sha256(raw).hexdigest())
+            canonical = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+            self.assertEqual(result["sha256"], hashlib.sha256(canonical).hexdigest())
 
     def test_missing_title_is_an_error(self):
         with tempfile.TemporaryDirectory() as temp:

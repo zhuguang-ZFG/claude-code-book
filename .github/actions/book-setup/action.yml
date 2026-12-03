@@ -17,11 +17,15 @@ runs:
       with:
         python-version: '3.12'
         cache: pip
-        cache-dependency-path: yuyu-book/requirements.txt
+        cache-dependency-path: |
+          yuyu-book/requirements.txt
+          video/pipeline/requirements-test.txt
     - shell: bash
       run: npm ci
     - shell: bash
       run: python -m pip install -r yuyu-book/requirements.txt
+    - shell: bash
+      run: python -m pip install -r video/pipeline/requirements-test.txt
     - uses: actions/cache@v4
       id: browser-cache
       with:
