@@ -1,0 +1,17 @@
+{
+  "id": "vol01-04c",
+  "title": "权限规则没命中，接下来查什么？",
+  "next": "卷一 04D · 确认单上该核对什么",
+  "records": "工作目录 / 规则结果 / 上下文结果 / 运行模式 / 执行回条",
+  "task": "第 6 幕暂停。预览目录的上下文检查允许调用，暂未收到执行回条。先填交接记录，再看退出码非零时应查哪一栏。",
+  "scenes": [
+    {"id": 1, "layout": "opening", "beats": [["这回还是", "command", "同一条 git status"], ["左边是预览目录", "folders", "只换工作目录"], ["把两张记录摆在一起", "outcomes", "收到回条或等待确认"]], "writing": "是哪一步", "takeaway": "先看在哪跑", "hold_seconds": 2},
+    {"id": 2, "layout": "rules", "beats": [["先摊开桌上的规则", "cards", "读两张规则卡"], ["跟 git status 一比", "compare", "和本次命令对照"], ["先把规则那格", "miss", "两张都未命中"]], "writing": "接着拿出", "takeaway": "未命中就接着查", "hold_seconds": 2},
+    {"id": 3, "layout": "preview", "beats": [["先看预览目录", "folder", "预览目录"], ["上下文那格写允许", "allow", "允许，回条待收"], ["等示例工具返回", "receipt", "退出码为 0"]], "writing": "你在接手记录时", "takeaway": "允许后看回条", "hold_seconds": 2},
+    {"id": 4, "layout": "archive", "beats": [["换到归档目录", "folder", "归档目录"], ["归档目录的检查交给下一步", "pending", "上下文未决"], ["到了默认模式", "ask", "等待确认"]], "writing": "此时还没人", "takeaway": "未决交给后面", "hold_seconds": 4},
+    {"id": 5, "layout": "modes", "beats": [["现在归档目录", "fixed", "目录固定为归档"], ["右边换成", "mode", "换成不询问模式"], ["到了处理未决请求", "result", "不询问模式拒绝"]], "writing": "要是有人", "takeaway": "查明在哪步被拦", "hold_seconds": 2},
+    {"id": 6, "layout": "prediction", "beats": [["我们回到预览目录", "folder", "预览目录"], ["上下文这一格", "allow", "上下文允许"], ["右边这次只给你", "pause", "请填执行回条"]], "writing": "你会在交接里", "takeaway": "回条怎么填", "hold_seconds": 9},
+    {"id": 7, "layout": "answer", "beats": [["工具没有返回时", "waiting", "回条待收"], ["等到回条回来", "error", "收到退出码 128"], ["这条命令过了权限检查", "compare", "定位到执行环节"]], "writing": "在这条记录里", "takeaway": "读退出码和提示", "hold_seconds": 3},
+    {"id": 8, "layout": "recap", "beats": [["先核对工具收到的工作目录", "folder", "查工作目录"], ["上下文还没作决定", "mode", "查运行模式"], ["最后翻一翻执行回条", "receipt", "查回条和退出码"]], "writing": "四种对照", "takeaway": "顺着记录查", "hold_seconds": 3}
+  ]
+}

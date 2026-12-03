@@ -1,0 +1,18 @@
+{
+  "id":"vol01-03k",
+  "title":"两张回条先后颠倒，怎么认出各是谁的？",
+  "next":"03L · 一个工具出了错，旁边那一个要停吗？",
+  "records":"调用编号、进度、完成和交付顺序",
+  "task":"片尾有三张回条。拿纸写下已登记的两个号码，试着给三张回条找位置，再看看还有哪份工单缺结果。",
+  "scenes":[
+    {"id":1,"layout":"hook","beats":[["我把两份配置","first","桌上两份配置"],["第一张回条来了","second","先回来一个三"],["先别急着","third","翻一翻纸角"]],"writing":"事情得从","takeaway":"先回来的三，该填哪一格？","hold_seconds":3},
+    {"id":2,"layout":"register","beats":[["把刚发出去","first","两份读取请求"],["两张用的工具","second","同一个工具名"],["你看纸角","third","每次调用带号"]],"writing":"以后拿到回条","takeaway":"两次读取，各有各的号","hold_seconds":3},
+    {"id":3,"layout":"progress","beats":[["工具忙起来了","first","十七号开始找"],["又来一条","second","四十二号也在找"],["咱们让进度","third","两格都在等结果"]],"writing":"你现在知道","takeaway":"知道它在忙，还要等结果","hold_seconds":3},
+    {"id":4,"layout":"match","beats":[["回到开头","first","三回到上传"],["再看下一张","second","五回到网关"],["现在把号码","third","遮住号码试一次"]],"writing":"把号码露出来","takeaway":"按号收件：网关五，上传三","hold_seconds":3},
+    {"id":5,"layout":"order","beats":[["这次咱们换个","first","上传先做完"],["桌上那排夹子","second","按发单顺序交"],["等十七号","third","两张依次递出"]],"writing":"你看，做完的顺序","takeaway":"做完和交付分两行记","hold_seconds":3},
+    {"id":6,"layout":"error","beats":[["来换个小意外","first","上传配置暂缺"],["这回四十二号","second","错误归回上传"],["另一边的十七号","third","网关读到五"]],"writing":"这里两次读取","takeaway":"报错的回条也要带号","hold_seconds":3},
+    {"id":7,"layout":"message","beats":[["来看纸条","first","请求上的编号"],["回条上也","second","把原号抄回来"],["咱们把这两张","third","放进一条消息"]],"writing":"要是哪一份","takeaway":"凑齐两张，再交回模型","hold_seconds":3},
+    {"id":8,"layout":"prediction","beats":[["现在轮到","first","两张已登记工单"],["第一张写","second","三张回条依次到"],["先别看下一幕","third","圈出可以接收的"]],"writing":"我把号码留在","takeaway":"还有谁的回条没到？","hold_seconds":5},
+    {"id":9,"layout":"answer","beats":[["咱们一起对答案","first","九十九号未登记"],["四十二号第一次","second","保留三，记下重复"],["再看看十七号","third","网关仍待回条"]],"writing":"下集咱们","takeaway":"十七号还在等","hold_seconds":3}
+  ]
+}

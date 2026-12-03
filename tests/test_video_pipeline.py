@@ -13,6 +13,23 @@ sys.path.insert(0, str(ROOT / "video"))
 from pipeline import captions, model, quality, timeline, voice
 
 
+class ChatPilotFonts(unittest.TestCase):
+    def test_font_falls_back_to_noto_when_the_windows_font_is_missing(self):
+        from pipeline import chat_pilot
+
+        loaded_font = object()
+        chat_pilot.font.cache_clear()
+        with mock.patch.object(
+                chat_pilot.ImageFont, "truetype",
+                side_effect=[OSError("font unavailable"), loaded_font]) as load_font:
+            result = chat_pilot.font(28)
+        chat_pilot.font.cache_clear()
+        self.assertIs(result, loaded_font)
+        self.assertEqual(load_font.call_count, 2)
+        fallback = load_font.call_args.args[0].replace("\\", "/")
+        self.assertTrue(fallback.endswith("NotoSansCJK-Regular.ttc"))
+
+
 class TrackedVideoInventory(unittest.TestCase):
     def test_only_authored_sources_and_pipeline_code_are_tracked(self):
         result = subprocess.run(["git", "ls-files", "video"], cwd=ROOT,
@@ -24,15 +41,19 @@ class TrackedVideoInventory(unittest.TestCase):
                  ".png", ".jpg", ".jpeg", ".webp"}
         generated_names = ("vo-concat.txt", "short-meta.json", "chunks.json",
                            "vo-manifest", "transcript", "captions-")
+        whiteboard_source = "video/ch02/assets/whiteboard/"
+        lesson_source = "video/series/lessons/"
         problems = []
         for path in tracked:
             suffix = Path(path).suffix.lower()
             name = Path(path).name
             if suffix in media:
-                problems.append(f"media: {path}")
+                if not (path.startswith(whiteboard_source) and suffix == ".png"):
+                    problems.append(f"media: {path}")
             elif suffix in {".srt", ".vtt"}:
                 problems.append(f"captions: {path}")
-            elif suffix == ".py" and not path.startswith("video/pipeline/"):
+            elif (suffix == ".py" and not path.startswith("video/pipeline/")
+                  and not path.startswith(lesson_source)):
                 problems.append(f"legacy script: {path}")
             elif name in generated_names or any(
                     name.startswith(prefix) for prefix in generated_names):
@@ -48,7 +69,7 @@ class TrackedVideoInventory(unittest.TestCase):
                     "video/ch04/assets/sample-short.txt",
                     "video/ch05/assets/sample-short.txt",
                 }
-                if path not in allowed:
+                if path not in allowed and not path.startswith(whiteboard_source):
                     problems.append(f"intermediate: {path}")
         self.assertEqual(problems, [])
 

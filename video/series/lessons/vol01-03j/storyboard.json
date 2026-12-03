@@ -1,0 +1,18 @@
+{
+  "id": "vol01-03j",
+  "title": "模型还没说完，工具什么时候能开工？",
+  "next": "03K · 两张回条先后颠倒，怎么认出各是谁的？",
+  "records": "参数、开始、完成与交付",
+  "task": "先把五把椅子画回来，只把第一份工单改成耗时三秒。写下最先做完的工单、整批收齐时间，再用案例 D 对答案。",
+  "scenes": [
+    {"id":1,"layout":"fragments","beats":[["上集我们","first","网关配置"],["纸条上先来了","second","第一段路径"],["后半截来了","third","参数拼齐"]],"writing":"咱们顺着这张纸条","takeaway":"猜到文件名，还得等工单","hold_seconds":3},
+    {"id":2,"layout":"block","beats":[["先盯住","first","参数看起来齐了"],["再等一下","second","调用块结束"],["屏幕下边","third","模型仍在继续"]],"writing":"咱们用的是","takeaway":"这一块收齐，就能检查","hold_seconds":3},
+    {"id":3,"layout":"gate","beats":[["现在这张单子","first","检查路径格式"],["零点六秒","second","等到许可"],["直到零点八秒","third","轮到空位"]],"writing":"你可以把手指","takeaway":"收全、验过、获准、有位","hold_seconds":3},
+    {"id":4,"layout":"setup","beats":[["咱们换张大纸","first","五个空位"],["第一份在零点四秒","second","五个就绪时刻"],["你来选","third","只换起跑规则"]],"writing":"两边都能","takeaway":"两边都给五个空位","hold_seconds":3},
+    {"id":5,"layout":"first","beats":[["先跟着蓝线走","first","第一份启动"],["到一点四秒","second","第一张回条"],["换成一起出发","third","等到模型说完"]],"writing":"这里问的是","takeaway":"第一张回条早到一点六秒","hold_seconds":3},
+    {"id":6,"layout":"last","beats":[["这回用手挡住","first","只看第五份"],["往后再数一秒","second","两个终点相同"],["要是你等着看","third","分别记录"]],"writing":"记时间的时候","takeaway":"整桌收齐，都在三秒","hold_seconds":3},
+    {"id":7,"layout":"capacity","beats":[["咱们把四把椅子","first","只留一个空位"],["一点四秒","second","第二份开工"],["顺着线数","third","两种策略收齐"]],"writing":"刚才三秒的答案","takeaway":"空位数量也要记下来","hold_seconds":3},
+    {"id":8,"layout":"prediction","beats":[["把五把椅子","first","第一份耗时三秒"],["先猜一猜","second","谁先做完"],["还有个小问题","third","按原顺序收"]],"writing":"这里留几秒","takeaway":"写下你的两个时刻","hold_seconds":5},
+    {"id":9,"layout":"delivery","beats":[["咱们对一下","first","第二份先做完"],["第一份从","second","最后做完的是第一份"],["现在按原顺序交","third","第二张回条等候"]],"writing":"你以后看一条","takeaway":"开工、做完、交到手里","hold_seconds":3}
+  ]
+}

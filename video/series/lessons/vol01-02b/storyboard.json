@@ -1,0 +1,461 @@
+{
+  "id": "vol01-02b",
+  "title": "按了停止，后台就停了吗？",
+  "level": "机制入门",
+  "volume": "卷一 · 御舆",
+  "next": "02C · 材料放不下，回答被截断",
+  "sources": [
+    "第一部分-基础篇/02-对话循环-Agent的心跳.md",
+    "video/series/lessons/vol01-02b/exercise.mjs"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "hook",
+      "objective": "区分界面停止和后台退出",
+      "beats": [
+        [
+          "你点了停止",
+          "stop",
+          "界面暂停接收"
+        ],
+        [
+          "后台是不是也停了",
+          "question",
+          "后台是否退出？"
+        ],
+        [
+          "先弄懂消息",
+          "route",
+          "进度与停止分别查"
+        ]
+      ],
+      "takeaway": "屏幕停了，后台还要查",
+      "writing": "不用一下",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 2,
+      "layout": "pull",
+      "objective": "认识逐条取值与事件",
+      "beats": [
+        [
+          "右边要下一条",
+          "next",
+          "请求下一条"
+        ],
+        [
+          "交出卡片的位置",
+          "yield",
+          "交出第 1 条"
+        ],
+        [
+          "再来取",
+          "again",
+          "再次取值"
+        ],
+        [
+          "叫生成器",
+          "term",
+          "异步生成器"
+        ]
+      ],
+      "takeaway": "取一条，交一条，再继续",
+      "writing": "今天用的是",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 3,
+      "layout": "predict_pull",
+      "objective": "预测直接拉取暂停",
+      "beats": [
+        [
+          "已经拿到第一张卡片",
+          "first",
+          "已取得第 1 条"
+        ],
+        [
+          "你觉得",
+          "question",
+          "第 2 条会自己产生吗？"
+        ],
+        [
+          "没有后台另开",
+          "scope",
+          "只讨论直接拉取链"
+        ]
+      ],
+      "takeaway": "先看清，谁在等谁",
+      "writing": "接下来用计数",
+      "hold_seconds": 5
+    },
+    {
+      "id": 4,
+      "layout": "terminal",
+      "objective": "执行实验并核对计数",
+      "beats": [
+        [
+          "画面上的命令",
+          "command",
+          "node exercise.mjs"
+        ],
+        [
+          "产生零条",
+          "zero",
+          "before = 0"
+        ],
+        [
+          "仍是一条",
+          "one",
+          "paused = 1"
+        ],
+        [
+          "得到三条",
+          "three",
+          "total = 3"
+        ]
+      ],
+      "takeaway": "计数和轨迹，一起看",
+      "writing": "这个小实验验证",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 5,
+      "layout": "code",
+      "objective": "区分next yield终结返回",
+      "beats": [
+        [
+          "next",
+          "next",
+          "取下一个"
+        ],
+        [
+          "yield",
+          "yield",
+          "交出当前事件"
+        ],
+        [
+          "第四次",
+          "terminal",
+          "done: true / complete"
+        ],
+        [
+          "自动遍历写法",
+          "scope",
+          "事件和最终返回分开"
+        ]
+      ],
+      "takeaway": "事件交付，结束另看",
+      "writing": "今天的练习直接",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 6,
+      "layout": "buffer",
+      "objective": "独立缓冲与容量策略",
+      "beats": [
+        [
+          "另开了一份后台工作",
+          "background",
+          "后台独立产出"
+        ],
+        [
+          "留两个位置",
+          "capacity",
+          "容量：2"
+        ],
+        [
+          "第二、第三、第四条",
+          "fill",
+          "2 → 3 → 4"
+        ],
+        [
+          "丢掉最旧的第二条",
+          "drop",
+          "丢 2，留下 3 和 4"
+        ],
+        [
+          "容量限制和丢弃规则",
+          "policy",
+          "教学策略：丢最旧"
+        ]
+      ],
+      "takeaway": "链上等一等，缓冲另外管",
+      "writing": "生成器不会",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 7,
+      "layout": "predict_cancel",
+      "objective": "预测关闭与等待",
+      "beats": [
+        [
+          "库存从五变成三",
+          "reserve",
+          "预留 2 本"
+        ],
+        [
+          "卡在一个等待点",
+          "wait",
+          "等待尚未完成"
+        ],
+        [
+          "关闭方法",
+          "close",
+          "提出关闭请求"
+        ],
+        [
+          "你猜",
+          "question",
+          "会立刻退出并清理吗？"
+        ]
+      ],
+      "takeaway": "关闭请求，能打断等待吗",
+      "writing": "先写下你的预测",
+      "hold_seconds": 5
+    },
+    {
+      "id": 8,
+      "layout": "cancel",
+      "objective": "解释排队关闭",
+      "scenario": "close_only",
+      "beats": [
+        [
+          "进入等待",
+          "wait",
+          "等待未完成"
+        ],
+        [
+          "调用 return",
+          "request",
+          "请求关闭"
+        ],
+        [
+          "底层等待还没退出",
+          "blocked",
+          "放行前：未退出"
+        ],
+        [
+          "手动放行",
+          "release",
+          "演示者打开等待门"
+        ],
+        [
+          "取值先拿到结果",
+          "exit",
+          "当前操作结束"
+        ],
+        [
+          "清理才完成",
+          "cleanup",
+          "关闭与清理完成"
+        ]
+      ],
+      "takeaway": "请求关闭，还要处理等待",
+      "writing": "这个顺序",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 9,
+      "layout": "cancel",
+      "objective": "解释接线与取消处理",
+      "scenario": "signal_wired",
+      "beats": [
+        [
+          "接上取消信号",
+          "wire",
+          "等待监听取消"
+        ],
+        [
+          "发出停止通知",
+          "request",
+          "发出取消"
+        ],
+        [
+          "让等待以取消原因结束",
+          "respond",
+          "等待响应取消"
+        ],
+        [
+          "记录取消",
+          "exit",
+          "操作确认退出"
+        ],
+        [
+          "进入清理路径",
+          "cleanup",
+          "完成本例清理"
+        ],
+        [
+          "刚发出通知的那个时点",
+          "immediate",
+          "回看：通知 ≠ 退出确认"
+        ],
+        [
+          "再查就能看见",
+          "confirmed",
+          "处理通知后：退出与清理完成"
+        ]
+      ],
+      "takeaway": "通知、退出、清理，逐项查",
+      "writing": "通知发出只是",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 10,
+      "layout": "cancel",
+      "objective": "解释未接信号的反例",
+      "scenario": "signal_ignored",
+      "beats": [
+        [
+          "仍然发出取消通知",
+          "request",
+          "发出取消"
+        ],
+        [
+          "不把信号交给",
+          "wire",
+          "信号未接入等待"
+        ],
+        [
+          "没有退出",
+          "blocked",
+          "放行前：仍在等待"
+        ],
+        [
+          "手动放行",
+          "release",
+          "演示者打开等待门"
+        ],
+        [
+          "才能把实验收尾",
+          "cleanup",
+          "最终收尾完成"
+        ]
+      ],
+      "takeaway": "有通知，还要有人处理",
+      "writing": "查问题时",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 11,
+      "layout": "ledger",
+      "objective": "取消清理不自动撤销",
+      "beats": [
+        [
+          "预留了两本书",
+          "reserve",
+          "库存：5 → 3"
+        ],
+        [
+          "取消和清理都完成了",
+          "cleanup",
+          "清理状态：已完成"
+        ],
+        [
+          "库存仍然是三",
+          "stock",
+          "预留没有撤销"
+        ],
+        [
+          "清理成功",
+          "boundary",
+          "真实清理也可能失败"
+        ]
+      ],
+      "takeaway": "清理完成，业务改动另查",
+      "writing": "本实验只验证",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 12,
+      "layout": "exercise",
+      "objective": "固定观察时点填写答案",
+      "beats": [
+        [
+          "请填写四项",
+          "blank",
+          "通知 / 退出 / 清理 / 库存"
+        ],
+        [
+          "手动放行之前",
+          "snapshot",
+          "读取 beforeRelease"
+        ],
+        [
+          "程序最后会主动收尾",
+          "final",
+          "final 是另一时点"
+        ],
+        [
+          "先填表",
+          "pause",
+          "填写后再看答案"
+        ]
+      ],
+      "takeaway": "先定时点，再读状态",
+      "writing": "这一步可以暂停",
+      "hold_seconds": 8
+    },
+    {
+      "id": 13,
+      "layout": "answers",
+      "objective": "用三组证据核对",
+      "beats": [
+        [
+          "只请求关闭",
+          "close_only",
+          "否 / 否 / 否 / 3"
+        ],
+        [
+          "信号接上",
+          "signal_wired",
+          "是 / 是 / 是 / 3"
+        ],
+        [
+          "信号没接上",
+          "signal_ignored",
+          "是 / 否 / 否 / 3"
+        ],
+        [
+          "取的是哪份记录",
+          "snapshot",
+          "不要混用三个时点"
+        ]
+      ],
+      "takeaway": "同一时点，才好作比较",
+      "writing": "把时点说清楚",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 14,
+      "layout": "recap",
+      "objective": "形成两条排查路线",
+      "beats": [
+        [
+          "沿着进度路线",
+          "progress",
+          "取值 → 事件 → 缓冲"
+        ],
+        [
+          "沿着停止路线",
+          "cancel",
+          "通知 → 响应 → 清理"
+        ],
+        [
+          "库存变化",
+          "ledger",
+          "副作用另行核对"
+        ],
+        [
+          "下一集",
+          "next",
+          "02C · 材料与回答的边界"
+        ]
+      ],
+      "takeaway": "跟着消息走，也跟着通知查",
+      "writing": "你现在不用",
+      "hold_seconds": 1
+    }
+  ]
+}

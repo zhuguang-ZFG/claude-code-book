@@ -13,13 +13,14 @@ body{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:#e8ecf1}
   linear-gradient(160deg,#070b14,#0d1528 45%,#120a18)}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
 
-.persona-card{display:flex;gap:22px;align-items:center;padding:28px 36px;border:2px solid #5b8def;
+.beat-inner.persona{position:absolute;left:64px;right:64px;top:140px;bottom:140px;display:flex;align-items:center;justify-content:center}
+.persona-card{min-width:720px;min-height:220px;display:flex;gap:22px;align-items:center;padding:28px 36px;border:2px solid #5b8def;
   border-radius:18px;background:rgba(12,18,28,.82);box-shadow:0 12px 40px rgba(0,0,0,.45);max-width:1100px}
 .persona-badge{width:72px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;
   font-size:28px;font-weight:800;color:#0b1020;flex-shrink:0}
-.persona-name{font-size:20px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.persona-name{font-size:28px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
 .persona-title{font-size:36px;font-weight:800;color:#eef3f8;line-height:1.25}
-.persona-sub{font-size:22px;color:#a8b4c4;margin-top:10px;line-height:1.4}
+.persona-sub{font-size:26px;color:#a8b4c4;margin-top:10px;line-height:1.4}
 
 .grain{position:absolute;inset:0;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.55) 100%)}
@@ -57,6 +58,27 @@ body{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:#e8ecf1}
 .wm-brand{font-size:22px;font-weight:700;color:#e8ecf1;text-shadow:0 1px 6px rgba(0,0,0,.65)}
 .wm-series{font-size:15px;color:#f0a050;margin-top:4px;text-shadow:0 1px 4px rgba(0,0,0,.55)}
 .wm-mark{font-size:12px;color:#7a8799;margin-top:6px;letter-spacing:.18em}
+
+.async-flow{display:flex;align-items:stretch;gap:18px;max-width:1500px;margin-top:10px}
+.async-node{flex:1;min-height:142px;padding:24px 28px;border-radius:18px;border:2px solid #405875;background:linear-gradient(145deg,#17243a,#0d1522);box-shadow:0 12px 32px #0005}
+.async-node strong{display:block;font-size:32px;color:#f2f5f8;line-height:1.25}
+.async-node span{display:block;margin-top:10px;font-size:23px;line-height:1.35;color:#b6c3d2}
+.async-arrow{align-self:center;font-size:42px;font-weight:800;color:#f0a050;opacity:0}
+.async-node.accent{border-color:#f0a050;box-shadow:0 0 28px #f0a05033}
+.async-meter{display:flex;gap:12px;margin-top:20px;align-items:center}
+.async-slot{width:76px;height:30px;border:2px solid #5c6c80;border-radius:7px;background:#0a1018}
+.async-slot.filled{background:#f0a050;border-color:#f0a050;box-shadow:0 0 18px #f0a05566}
+.async-caption{font-size:22px;color:#9eacbd;margin-left:8px}
+.async-rows{display:flex;flex-direction:column;gap:12px;width:min(1400px,100%);margin-top:6px}
+.async-row{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:22px;padding:16px 24px;border-left:5px solid #f0a050;border-radius:10px;background:linear-gradient(90deg,#19263a,#101722)}
+.async-row b{font-size:27px;color:#f2f5f8}.async-row span{font-size:26px;color:#b8c5d4}
+.async-live{display:flex;align-items:center;gap:18px;margin-top:12px}
+.async-live .async-node{min-width:250px}
+.async-pulse{width:22px;height:22px;border-radius:50%;background:#77e4bb;box-shadow:0 0 24px #77e4bb99}
+.async-limit{display:flex;align-items:center;gap:8px;margin-top:20px}
+.async-limit i{display:block;width:62px;height:26px;border:2px solid #69809a;border-radius:5px;background:#121a26}
+.async-limit i.on{background:#67c6a4;border-color:#67c6a4}
+
 .quiz-card{background:linear-gradient(145deg,#1a1430,#0c1220);border:3px solid #f0a050;border-radius:20px;
   padding:36px 40px;max-width:1400px;box-shadow:0 0 40px #f0a05055}
 .quiz-tag{display:inline-block;padding:6px 16px;border-radius:999px;background:#f0a050;color:#1a1000;
@@ -68,117 +90,135 @@ body{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:#e8ecf1}
 .quiz-ans{font-size:28px;color:#7dffb3;margin-top:18px;opacity:0;font-weight:600}
 </style></head>
 <body>
-<div id="root" class="clip" data-composition-id="b02_async" style="position:absolute;inset:0;width:1920px;height:1080px" data-start="0" data-duration="165.168" data-width="1920" data-height="1080" data-fps="30">
-  <div class="series-bar clip" id="series" data-start="0" data-duration="165.168" data-track-index="0"><div class="series-in" id="series-in"><div class="badge">01</div><div><div class="series-name">驭者·Agent Harness</div><div class="series-sub">§2.1 异步生成器骨骼</div></div></div></div>
-  <div id="b02_async_beat0_wrap" class="beat clip" data-start="0.000" data-duration="5.000" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat0"><div class="panel-body" id="b02_async_beat0">
-      <div class="kicker">KEY</div>
-      <div class="h1">§2.1 异步生成器骨骼</div><div class="h2">§2.1 异步生成器骨骼</div>
-    </div></div></div><div class="flash clip" id="b02_async_flash0" data-start="0.000" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat1_wrap" class="beat clip" data-start="5.000" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat1"><div class="panel-body" id="b02_async_beat1">
-      <div class="kicker">KEY</div>
-      <div class="h1">可恢复、可取消的「心」。三层能力</div><div class="h2">可恢复、可取消的「心」。三层能力叠在一起。第一层，流式产出：</div>
-    </div></div></div><div id="b02_async_beat2_wrap" class="beat clip" data-start="10.550" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat2"><div class="panel-body" id="b02_async_beat2">
-          <div class="kicker">记下这一点</div><div class="h1">每次 yield 推送一</div>
-          <div class="stamp">御</div>
-        </div></div></div><div class="flash clip" id="b02_async_flash2" data-start="10.550" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat3_wrap" class="beat clip" data-start="16.450" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat3"><div class="panel-body" id="b02_async_beat3">
-      <div class="kicker">KEY</div>
-      <div class="h1">AbortSignal 或迭代器</div><div class="h2">AbortSignal 或迭代器的 return，能走到 fin</div>
-    </div></div></div><div id="b02_async_beat4_wrap" class="beat clip" data-start="21.650" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat4"><div class="panel-body" id="b02_async_beat4">
-          <div class="pause-card"><div class="pause-tag">停一下 · 想一想</div>
-          <div class="h1" style="opacity:1;font-size:48px">停一下 · 把资源收干净——对应</div>
-          <div class="h2" style="opacity:1">跟 VO 对齐想一拍</div></div>
-        </div></div></div><div class="flash clip" id="b02_async_flash4" data-start="21.650" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat5_wrap" class="beat clip" data-start="27.200" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat5"><div class="panel-body" id="b02_async_beat5">
-      <div class="kicker">KEY</div>
-      <div class="h1">第三层，背压：消费者跟不上时</div><div class="h2">第三层，背压：消费者跟不上时，生成器自动暂停，事</div>
-    </div></div></div><div class="flash clip" id="b02_async_flash5" data-start="27.200" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat6_wrap" class="beat clip" data-start="33.100" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat6"><div class="panel-body" id="b02_async_beat6">
-      <div class="kicker">KEY</div>
-      <div class="h1">这三层，正好对应 Agent 真</div><div class="h2">这三层，正好对应 Agent 真需求：</div>
-    </div></div></div><div id="b02_async_beat7_wrap" class="beat clip" data-start="38.300" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat7"><div class="panel-body" id="b02_async_beat7">
-      <div class="kicker">KEY</div>
-      <div class="h1">边想边画、随时能停、工具狂奔时别</div><div class="h2">边想边画、随时能停、工具狂奔时别把内存撑爆。</div>
-    </div></div></div><div id="b02_async_beat8_wrap" class="beat clip" data-start="43.850" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat8"><div class="panel-body" id="b02_async_beat8">
-      <div class="kicker">KEY</div>
-      <div class="h1">为什么不选回调？回调会把逻辑撕碎</div><div class="h2">为什么不选回调？回调会把逻辑撕碎在各个注册点。为什么不选 Pro</div>
-    </div></div></div><div id="b02_async_beat9_wrap" class="beat clip" data-start="49.750" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div class="chariot-wrap" id="b02_async_beat9" data-beat="b02_async_beat9">
-          <div class="kicker">前言隐喻 · 落地本书</div>
-          <div class="h1" style="font-size:42px;margin:8px 0 12px">辔绳收得住</div>
-          <div class="h2" style="font-size:26px;margin-bottom:8px">上下文窗口就是舆的载重</div>
+<div data-hf-id="hf-ho0c" id="root" class="clip" data-composition-id="b02_async" style="position:absolute;inset:0;width:1920px;height:1080px" data-start="0" data-duration="165.168" data-width="1920" data-height="1080" data-fps="30">
+  <div data-hf-id="hf-9dj9" class="series-bar clip" id="series" data-start="0" data-duration="165.168" data-track-index="0"><div data-hf-id="hf-jvck" class="series-in" id="series-in"><div data-hf-id="hf-87cm" class="badge">01</div><div data-hf-id="hf-yeow"><div data-hf-id="hf-0kj5" class="series-name">驭者·Agent Harness</div><div data-hf-id="hf-du2g" class="series-sub">§2.1 异步生成器骨骼</div></div></div></div>
+  <div data-hf-id="hf-unfh" id="b02_async_beat0_wrap" class="beat clip" data-start="0.000" data-duration="5.000" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-pj1s" class="panel" data-beat="b02_async_beat0"><div data-hf-id="hf-gnq3" class="panel-body" id="b02_async_beat0">
+      <div data-hf-id="hf-7nai" class="kicker">KEY</div>
+      <div data-hf-id="hf-relf" class="h1">§2.1 异步生成器骨骼</div><div data-hf-id="hf-2ki4" class="h2">§2.1 异步生成器骨骼</div>
+    </div></div></div><div data-hf-id="hf-27dx" class="flash clip" id="b02_async_flash0" data-start="0.000" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-g00f" id="b02_async_beat1_wrap" class="beat clip" data-start="5.000" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-qapl" class="panel" data-beat="b02_async_beat1"><div data-hf-id="hf-cpm2" class="panel-body" id="b02_async_beat1">
+      <div data-hf-id="hf-jyb2" class="kicker">KEY</div>
+      <div data-hf-id="hf-xrfi" class="h1">可恢复、可取消的「心」。三层能力</div><div data-hf-id="hf-x6r1" class="h2">可恢复、可取消的「心」。三层能力叠在一起。第一层，流式产出：</div>
+    </div></div></div><div data-hf-id="hf-8q59" id="b02_async_beat2_wrap" class="beat clip" data-start="10.550" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-wgfe" class="panel" data-beat="b02_async_beat2"><div data-hf-id="hf-6jw9" class="panel-body" id="b02_async_beat2">
+          <div data-hf-id="hf-tc56" class="kicker">记下这一点</div><div data-hf-id="hf-ovj5" class="h1">每次 yield 推送一</div>
+          <div data-hf-id="hf-nijg" class="stamp">御</div>
+        </div></div></div><div data-hf-id="hf-t9u0" class="flash clip" id="b02_async_flash2" data-start="10.550" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-yzgm" id="b02_async_beat3_wrap" class="beat clip" data-start="16.450" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-0ejf" class="panel" data-beat="b02_async_beat3"><div data-hf-id="hf-5s8g" class="panel-body" id="b02_async_beat3">
+      <div data-hf-id="hf-kcm3" class="kicker">KEY</div>
+      <div data-hf-id="hf-320l" class="h1">AbortSignal 或迭代器</div><div data-hf-id="hf-etma" class="h2">AbortSignal 或迭代器的 return，能走到 fin</div>
+    </div></div></div><div data-hf-id="hf-8fij" id="b02_async_beat4_wrap" class="beat clip" data-start="21.650" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-cx1w" class="panel" data-beat="b02_async_beat4"><div data-hf-id="hf-1u4f" class="panel-body" id="b02_async_beat4">
+      <div data-hf-id="hf-wuxw" class="kicker">CANCEL · CLEANUP</div><div data-hf-id="hf-ps53" class="h1">取消要有收尾，不是直接掐断</div>
+      <div data-hf-id="hf-8b79" class="h2">AbortSignal 发出信号 → finally 清理 → 资源释放</div>
+      <div data-hf-id="hf-f67h" class="async-flow">
+        <div data-hf-id="hf-cbsx" class="async-node"><strong data-hf-id="hf-hpig">AbortSignal</strong><span data-hf-id="hf-nt1h">发出取消请求</span></div><div data-hf-id="hf-67f2" class="async-arrow">→</div>
+        <div data-hf-id="hf-ub0x" class="async-node accent"><strong data-hf-id="hf-cmbp">finally</strong><span data-hf-id="hf-2dab">关闭流、释放资源</span></div><div data-hf-id="hf-f21e" class="async-arrow">→</div>
+        <div data-hf-id="hf-ik0l" class="async-node"><strong data-hf-id="hf-8f09">安全退出</strong><span data-hf-id="hf-tltf">对应你按下 Ctrl+C</span></div>
+      </div>
+    </div></div></div><div data-hf-id="hf-8d3f" class="flash clip" id="b02_async_flash4" data-start="21.650" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-7u2u" id="b02_async_beat5_wrap" class="beat clip" data-start="27.200" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-dopp" class="panel" data-beat="b02_async_beat5"><div data-hf-id="hf-xw0e" class="panel-body" id="b02_async_beat5">
+      <div data-hf-id="hf-tzxz" class="kicker">BACKPRESSURE · FLOW CONTROL</div><div data-hf-id="hf-y33p" class="h1">消费端慢，生成器就先等一等</div>
+      <div data-hf-id="hf-5t9p" class="h2">事件交给 UI 处理后，循环才继续产出</div>
+      <div data-hf-id="hf-wy5d" class="async-flow">
+        <div data-hf-id="hf-jqxo" class="async-node"><strong data-hf-id="hf-5f9z">Generator</strong><span data-hf-id="hf-za6t">yield 一个事件</span></div><div data-hf-id="hf-fgcf" class="async-arrow">→</div>
+        <div data-hf-id="hf-gp1h" class="async-node accent"><strong data-hf-id="hf-92fs">有界缓冲区</strong><div data-hf-id="hf-6fuw" class="async-meter"><i data-hf-id="hf-cbjz" class="async-slot filled"></i><i data-hf-id="hf-s0hr" class="async-slot filled"></i><i data-hf-id="hf-bgz5" class="async-slot"></i></div></div><div data-hf-id="hf-fung" class="async-arrow">→</div>
+        <div data-hf-id="hf-jcmn" class="async-node"><strong data-hf-id="hf-fcx3">UI 消费</strong><span data-hf-id="hf-w3va">渲染后再取下一个</span></div>
+      </div>
+    </div></div></div><div data-hf-id="hf-fatl" class="flash clip" id="b02_async_flash5" data-start="27.200" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-8fqi" id="b02_async_beat6_wrap" class="beat clip" data-start="33.100" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-hmtq" class="panel" data-beat="b02_async_beat6"><div data-hf-id="hf-txwd" class="panel-body" id="b02_async_beat6">
+      <div data-hf-id="hf-jcgq" class="kicker">WHY AGENTS NEED IT</div><div data-hf-id="hf-atbu" class="h1">三层能力，各自解决一个问题</div>
+      <div data-hf-id="hf-jcju" class="async-rows">
+        <div data-hf-id="hf-sd4b" class="async-row"><b data-hf-id="hf-d7z4">流式产出</b><span data-hf-id="hf-1can">边想边画，事件到达就更新 UI</span></div>
+        <div data-hf-id="hf-qs0b" class="async-row"><b data-hf-id="hf-gkgg">可取消</b><span data-hf-id="hf-lq8f">随时能停，清理路径仍会执行</span></div>
+        <div data-hf-id="hf-qdpa" class="async-row"><b data-hf-id="hf-r08w">背压</b><span data-hf-id="hf-2g6o">消费者跟得上，内存才不会无限涨</span></div>
+      </div>
+    </div></div></div><div data-hf-id="hf-atvy" id="b02_async_beat7_wrap" class="beat clip" data-start="38.300" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-lkxr" class="panel" data-beat="b02_async_beat7"><div data-hf-id="hf-t68k" class="panel-body" id="b02_async_beat7">
+      <div data-hf-id="hf-utwy" class="kicker">ONE CONTROL LOOP</div><div data-hf-id="hf-ch8x" class="h1">边产出，边处理；慢下来，也能停</div>
+      <div data-hf-id="hf-n0f7" class="async-live">
+        <div data-hf-id="hf-hvyk" class="async-node accent"><strong data-hf-id="hf-g7en">queryLoop()</strong><span data-hf-id="hf-p2iz">逐个 yield 事件</span></div><div data-hf-id="hf-g8yh" class="async-arrow">→</div>
+        <div data-hf-id="hf-ilx5" class="async-pulse" id="b02_async_pulse"></div><div data-hf-id="hf-gn9i" class="async-arrow">→</div>
+        <div data-hf-id="hf-kjjq" class="async-node"><strong data-hf-id="hf-fg5o">UI</strong><span data-hf-id="hf-nbil">处理完再请求下一项</span></div>
+      </div>
+      <div data-hf-id="hf-06je" class="async-limit"><b data-hf-id="hf-yb8a">缓冲上限</b><i data-hf-id="hf-l5u7" class="on"></i><i data-hf-id="hf-j2zz" class="on"></i><i data-hf-id="hf-iooy" class="on"></i><i data-hf-id="hf-wt6k"></i><i data-hf-id="hf-zeb8"></i><span data-hf-id="hf-8i7b" class="async-caption">到上限就暂停生产</span></div>
+    </div></div></div><div data-hf-id="hf-8pcg" id="b02_async_beat8_wrap" class="beat clip" data-start="43.850" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-j694" class="panel" data-beat="b02_async_beat8"><div data-hf-id="hf-83bn" class="panel-body" id="b02_async_beat8">
+      <div data-hf-id="hf-kqx4" class="kicker">KEY</div>
+      <div data-hf-id="hf-syzp" class="h1">为什么不选回调？回调会把逻辑撕碎</div><div data-hf-id="hf-5m1u" class="h2">为什么不选回调？回调会把逻辑撕碎在各个注册点。为什么不选 Pro</div>
+    </div></div></div><div data-hf-id="hf-ugb9" id="b02_async_beat9_wrap" class="beat clip" data-start="49.750" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-b755" class="chariot-wrap" id="b02_async_beat9" data-beat="b02_async_beat9">
+          <div data-hf-id="hf-bisp" class="kicker">前言隐喻 · 落地本书</div>
+          <div data-hf-id="hf-dtax" class="h1" style="font-size:42px;margin:8px 0 12px">辔绳收得住</div>
+          <div data-hf-id="hf-dxw6" class="h2" style="font-size:26px;margin-bottom:8px">上下文窗口就是舆的载重</div>
           
-<div class="book-plate" style="position:relative;width:1600px;height:620px;margin:0 auto;border:2px solid #8a735588;border-radius:6px;overflow:hidden;background:#0e0b09;box-shadow:0 12px 40px #000a">
-  <img src="../assets/book-chariot-paper.png" alt="kaogongji plate" style="width:100%;height:100%;object-fit:contain;display:block"/>
-  <div style="position:absolute;left:36px;top:48px;padding:10px 14px;background:#f3ead7ee;border:1.5px solid #8a7355;color:#2a2118;font-family:serif;font-size:28px;font-weight:700;box-shadow:2px 3px 0 #0006">骏马<span style="display:block;font-size:16px;color:#5a4a32;font-weight:600">模型 · LLM</span></div>
-  <div style="position:absolute;left:520px;top:28px;padding:10px 14px;background:#f3ead7ee;border:1.5px solid #8a7355;color:#2a2118;font-family:serif;font-size:28px;font-weight:700;box-shadow:2px 3px 0 #0006">辔 / 缰绳<span style="display:block;font-size:16px;color:#5a4a32;font-weight:600">Harness</span></div>
-  <div style="position:absolute;right:48px;top:80px;padding:10px 14px;background:#f3ead7ee;border:1.5px solid #8a7355;color:#2a2118;font-family:serif;font-size:28px;font-weight:700;box-shadow:2px 3px 0 #0006">舆<span style="display:block;font-size:16px;color:#5a4a32;font-weight:600">整车系统</span></div>
-  <div style="position:absolute;right:80px;top:220px;padding:10px 14px;background:#f3ead7ee;border:1.5px solid #8a7355;color:#2a2118;font-family:serif;font-size:28px;font-weight:700;box-shadow:2px 3px 0 #0006">御者 · 你<span style="display:block;font-size:16px;color:#5a4a32;font-weight:600">架构认知</span></div>
-  <div style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:serif;letter-spacing:.28em;color:#c9b48a;font-size:22px">考工记 · 四马古车图版</div>
+<div data-hf-id="hf-pl2o" class="book-plate" style="position:relative;width:1600px;height:620px;margin:0 auto;border:2px solid #8a735588;border-radius:6px;overflow:hidden;background:#0e0b09;box-shadow:0 12px 40px #000a">
+  <img data-hf-id="hf-a8ia" src="../assets/book-chariot-paper.png" alt="kaogongji plate" style="width:100%;height:100%;object-fit:contain;display:block"/>
+  <div data-hf-id="hf-kflo" style="position:absolute;left:36px;top:48px;padding:10px 14px;background:#f3ead7ee;border:1.5px solid #8a7355;color:#2a2118;font-family:serif;font-size:28px;font-weight:700;box-shadow:2px 3px 0 #0006">骏马<span data-hf-id="hf-d2p6" style="display:block;font-size:16px;color:#5a4a32;font-weight:600">模型 · LLM</span></div>
+  <div data-hf-id="hf-jusx" style="position:absolute;left:520px;top:28px;padding:10px 14px;background:#f3ead7ee;border:1.5px solid #8a7355;color:#2a2118;font-family:serif;font-size:28px;font-weight:700;box-shadow:2px 3px 0 #0006">辔 / 缰绳<span data-hf-id="hf-tf1c" style="display:block;font-size:16px;color:#5a4a32;font-weight:600">Harness</span></div>
+  <div data-hf-id="hf-ou2b" style="position:absolute;right:48px;top:80px;padding:10px 14px;background:#f3ead7ee;border:1.5px solid #8a7355;color:#2a2118;font-family:serif;font-size:28px;font-weight:700;box-shadow:2px 3px 0 #0006">舆<span data-hf-id="hf-y3x0" style="display:block;font-size:16px;color:#5a4a32;font-weight:600">整车系统</span></div>
+  <div data-hf-id="hf-hgi4" style="position:absolute;right:80px;top:220px;padding:10px 14px;background:#f3ead7ee;border:1.5px solid #8a7355;color:#2a2118;font-family:serif;font-size:28px;font-weight:700;box-shadow:2px 3px 0 #0006">御者 · 你<span data-hf-id="hf-qinl" style="display:block;font-size:16px;color:#5a4a32;font-weight:600">架构认知</span></div>
+  <div data-hf-id="hf-59w3" style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:serif;letter-spacing:.28em;color:#c9b48a;font-size:22px">考工记 · 四马古车图版</div>
 </div>
 
-          <div class="map-row">
-            <span class="chip">御者 = 你 / 应用</span>
-            <span class="chip">骏马 = LLM</span>
-            <span class="chip">缰绳+鞍具 = Harness</span>
-            <span class="chip">舆辕辐軎辖轼 = 运行时构件</span>
+          <div data-hf-id="hf-tuml" class="map-row">
+            <span data-hf-id="hf-d8wx" class="chip">御者 = 你 / 应用</span>
+            <span data-hf-id="hf-v3qc" class="chip">骏马 = LLM</span>
+            <span data-hf-id="hf-wdd8" class="chip">缰绳+鞍具 = Harness</span>
+            <span data-hf-id="hf-8m41" class="chip">舆辕辐軎辖轼 = 运行时构件</span>
           </div>
-        </div></div><div class="flash clip" id="b02_async_flash9" data-start="49.750" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat10_wrap" class="beat clip" data-start="54.950" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat10"><div class="panel-body" id="b02_async_beat10">
-      <div class="kicker">KEY</div>
-      <div class="h1">装不下一路涌出的增量事件。Obs</div><div class="h2">装不下一路涌出的增量事件。Observable 很强，但学习与类</div>
-    </div></div></div><div id="b02_async_beat11_wrap" class="beat clip" data-start="60.500" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="beat-inner persona" id="b02_async_beat11"><div class="persona-card" style="border-color:#6bcf7f"><div class="persona-badge" style="background:#6bcf7f">AH</div><div class="persona-body"><div class="persona-name" style="color:#6bcf7f">Agent</div><div class="persona-title">Agent Harness</div><div class="persona-sub">考工记御者 · 收辔控速</div></div></div></div></div><div class="flash clip" id="b02_async_flash11" data-start="60.500" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat12_wrap" class="beat clip" data-start="66.050" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat12"><div class="panel-body" id="b02_async_beat12">
-      <div class="kicker">KEY</div>
-      <div class="h1">取消路径清晰。函数签名本身就是契</div><div class="h2">取消路径清晰。函数签名本身就是契约。Yield 出来的是联合</div>
-    </div></div></div><div id="b02_async_beat13_wrap" class="beat clip" data-start="71.950" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat13"><div class="panel-body" id="b02_async_beat13">
-      <div class="kicker">KEY</div>
-      <div class="h1">类型事件；真正的终局用 Term</div><div class="h2">类型事件；真正的终局用 Terminal 表达；参数则收成一个结</div>
-    </div></div></div><div id="b02_async_beat14_wrap" class="beat clip" data-start="77.150" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat14"><div class="panel-body" id="b02_async_beat14">
-          <div class="kicker">记下这一点</div><div class="h1">参数则收成一个结构体——</div>
-          <div class="stamp">御</div>
-        </div></div></div><div class="flash clip" id="b02_async_flash14" data-start="77.150" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat15_wrap" class="beat clip" data-start="82.700" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat15"><div class="panel-body" id="b02_async_beat15">
-      <div class="kicker">KEY</div>
-      <div class="h1">压缩策略入口，都从这里进，不在散</div><div class="h2">压缩策略入口，都从这里进，不在散落的全局里偷拿。</div>
-    </div></div></div><div id="b02_async_beat16_wrap" class="beat clip" data-start="88.600" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat16"><div class="panel-body" id="b02_async_beat16">
-          <div class="kicker">隐喻对照</div>
-          <div class="vs-grid">
-            <div class="vpanel"><h3>遥控器</h3><p>简单封装<br/>人按一下，才动一下</p></div>
-            <div class="vpanel r"><h3>自动驾驶</h3><p>Agent Harness<br/>自主规划 · 工具 · 边界</p></div>
+        </div></div><div data-hf-id="hf-kio3" class="flash clip" id="b02_async_flash9" data-start="49.750" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-21qh" id="b02_async_beat10_wrap" class="beat clip" data-start="54.950" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-id4j" class="panel" data-beat="b02_async_beat10"><div data-hf-id="hf-c366" class="panel-body" id="b02_async_beat10">
+      <div data-hf-id="hf-hyrx" class="kicker">KEY</div>
+      <div data-hf-id="hf-osdz" class="h1">装不下一路涌出的增量事件。Obs</div><div data-hf-id="hf-p13k" class="h2">装不下一路涌出的增量事件。Observable 很强，但学习与类</div>
+    </div></div></div><div data-hf-id="hf-03hc" id="b02_async_beat11_wrap" class="beat clip" data-start="60.500" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-h1br" class="beat-inner persona" id="b02_async_beat11"><div data-hf-id="hf-x2jg" class="persona-card" style="border-color:#6bcf7f"><div data-hf-id="hf-b8be" class="persona-badge" style="background:#6bcf7f">AH</div><div data-hf-id="hf-73zl" class="persona-body"><div data-hf-id="hf-vtsh" class="persona-name" style="color:#6bcf7f">Agent</div><div data-hf-id="hf-b152" class="persona-title">Agent Harness</div><div data-hf-id="hf-5mug" class="persona-sub">考工记御者 · 收辔控速</div></div></div></div></div><div data-hf-id="hf-mjge" class="flash clip" id="b02_async_flash11" data-start="60.500" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-kawy" id="b02_async_beat12_wrap" class="beat clip" data-start="66.050" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-agwh" class="panel" data-beat="b02_async_beat12"><div data-hf-id="hf-55sk" class="panel-body" id="b02_async_beat12">
+      <div data-hf-id="hf-id2y" class="kicker">KEY</div>
+      <div data-hf-id="hf-2dlv" class="h1">取消路径清晰。函数签名本身就是契</div><div data-hf-id="hf-5ic7" class="h2">取消路径清晰。函数签名本身就是契约。Yield 出来的是联合</div>
+    </div></div></div><div data-hf-id="hf-z003" id="b02_async_beat13_wrap" class="beat clip" data-start="71.950" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-9p8o" class="panel" data-beat="b02_async_beat13"><div data-hf-id="hf-5xgd" class="panel-body" id="b02_async_beat13">
+      <div data-hf-id="hf-irdz" class="kicker">KEY</div>
+      <div data-hf-id="hf-6ihp" class="h1">类型事件；真正的终局用 Term</div><div data-hf-id="hf-97kx" class="h2">类型事件；真正的终局用 Terminal 表达；参数则收成一个结</div>
+    </div></div></div><div data-hf-id="hf-0j4o" id="b02_async_beat14_wrap" class="beat clip" data-start="77.150" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-5r4n" class="panel" data-beat="b02_async_beat14"><div data-hf-id="hf-op62" class="panel-body" id="b02_async_beat14">
+          <div data-hf-id="hf-f9zy" class="kicker">记下这一点</div><div data-hf-id="hf-f0la" class="h1">参数则收成一个结构体——</div>
+          <div data-hf-id="hf-m8b8" class="stamp">御</div>
+        </div></div></div><div data-hf-id="hf-4pcc" class="flash clip" id="b02_async_flash14" data-start="77.150" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-ddbd" id="b02_async_beat15_wrap" class="beat clip" data-start="82.700" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-zleu" class="panel" data-beat="b02_async_beat15"><div data-hf-id="hf-sna3" class="panel-body" id="b02_async_beat15">
+      <div data-hf-id="hf-j5p0" class="kicker">KEY</div>
+      <div data-hf-id="hf-xooh" class="h1">压缩策略入口，都从这里进，不在散</div><div data-hf-id="hf-8af3" class="h2">压缩策略入口，都从这里进，不在散落的全局里偷拿。</div>
+    </div></div></div><div data-hf-id="hf-c9qs" id="b02_async_beat16_wrap" class="beat clip" data-start="88.600" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-vnat" class="panel" data-beat="b02_async_beat16"><div data-hf-id="hf-jze8" class="panel-body" id="b02_async_beat16">
+          <div data-hf-id="hf-qtzy" class="kicker">隐喻对照</div>
+          <div data-hf-id="hf-ioby" class="vs-grid">
+            <div data-hf-id="hf-4bm8" class="vpanel"><h3 data-hf-id="hf-y1b0">遥控器</h3><p data-hf-id="hf-7x32">简单封装<br data-hf-id="hf-x5px"/>人按一下，才动一下</p></div>
+            <div data-hf-id="hf-w7ve" class="vpanel r"><h3 data-hf-id="hf-uby2">自动驾驶</h3><p data-hf-id="hf-6iw6">Agent Harness<br data-hf-id="hf-rsrt"/>自主规划 · 工具 · 边界</p></div>
           </div>
-          <div class="vs">VS</div>
-          <div class="h2">刚刚好的那一档</div>
-        </div></div></div><div class="flash clip" id="b02_async_flash16" data-start="88.600" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat17_wrap" class="beat clip" data-start="93.800" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat17"><div class="panel-body" id="b02_async_beat17">
-      <div class="kicker">KEY</div>
-      <div class="h1">每次 API 将发未发，UI 可</div><div class="h2">每次 API 将发未发，UI 可以亮「正在思考」。StreamE</div>
-    </div></div></div><div id="b02_async_beat18_wrap" class="beat clip" data-start="99.350" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="beat-inner persona" id="b02_async_beat18"><div class="persona-card" style="border-color:#5b8def"><div class="persona-badge" style="background:#5b8def">Cl</div><div class="persona-body"><div class="persona-name" style="color:#5b8def">Claude</div><div class="persona-title">Claude</div><div class="persona-sub">会诊医生 · 边想边说边开检查</div></div></div></div></div><div class="flash clip" id="b02_async_flash18" data-start="99.350" data-duration="0.35" data-track-index="5"></div><div id="b02_async_beat19_wrap" class="beat clip" data-start="104.900" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat19"><div class="panel-body" id="b02_async_beat19">
-      <div class="kicker">P</div>
-      <div class="h1">tool_use，像视频</div><div class="h2">tool_use，像视频的每一帧。Message</div>
-    </div></div></div><div id="b02_async_beat20_wrap" class="beat clip" data-start="110.800" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat20"><div class="panel-body" id="b02_async_beat20">
-      <div class="kicker">KEY</div>
-      <div class="h1">助手、用户、系统，</div><div class="h2">助手、用户、系统，相当于剪辑好的镜头。TombstoneMes</div>
-    </div></div></div><div id="b02_async_beat21_wrap" class="beat clip" data-start="116.000" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat21"><div class="panel-body" id="b02_async_beat21">
-          <div class="kicker">yield 事件 · return Terminal</div>
-          <div class="h1" style="font-family:Consolas,monospace;font-size:48px;color:#7dffb3">async function*</div>
-        </div></div></div><div id="b02_async_beat22_wrap" class="beat clip" data-start="121.550" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat22"><div class="panel-body" id="b02_async_beat22">
-      <div class="kicker">KEY</div>
-      <div class="h1">ryMessage：一批工具跑完</div><div class="h2">ryMessage：一批工具跑完后的折叠摘要，长会话才不至于被输</div>
-    </div></div></div><div id="b02_async_beat23_wrap" class="beat clip" data-start="127.450" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat23"><div class="panel-body" id="b02_async_beat23">
-          <div class="kicker">流式 · AbortSignal · 背压</div><div class="h1">三层能力</div>
-          <div class="layers-row"><div class="layer">Entry</div><div class="layer">QueryEngine</div><div class="layer">Loop</div><div class="layer">Tools</div><div class="layer">Ext</div></div>
-        </div></div></div><div id="b02_async_beat24_wrap" class="beat clip" data-start="132.650" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat24"><div class="panel-body" id="b02_async_beat24">
-      <div class="kicker">KEY</div>
-      <div class="h1">既是用户输入，也承载 tool_</div><div class="h2">既是用户输入，也承载 tool_result——在 API 协议</div>
-    </div></div></div><div id="b02_async_beat25_wrap" class="beat clip" data-start="138.200" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat25"><div class="panel-body" id="b02_async_beat25">
-      <div class="kicker">FLOW</div>
-      <div class="h1">想 → 调 → 收 → 再想</div><div class="h2">一次脉搏</div>
-    </div></div></div><div id="b02_async_beat26_wrap" class="beat clip" data-start="144.100" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat26"><div class="panel-body" id="b02_async_beat26">
-      <div class="kicker">KEY</div>
-      <div class="h1">sage 可以同时带文本和 to</div><div class="h2">sage 可以同时带文本和 tool_use，边说边动手。</div>
-    </div></div></div><div id="b02_async_beat27_wrap" class="beat clip" data-start="149.300" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat27"><div class="panel-body" id="b02_async_beat27">
-      <div class="kicker">SUM</div>
-      <div class="h1">SystemMessage </div><div class="h2">SystemMessage 不进 API，只做第四面墙。</div>
-    </div></div></div><div id="b02_async_beat28_wrap" class="beat clip" data-start="154.850" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat28"><div class="panel-body" id="b02_async_beat28">
-      <div class="kicker">KEY</div>
-      <div class="h1">Attachment 与 Pro</div><div class="h2">Attachment 与 Progress 分别承载附件通知和工</div>
-    </div></div></div><div id="b02_async_beat29_wrap" class="beat clip" data-start="160.750" data-duration="4.418" data-track-index="1" style="position:absolute;inset:0"><div class="panel" data-beat="b02_async_beat29"><div class="panel-body" id="b02_async_beat29">
-      <div class="kicker">KEY</div>
-      <div class="h1">记住：事件是脉搏，消息是可归档的</div><div class="h2">记住：事件是脉搏，消息是可归档的病历。什么叫一轮 Turn？</div>
+          <div data-hf-id="hf-udma" class="vs">VS</div>
+          <div data-hf-id="hf-csct" class="h2">刚刚好的那一档</div>
+        </div></div></div><div data-hf-id="hf-ok70" class="flash clip" id="b02_async_flash16" data-start="88.600" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-496p" id="b02_async_beat17_wrap" class="beat clip" data-start="93.800" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-uvn0" class="panel" data-beat="b02_async_beat17"><div data-hf-id="hf-kr21" class="panel-body" id="b02_async_beat17">
+      <div data-hf-id="hf-mqg9" class="kicker">KEY</div>
+      <div data-hf-id="hf-oy4i" class="h1">每次 API 将发未发，UI 可</div><div data-hf-id="hf-zdnt" class="h2">每次 API 将发未发，UI 可以亮「正在思考」。StreamE</div>
+    </div></div></div><div data-hf-id="hf-ylni" id="b02_async_beat18_wrap" class="beat clip" data-start="99.350" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-lnm6" class="beat-inner persona" id="b02_async_beat18"><div data-hf-id="hf-9zgo" class="persona-card" style="border-color:#5b8def"><div data-hf-id="hf-z7lo" class="persona-badge" style="background:#5b8def">Cl</div><div data-hf-id="hf-cesl" class="persona-body"><div data-hf-id="hf-twom" class="persona-name" style="color:#5b8def">Claude</div><div data-hf-id="hf-t6oz" class="persona-title">Claude</div><div data-hf-id="hf-b289" class="persona-sub">会诊医生 · 边想边说边开检查</div></div></div></div></div><div data-hf-id="hf-0akq" class="flash clip" id="b02_async_flash18" data-start="99.350" data-duration="0.35" data-track-index="5"></div><div data-hf-id="hf-mlu4" id="b02_async_beat19_wrap" class="beat clip" data-start="104.900" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-mzey" class="panel" data-beat="b02_async_beat19"><div data-hf-id="hf-7gvr" class="panel-body" id="b02_async_beat19">
+      <div data-hf-id="hf-822h" class="kicker">P</div>
+      <div data-hf-id="hf-ge47" class="h1">tool_use，像视频</div><div data-hf-id="hf-pnlp" class="h2">tool_use，像视频的每一帧。Message</div>
+    </div></div></div><div data-hf-id="hf-68gr" id="b02_async_beat20_wrap" class="beat clip" data-start="110.800" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-e07i" class="panel" data-beat="b02_async_beat20"><div data-hf-id="hf-ce43" class="panel-body" id="b02_async_beat20">
+      <div data-hf-id="hf-n4ra" class="kicker">KEY</div>
+      <div data-hf-id="hf-leza" class="h1">助手、用户、系统，</div><div data-hf-id="hf-58ls" class="h2">助手、用户、系统，相当于剪辑好的镜头。TombstoneMes</div>
+    </div></div></div><div data-hf-id="hf-8y5y" id="b02_async_beat21_wrap" class="beat clip" data-start="116.000" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-m0an" class="panel" data-beat="b02_async_beat21"><div data-hf-id="hf-8g02" class="panel-body" id="b02_async_beat21">
+          <div data-hf-id="hf-d4o2" class="kicker">yield 事件 · return Terminal</div>
+          <div data-hf-id="hf-h5pj" class="h1" style="font-family:Consolas,monospace;font-size:48px;color:#7dffb3">async function*</div>
+        </div></div></div><div data-hf-id="hf-7cn2" id="b02_async_beat22_wrap" class="beat clip" data-start="121.550" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-b4t0" class="panel" data-beat="b02_async_beat22"><div data-hf-id="hf-4hw1" class="panel-body" id="b02_async_beat22">
+      <div data-hf-id="hf-wph6" class="kicker">KEY</div>
+      <div data-hf-id="hf-668x" class="h1">ryMessage：一批工具跑完</div><div data-hf-id="hf-1mle" class="h2">ryMessage：一批工具跑完后的折叠摘要，长会话才不至于被输</div>
+    </div></div></div><div data-hf-id="hf-ph37" id="b02_async_beat23_wrap" class="beat clip" data-start="127.450" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-7uhp" class="panel" data-beat="b02_async_beat23"><div data-hf-id="hf-3q88" class="panel-body" id="b02_async_beat23">
+          <div data-hf-id="hf-r48i" class="kicker">流式 · AbortSignal · 背压</div><div data-hf-id="hf-ok52" class="h1">三层能力</div>
+          <div data-hf-id="hf-cqk1" class="layers-row"><div data-hf-id="hf-zxy1" class="layer">Entry</div><div data-hf-id="hf-6tqj" class="layer">QueryEngine</div><div data-hf-id="hf-kjid" class="layer">Loop</div><div data-hf-id="hf-3cr2" class="layer">Tools</div><div data-hf-id="hf-2prm" class="layer">Ext</div></div>
+        </div></div></div><div data-hf-id="hf-wl3e" id="b02_async_beat24_wrap" class="beat clip" data-start="132.650" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-qm7e" class="panel" data-beat="b02_async_beat24"><div data-hf-id="hf-zs47" class="panel-body" id="b02_async_beat24">
+      <div data-hf-id="hf-wb65" class="kicker">KEY</div>
+      <div data-hf-id="hf-i9i1" class="h1">既是用户输入，也承载 tool_</div><div data-hf-id="hf-bpje" class="h2">既是用户输入，也承载 tool_result——在 API 协议</div>
+    </div></div></div><div data-hf-id="hf-90pl" id="b02_async_beat25_wrap" class="beat clip" data-start="138.200" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-ymaj" class="panel" data-beat="b02_async_beat25"><div data-hf-id="hf-tmee" class="panel-body" id="b02_async_beat25">
+      <div data-hf-id="hf-ns7j" class="kicker">FLOW</div>
+      <div data-hf-id="hf-71u9" class="h1">想 → 调 → 收 → 再想</div><div data-hf-id="hf-35sx" class="h2">一次脉搏</div>
+    </div></div></div><div data-hf-id="hf-99vj" id="b02_async_beat26_wrap" class="beat clip" data-start="144.100" data-duration="5.200" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-pyeo" class="panel" data-beat="b02_async_beat26"><div data-hf-id="hf-poad" class="panel-body" id="b02_async_beat26">
+      <div data-hf-id="hf-xi38" class="kicker">KEY</div>
+      <div data-hf-id="hf-wvvj" class="h1">sage 可以同时带文本和 to</div><div data-hf-id="hf-88tk" class="h2">sage 可以同时带文本和 tool_use，边说边动手。</div>
+    </div></div></div><div data-hf-id="hf-rxaf" id="b02_async_beat27_wrap" class="beat clip" data-start="149.300" data-duration="5.550" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-mo3d" class="panel" data-beat="b02_async_beat27"><div data-hf-id="hf-owmk" class="panel-body" id="b02_async_beat27">
+      <div data-hf-id="hf-nhie" class="kicker">SUM</div>
+      <div data-hf-id="hf-gxh3" class="h1">SystemMessage </div><div data-hf-id="hf-6l3w" class="h2">SystemMessage 不进 API，只做第四面墙。</div>
+    </div></div></div><div data-hf-id="hf-4ba1" id="b02_async_beat28_wrap" class="beat clip" data-start="154.850" data-duration="5.900" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-5ft2" class="panel" data-beat="b02_async_beat28"><div data-hf-id="hf-kyij" class="panel-body" id="b02_async_beat28">
+      <div data-hf-id="hf-x3s7" class="kicker">KEY</div>
+      <div data-hf-id="hf-n9qx" class="h1">Attachment 与 Pro</div><div data-hf-id="hf-ulgz" class="h2">Attachment 与 Progress 分别承载附件通知和工</div>
+    </div></div></div><div data-hf-id="hf-wb8l" id="b02_async_beat29_wrap" class="beat clip" data-start="160.750" data-duration="4.418" data-track-index="1" style="position:absolute;inset:0"><div data-hf-id="hf-dfw7" class="panel" data-beat="b02_async_beat29"><div data-hf-id="hf-h0ei" class="panel-body" id="b02_async_beat29">
+      <div data-hf-id="hf-yapa" class="kicker">KEY</div>
+      <div data-hf-id="hf-ssrg" class="h1">记住：事件是脉搏，消息是可归档的</div><div data-hf-id="hf-8x59" class="h2">记住：事件是脉搏，消息是可归档的病历。什么叫一轮 Turn？</div>
     </div></div></div>
-  <div class="grain"></div><div class="vignette"></div>
+  <div data-hf-id="hf-h60x" class="grain"></div><div data-hf-id="hf-q7bi" class="vignette"></div>
 </div>
 <script>
 window.__timelines = window.__timelines || {};
@@ -208,26 +248,32 @@ tl.fromTo("#b02_async_beat3 .h1", {opacity:0,y:28,scale:0.94}, {opacity:1,y:0,sc
 tl.fromTo("#b02_async_beat3 .h2", {opacity:0,y:18}, {opacity:1,y:0,duration:0.35}, 16.730);
 tl.to("#b02_async_beat3", {opacity:0,y:-12,duration:0.28}, 21.300);
 tl.fromTo("#b02_async_beat4", {opacity:0}, {opacity:1,duration:0.2}, 21.650);
-tl.fromTo("#b02_async_beat4 .pause-card", {opacity:0,scale:0.92}, {opacity:1,scale:1,duration:0.4,ease:"power2.out"}, 21.650);
+tl.fromTo("#b02_async_beat4 .h1", {opacity:0,y:24}, {opacity:1,y:0,duration:0.4}, 21.730);
+tl.fromTo("#b02_async_beat4 .h2", {opacity:0,y:16}, {opacity:1,y:0,duration:0.35}, 21.950);
+tl.fromTo("#b02_async_beat4 .async-node", {opacity:0,y:24}, {opacity:1,y:0,duration:0.38,stagger:0.14,ease:"power2.out"}, 22.250);
+tl.fromTo("#b02_async_beat4 .async-arrow", {opacity:0,x:-8}, {opacity:1,x:0,duration:0.24,stagger:0.14}, 22.390);
 tl.to("#b02_async_beat4", {opacity:0,duration:0.3}, 26.850);
-tl.fromTo("#b02_async_flash4", {opacity:0}, {opacity:0.35,duration:0.06}, 21.650);
-tl.to("#b02_async_flash4", {opacity:0,duration:0.25}, 21.710);
 tl.fromTo("#b02_async_beat5", {opacity:0}, {opacity:1,duration:0.2}, 27.200);
 tl.fromTo("#b02_async_beat5 .kicker", {opacity:0,x:-20}, {opacity:1,x:0,duration:0.3}, 27.200);
-tl.fromTo("#b02_async_beat5 .h1", {opacity:0,y:28,scale:0.94}, {opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"}, 27.280);
-tl.fromTo("#b02_async_beat5 .h2", {opacity:0,y:18}, {opacity:1,y:0,duration:0.35}, 27.480);
+tl.fromTo("#b02_async_beat5 .h1", {opacity:0,y:24}, {opacity:1,y:0,duration:0.4}, 27.280);
+tl.fromTo("#b02_async_beat5 .h2", {opacity:0,y:16}, {opacity:1,y:0,duration:0.35}, 27.480);
+tl.fromTo("#b02_async_beat5 .async-node", {opacity:0,y:24}, {opacity:1,y:0,duration:0.38,stagger:0.14,ease:"power2.out"}, 27.800);
+tl.fromTo("#b02_async_beat5 .async-arrow", {opacity:0,x:-8}, {opacity:1,x:0,duration:0.24,stagger:0.14}, 27.940);
 tl.to("#b02_async_beat5", {opacity:0,y:-12,duration:0.28}, 32.750);
 tl.fromTo("#b02_async_flash5", {opacity:0}, {opacity:0.35,duration:0.06}, 27.200);
 tl.to("#b02_async_flash5", {opacity:0,duration:0.25}, 27.260);
 tl.fromTo("#b02_async_beat6", {opacity:0}, {opacity:1,duration:0.2}, 33.100);
 tl.fromTo("#b02_async_beat6 .kicker", {opacity:0,x:-20}, {opacity:1,x:0,duration:0.3}, 33.100);
-tl.fromTo("#b02_async_beat6 .h1", {opacity:0,y:28,scale:0.94}, {opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"}, 33.180);
-tl.fromTo("#b02_async_beat6 .h2", {opacity:0,y:18}, {opacity:1,y:0,duration:0.35}, 33.380);
+tl.fromTo("#b02_async_beat6 .h1", {opacity:0,y:24}, {opacity:1,y:0,duration:0.4}, 33.180);
+tl.fromTo("#b02_async_beat6 .async-row", {opacity:0,x:-22}, {opacity:1,x:0,duration:0.34,stagger:0.22,ease:"power2.out"}, 33.450);
 tl.to("#b02_async_beat6", {opacity:0,y:-12,duration:0.28}, 37.950);
 tl.fromTo("#b02_async_beat7", {opacity:0}, {opacity:1,duration:0.2}, 38.300);
 tl.fromTo("#b02_async_beat7 .kicker", {opacity:0,x:-20}, {opacity:1,x:0,duration:0.3}, 38.300);
-tl.fromTo("#b02_async_beat7 .h1", {opacity:0,y:28,scale:0.94}, {opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"}, 38.380);
-tl.fromTo("#b02_async_beat7 .h2", {opacity:0,y:18}, {opacity:1,y:0,duration:0.35}, 38.580);
+tl.fromTo("#b02_async_beat7 .h1", {opacity:0,y:24}, {opacity:1,y:0,duration:0.4}, 38.380);
+tl.fromTo("#b02_async_beat7 .async-node", {opacity:0,y:20}, {opacity:1,y:0,duration:0.38,stagger:0.2,ease:"power2.out"}, 38.700);
+tl.fromTo("#b02_async_beat7 .async-arrow", {opacity:0,x:-8}, {opacity:1,x:0,duration:0.24,stagger:0.14}, 38.880);
+tl.fromTo("#b02_async_pulse", {opacity:0,scale:0.6,x:0}, {opacity:1,scale:1,x:120,duration:1.5,ease:"power1.inOut",repeat:1,yoyo:true}, 39.050);
+tl.fromTo("#b02_async_beat7 .async-limit i", {opacity:0.25}, {opacity:1,duration:0.25,stagger:0.12}, 39.250);
 tl.to("#b02_async_beat7", {opacity:0,y:-12,duration:0.28}, 43.500);
 tl.fromTo("#b02_async_beat8", {opacity:0}, {opacity:1,duration:0.2}, 43.850);
 tl.fromTo("#b02_async_beat8 .kicker", {opacity:0,x:-20}, {opacity:1,x:0,duration:0.3}, 43.850);

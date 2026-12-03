@@ -9,6 +9,7 @@ store an unverified field that would make the committed reports stale.
 from __future__ import annotations
 
 import hashlib
+from html.parser import HTMLParser
 import math
 import re
 import subprocess
@@ -17,13 +18,6 @@ from pathlib import Path
 from .model import VideoError, format_base
 from .voice import normalized
 
-ROOT_DIV = re.compile(
-    r'<div id="root"[^>]*data-duration="([\d.]+)"[^>]*'
-    r'data-width="(\d+)"[^>]*data-height="(\d+)"[^>]*data-fps="(\d+)"')
-CLIP = re.compile(r"<div class=\"clip\"([^>]*)>")
-ATTR = re.compile(r'data-([a-z-]+)="([^"]*)"')
-AUDIO = re.compile(r"<audio[^>]*>")
-TAG_ATTR = re.compile(r'([a-z-]+)="([^"]*)"')
 CAPTION_TIME = re.compile(
     r"^\s*(?:(\d+):)?(\d{1,2}):(\d{1,2})[.,](\d{1,3})\s*-->\s*"
     r"(?:(\d+):)?(\d{1,2}):(\d{1,2})[.,](\d{1,3})")
@@ -33,44 +27,86 @@ KEYFRAME_POINTS = (0.1, 0.5, 0.9)
 VIDEO_DURATION_TOLERANCE_S = 0.1
 
 
+class _IndexTags(HTMLParser):
+    """Extract composition metadata without retaining unrelated HTML tags."""
+
+    def __init__(self, path: Path):
+        super().__init__()
+        self.path = path
+        self.root = None
+        self.scenes: list[dict] = []
+        self.audio = {"path": "", "duration_s": 0.0}
+        self.has_audio = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "div" and attrs.get("id") == "root" and self.root is None:
+            self.root = attrs
+        elif (tag == "div" and "clip" in (attrs.get("class") or "").split()
+              and attrs.get("data-track-index") == "1"):
+            self.scenes.append(self._scene(attrs))
+        elif tag == "audio" and attrs.get("data-duration") and not self.has_audio:
+            duration = self._number(attrs["data-duration"], "audio duration")
+            self.audio = {"path": attrs.get("src", ""),
+                          "duration_s": round(duration, 3)}
+            self.has_audio = True
+
+    def _number(self, value, field) -> float:
+        try:
+            number = float(value)
+        except (TypeError, ValueError) as exc:
+            raise VideoError(f"{self.path}: invalid {field}: {value!r}") from exc
+        if not math.isfinite(number) or number < 0:
+            raise VideoError(f"{self.path}: invalid {field}: {value!r}")
+        return number
+
+    def _scene(self, attrs: dict) -> dict:
+        scene_id = attrs.get("data-composition-id", "")
+        where = f"clip {scene_id!r}" if scene_id else "clip"
+        return {
+            "id": scene_id,
+            "source": attrs.get("data-composition-src", ""),
+            "start_s": round(self._number(attrs.get("data-start", 0),
+                                           f"{where} start"), 3),
+            "duration_s": round(self._number(attrs.get("data-duration", 0),
+                                              f"{where} duration"), 3),
+        }
+
+
 def parse_index(path: Path) -> dict:
-    text = path.read_text(encoding="utf-8")
-    root = ROOT_DIV.search(text)
-    if not root:
+    parser = _IndexTags(path)
+    with path.open(encoding="utf-8") as source:
+        while chunk := source.read(64 * 1024):
+            parser.feed(chunk)
+    parser.close()
+    root = parser.root
+    if root is None:
         raise VideoError(f"{path}: cannot read the composition root")
-    duration, width, height, fps = root.groups()
-    scenes = []
-    for match in CLIP.finditer(text):
-        attrs = dict(ATTR.findall(match.group(1)))
-        if attrs.get("track-index") != "1":
-            continue
-        scenes.append({
-            "id": attrs.get("composition-id", ""),
-            "source": attrs.get("composition-src", ""),
-            "start_s": round(float(attrs.get("start", 0)), 3),
-            "duration_s": round(float(attrs.get("duration", 0)), 3),
-        })
+    try:
+        duration = float(root["data-duration"])
+        width, height, fps = (int(root[name]) for name in
+                              ("data-width", "data-height", "data-fps"))
+        if not math.isfinite(duration) or min(duration, width, height, fps) <= 0:
+            raise ValueError("dimensions, duration and fps must be positive")
+    except (KeyError, TypeError, ValueError) as exc:
+        raise VideoError(f"{path}: invalid composition root metadata: {exc}") from exc
+    scenes = parser.scenes
     scenes.sort(key=lambda scene: scene["start_s"])
-    audio = {"path": "", "duration_s": 0.0}
-    for match in AUDIO.finditer(text):
-        attrs = dict(TAG_ATTR.findall(match.group(0)))
-        if attrs.get("data-duration"):
-            audio = {
-                "path": attrs.get("src", ""),
-                "duration_s": round(float(attrs["data-duration"]), 3),
-            }
-            break
     return {
         "width": int(width),
         "height": int(height),
         "fps": int(fps),
         "duration_s": round(float(duration), 3),
         "scenes": scenes,
-        "audio": audio,
+        "audio": parser.audio,
     }
 
 
 def _seconds(hours, minutes, seconds, fraction) -> float:
+    minute_value = int(minutes)
+    second_value = int(seconds)
+    if minute_value >= 60 or second_value >= 60:
+        raise ValueError("minute and second fields must be below 60")
     return round(int(hours or 0) * 3600 + int(minutes) * 60 + int(seconds)
                  + int(fraction.ljust(3, "0")) / 1000, 3)
 
@@ -97,8 +133,17 @@ def parse_captions(path: Path) -> list[dict]:
         if match:
             flush()
             groups = match.groups()
-            current = {"start": _seconds(*groups[:4]),
-                       "end": _seconds(*groups[4:])}
+            cue_number = len(cues) + 1
+            try:
+                start = _seconds(*groups[:4])
+                end = _seconds(*groups[4:])
+            except ValueError as exc:
+                raise VideoError(
+                    f"{path}: invalid cue {cue_number} timestamp: {exc}") from exc
+            if end <= start:
+                raise VideoError(
+                    f"{path}: cue {cue_number} end must follow its start")
+            current = {"start": start, "end": end}
         elif current is not None:
             if line.strip():
                 body.append(line)

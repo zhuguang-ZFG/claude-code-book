@@ -1,0 +1,121 @@
+{
+  "sceneId": "scene-10",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "早段预处理优先做低代价的处理",
+  "sceneDurationMs": 29039,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "工具预算与裁剪",
+      "sequence": 1,
+      "narrativeRole": "先约束工具输出，再裁剪历史消息",
+      "subtitle": "七步预处理是上下文的「压力梯」， 顺序刻意从轻到重。 一， 工具结果预算， 超长输出先截断或外置。 二， Snip， 按消息级裁历史。",
+      "type": "object",
+      "region": {
+        "x": 205,
+        "y": 375,
+        "width": 460,
+        "height": 270
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 12196,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 650,
+            "y": 375,
+            "width": 15,
+            "height": 235
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          435,
+          510
+        ],
+        "end": [
+          665,
+          510
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "轻量压缩",
+      "sequence": 2,
+      "narrativeRole": "尽可能保留缓存的轻量压缩",
+      "subtitle": "三， Microcompact， 缓存友好的轻量压缩， 尽量别把 API 侧已缓 存 token 整段作废 。",
+      "type": "object",
+      "region": {
+        "x": 650,
+        "y": 285,
+        "width": 300,
+        "height": 325
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 12196,
+        "durationMs": 9614,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 875,
+            "y": 285,
+            "width": 75,
+            "height": 325
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          800,
+          447.5
+        ],
+        "end": [
+          950,
+          447.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "摘要折叠",
+      "sequence": 3,
+      "narrativeRole": "将长对话折叠成高密度摘要",
+      "subtitle": "四， Context Coll apse， 把一段对话收成更高密度的摘要图。",
+      "type": "object",
+      "region": {
+        "x": 875,
+        "y": 230,
+        "width": 625,
+        "height": 420
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 21810,
+        "durationMs": 6729,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1187.5,
+          440
+        ],
+        "end": [
+          1500,
+          440
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

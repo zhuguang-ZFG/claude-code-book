@@ -1,0 +1,121 @@
+{
+  "sceneId": "scene-14",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "每个会话要有自己的闭包",
+  "sceneDurationMs": 30018,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "独立会话车厢",
+      "sequence": 1,
+      "narrativeRole": "建立每次对话独立的会话实例",
+      "subtitle": "为什么坚持函数式生成器， 而不是 class？ 每次对话一个新闭包， 没有实例字段串味； yield 自带背压；",
+      "type": "object",
+      "region": {
+        "x": 145,
+        "y": 365,
+        "width": 390,
+        "height": 275
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 8966,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 515,
+            "y": 365,
+            "width": 20,
+            "height": 275
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          145,
+          502
+        ],
+        "end": [
+          535,
+          502
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "暂停与组合",
+      "sequence": 2,
+      "narrativeRole": "表现背压、收尾和子循环组合",
+      "subtitle": "return 走 fin ally； yield 星号把子循环 的事件与终值一起委托上来 。",
+      "type": "object",
+      "region": {
+        "x": 515,
+        "y": 330,
+        "width": 420,
+        "height": 325
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 8966,
+        "durationMs": 7242,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 930,
+            "y": 345,
+            "width": 5,
+            "height": 285
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          515,
+          492
+        ],
+        "end": [
+          935,
+          492
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "隔离共享状态",
+      "sequence": 3,
+      "narrativeRole": "把禁止跨会话共享的状态隔离开",
+      "subtitle": "反模式警告写在这里： 别把对话状态塞进全局变量 或长寿命实例字段。 全局杀并发测试， 实例字段让多会话互相踩。 闭包是最安全的舆厢。",
+      "type": "object",
+      "region": {
+        "x": 930,
+        "y": 345,
+        "width": 510,
+        "height": 285
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 16368,
+        "durationMs": 13150,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          930,
+          487
+        ],
+        "end": [
+          1440,
+          487
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

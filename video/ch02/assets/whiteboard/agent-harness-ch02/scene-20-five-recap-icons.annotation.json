@@ -1,0 +1,198 @@
+{
+  "sceneId": "scene-20",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "用五个意象回顾循环",
+  "sceneDurationMs": 25551,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "生成器骨架",
+      "sequence": 1,
+      "narrativeRole": "回顾异步生成器是循环骨架",
+      "subtitle": "收五句。 一， AsyncGenerat or 是 Agent 循 环的骨架， 不是「也可以用」的语法糖。",
+      "type": "object",
+      "region": {
+        "x": 655,
+        "y": 130,
+        "width": 290,
+        "height": 485
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 8727,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 655,
+            "y": 500,
+            "width": 115,
+            "height": 115
+          },
+          {
+            "x": 930,
+            "y": 500,
+            "width": 15,
+            "height": 115
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          800,
+          372.5
+        ],
+        "end": [
+          945,
+          372.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "预算阶梯",
+      "sequence": 2,
+      "narrativeRole": "回顾由轻到重的预算预处理",
+      "subtitle": "二， 预处理管线从轻到重， 守住 token 预算。",
+      "type": "object",
+      "region": {
+        "x": 205,
+        "y": 290,
+        "width": 450,
+        "height": 325
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 8887,
+        "durationMs": 5038,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 410,
+            "y": 500,
+            "width": 245,
+            "height": 115
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          430,
+          452.5
+        ],
+        "end": [
+          655,
+          452.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "可追踪状态",
+      "sequence": 3,
+      "narrativeRole": "回顾状态转换记录",
+      "subtitle": "三， 状态可变， 转换可追。",
+      "type": "object",
+      "region": {
+        "x": 945,
+        "y": 290,
+        "width": 350,
+        "height": 310
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 13925,
+        "durationMs": 2519,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 945,
+            "y": 500,
+            "width": 350,
+            "height": 100
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          1120,
+          445
+        ],
+        "end": [
+          1295,
+          445
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_04",
+      "label": "依赖插座",
+      "sequence": 4,
+      "narrativeRole": "回顾注入依赖如何支撑测试",
+      "subtitle": "四， QueryDeps 让测 试成为工程而不是苦行。",
+      "type": "object",
+      "region": {
+        "x": 410,
+        "y": 500,
+        "width": 360,
+        "height": 265
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 16444,
+        "durationMs": 5248,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          590,
+          632.5
+        ],
+        "end": [
+          770,
+          632.5
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_05",
+      "label": "细粒度终止",
+      "sequence": 5,
+      "narrativeRole": "回顾终止原因与失败处理",
+      "subtitle": "五， 终止原因要细， 失败也要体面。",
+      "type": "object",
+      "region": {
+        "x": 930,
+        "y": 500,
+        "width": 430,
+        "height": 235
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 21692,
+        "durationMs": 3359,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1145,
+          617.5
+        ],
+        "end": [
+          1360,
+          617.5
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

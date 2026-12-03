@@ -1,0 +1,160 @@
+{
+  "sceneId": "scene-17",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "其他继续原因也要可追溯",
+  "sceneDurationMs": 34372,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "紧急压缩",
+      "sequence": 1,
+      "narrativeRole": "由预防转为紧急压缩重试",
+      "subtitle": "reactive_com pact_retry： 预防性压缩挡不住溢出时的 紧急刹车。",
+      "type": "object",
+      "region": {
+        "x": 165,
+        "y": 340,
+        "width": 320,
+        "height": 275
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 7658,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 470,
+            "y": 340,
+            "width": 15,
+            "height": 275
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          165,
+          477
+        ],
+        "end": [
+          485,
+          477
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "折叠排水",
+      "sequence": 2,
+      "narrativeRole": "执行更细粒度的折叠恢复",
+      "subtitle": "collapse_dra in_retry： 更细粒度的折叠排水恢复。",
+      "type": "object",
+      "region": {
+        "x": 470,
+        "y": 335,
+        "width": 330,
+        "height": 285
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 7658,
+        "durationMs": 6318,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 785,
+            "y": 335,
+            "width": 15,
+            "height": 285
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          470,
+          477
+        ],
+        "end": [
+          800,
+          477
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "Hook 拦回",
+      "sequence": 3,
+      "narrativeRole": "遇到阻止 Hook 后回注信息供模型调整",
+      "subtitle": "stop_hook_bl ocking： Stop hook 拦停 后把信息注回， 让模型有机会换策略。",
+      "type": "object",
+      "region": {
+        "x": 785,
+        "y": 325,
+        "width": 330,
+        "height": 295
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 14136,
+        "durationMs": 7894,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 1090,
+            "y": 325,
+            "width": 25,
+            "height": 295
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          785,
+          472
+        ],
+        "end": [
+          1115,
+          472
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_04",
+      "label": "预算与黑匣子",
+      "sequence": 4,
+      "narrativeRole": "提醒剩余预算并把转换原因记录下来",
+      "subtitle": "token_budget _continuatio n： 预算提醒， 不是粗暴掐断。 每条路径写清 trans ition reason ， 异常时就是黑匣子。",
+      "type": "object",
+      "region": {
+        "x": 1090,
+        "y": 325,
+        "width": 400,
+        "height": 300
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 22030,
+        "durationMs": 11842,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1090,
+          475
+        ],
+        "end": [
+          1490,
+          475
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "vol01-04a",
+  "title": "同一条 git status，为什么有时还要问你？",
+  "next": "卷一 04B · 权限规则怎么判",
+  "records": "参数 / 命中的规则 / 调用上下文 / 审批 / 执行回条",
+  "task": "暂停在第 7 幕。确认单已送出，没人点击。填上当前状态和是否有执行回条，再用案例 D 核对。",
+  "scenes": [
+    {"id": 1, "layout": "opening", "beats": [["咱们要补查一下网关", "request", "git status"], ["先弹出一张确认单", "prompt", "确认单已送出"], ["退回起点", "rewind", "回到输入校验"]], "writing": "跟着笔看看", "takeaway": "先查停在哪一步", "hold_seconds": 3},
+    {"id": 2, "layout": "input", "beats": [["命令那格空着", "missing", "缺少 command"], ["退回参数错误", "error", "参数错误"], ["把 git status 填进去", "valid", "输入有效"]], "writing": "你在日志里", "takeaway": "参数填完整再交单", "hold_seconds": 2},
+    {"id": 3, "layout": "rules", "beats": [["第一张规则说允许", "allow", "规则：允许"], ["明确禁止这条命令", "deny", "规则：拒绝"], ["只剩允许这一张时", "clear", "转到执行前复核"]], "writing": "记下规则的次序", "takeaway": "拒绝放在最前面", "hold_seconds": 2},
+    {"id": 4, "layout": "context", "beats": [["没有规则命中", "unmatched", "规则未命中"], ["写的是预览库", "repository", "目录：预览库"], ["送出一张确认单", "ask", "等待人工确认"]], "writing": "再看命令那一行", "takeaway": "把工作目录也记下来", "hold_seconds": 2},
+    {"id": 5, "layout": "approval", "beats": [["停在待确认", "waiting", "待确认"], ["你选了拒绝", "declined", "用户拒绝"], ["你点本次允许", "approved", "本次允许 → 执行前复核"], ["模拟工具收了一次命令", "returned", "复核通过 → 执行回条"]], "writing": "这三种记录", "takeaway": "执行了要有回条", "hold_seconds": 2},
+    {"id": 6, "layout": "recheck", "beats": [["批准时的命令和目录", "approved", "获准目录：预览库"], ["预览库换成归档库", "changed", "执行目标：归档库"], ["目录对不上", "hold", "请求有变化，停止执行"]], "writing": "下回要是你改了参数", "takeaway": "换了目标重新查", "hold_seconds": 2},
+    {"id": 7, "layout": "prediction", "beats": [["命令填好了", "input", "输入有效"], ["弹出确认单", "prompt", "确认已送出"], ["没人点", "none", "审批未回复"]], "writing": "你要在交接时", "takeaway": "暂停，填状态和回条", "hold_seconds": 9},
+    {"id": 8, "layout": "answer", "beats": [["最后一条记录就是待确认", "waiting", "待确认 · 无执行回条"], ["我点本次允许", "approved", "批准 · 目录一致"], ["回条里写着工作区干净", "returned", "已执行 · 工作区干净"]], "writing": "练习包里能试", "takeaway": "先看最后一条记录", "hold_seconds": 2},
+    {"id": 9, "layout": "recap", "beats": [["先问命令填对没", "input", "校验参数"], ["再找命中的规则", "rule", "匹配规则"], ["看看这次调用带着什么上下文", "context", "评估上下文"], ["看到待确认", "approval", "必要时确认"]], "writing": "你可以拿练习", "takeaway": "沿着记录找到停下的地方", "hold_seconds": 3}
+  ]
+}

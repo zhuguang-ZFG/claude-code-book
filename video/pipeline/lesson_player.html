@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{TITLE}} · 小电讲电路</title>
+<style>
+* { box-sizing:border-box } body { margin:0; background:#f6f0e4; color:#222b32; font:17px/1.65 system-ui,sans-serif }
+main { max-width:1080px; margin:auto; padding:24px } h1 { font-size:clamp(1.6rem,4vw,2.65rem); line-height:1.2; margin:.2em 0 .5em }
+.brand,time,a { color:#245e7b } video { width:100%; aspect-ratio:16/9; background:#222b32; border-radius:8px; display:block }
+nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:8px }
+button { padding:9px 12px; background:#fffcf5; color:inherit; border:1px solid #9f9c92; border-radius:6px; font:inherit; text-align:left; cursor:pointer }
+button[aria-current=true] { border-color:#245e7b; background:#e1eef0 } time { font-variant-numeric:tabular-nums; margin-right:.35em }
+summary { cursor:pointer } table { border-collapse:collapse; width:100% } th,td { text-align:left; vertical-align:top; padding:8px; border-bottom:1px solid #aaa }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#fffaf0; padding:10px } :focus-visible { outline:3px solid #286c8c; outline-offset:2px }
+@media (max-width:500px) { main { padding:14px } }
+</style></head><body><main>
+<p class="brand">小电讲电路 · 驭者 · 卷一 {{EPISODE}}</p><h1>{{TITLE}}</h1>
+<video id="lesson" controls playsinline preload="metadata" poster="cover.png" src="{{STEM}}.mp4" aria-label="{{TITLE}}"></video>
+<p><a href="{{STEM}}.mp4" download>成片</a> · <a href="{{STEM}}.srt" download>字幕</a> · <a href="exercise.zip" download>离线练习</a> · <a href="chapters.txt">章节时间表</a></p>
+<h2>本集目录</h2><nav aria-label="章节跳转">{{BUTTONS}}</nav><p id="status" role="status" hidden></p>
+<h2>动手试试</h2><p>{{TASK}}</p>
+<details><summary>展开四个案例的结果</summary><table><thead><tr><th>案例</th><th>{{RECORDS}}</th></tr></thead><tbody>{{ANSWERS}}</tbody></table></details>
+<p>下一集　{{NEXT}}</p></main>
+<script>
+const video=document.querySelector('video'), buttons=[...document.querySelectorAll('[data-time]')];
+function highlight(){const current=buttons.filter(b=>Number(b.dataset.time)<=video.currentTime+.005).at(-1);buttons.forEach(b=>b.setAttribute('aria-current',String(b===current)));}
+buttons.forEach(button=>button.addEventListener('click',()=>{const jump=()=>{video.currentTime=Number(button.dataset.time);highlight();};if(video.readyState)jump();else video.addEventListener('loadedmetadata',jump,{once:true});}));
+video.addEventListener('timeupdate',highlight);video.addEventListener('error',()=>{const status=document.querySelector('#status');status.hidden=false;status.textContent='视频暂时无法播放，请检查成片是否在播放器旁边。';});highlight();
+</script></body></html>

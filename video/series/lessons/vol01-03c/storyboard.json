@@ -1,0 +1,444 @@
+{
+  "id": "vol01-03c",
+  "title": "先找工具，再翻开说明书",
+  "level": "工具发现与加载",
+  "volume": "卷一 · 御舆",
+  "next": "03D · 工具筛选与配置",
+  "sources": [
+    "第一部分-基础篇/03-工具系统-Agent的双手.md",
+    "examples/harness/tool_visibility.py",
+    "examples/harness/tool_roundtrip.py",
+    "examples/harness/tool-visibility.md"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "hook",
+      "objective": "找到说明，再交到这次请求",
+      "beats": [
+        [
+          "先查目录",
+          "search",
+          "找到摘要"
+        ],
+        [
+          "再翻开参数页",
+          "load",
+          "加载完整定义"
+        ],
+        [
+          "接着准备新请求",
+          "request",
+          "本轮实际提供"
+        ],
+        [
+          "最后才谈具体执行",
+          "execute",
+          "检查权限和结果"
+        ]
+      ],
+      "takeaway": "找到说明，再交到这次请求",
+      "writing": "这次把查找",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 2,
+      "layout": "summary",
+      "objective": "摘要找方向，参数页看填法",
+      "beats": [
+        [
+          "先看摘要卡",
+          "summary",
+          "名称和用途"
+        ],
+        [
+          "再看参数页",
+          "schema",
+          "输入约束"
+        ],
+        [
+          "把摘要放在目录架上",
+          "index",
+          "分开保存"
+        ],
+        [
+          "搜索结果和加载结果",
+          "records",
+          "两份记录"
+        ]
+      ],
+      "takeaway": "摘要找方向，参数页看填法",
+      "writing": "先记住它们",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 3,
+      "layout": "initial",
+      "objective": "发现入口也占一份说明",
+      "beats": [
+        [
+          "第一份请求",
+          "initial",
+          "stock + discover"
+        ],
+        [
+          "完整定义暂时不放",
+          "deferred",
+          "reserve 尚未提供"
+        ],
+        [
+          "同时存在",
+          "coexist",
+          "发现 / 已提供 / 待加载"
+        ],
+        [
+          "离线实验",
+          "scope",
+          "教学拆解，调用由脚本指定"
+        ]
+      ],
+      "takeaway": "发现入口也占一份说明",
+      "writing": "具体产品怎样",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 4,
+      "layout": "prediction",
+      "objective": "搜索命中，还没有办业务",
+      "beats": [
+        [
+          "现在搜索预留",
+          "search",
+          "query: 预留"
+        ],
+        [
+          "用途摘要",
+          "found",
+          "命中 reserve"
+        ],
+        [
+          "库存，仍然是五本",
+          "inventory",
+          "执行 0；库存 5"
+        ],
+        [
+          "会发生什么",
+          "question",
+          "此时直接调用能成功吗？"
+        ]
+      ],
+      "takeaway": "搜索命中，还没有办业务",
+      "writing": "想好了再往下看",
+      "hold_seconds": 5
+    },
+    {
+      "id": 5,
+      "layout": "load",
+      "objective": "加载说明，不会扣库存",
+      "beats": [
+        [
+          "接下来加载 reserve",
+          "load",
+          "取出完整定义"
+        ],
+        [
+          "两个必填字段",
+          "schema",
+          "sku / quantity"
+        ],
+        [
+          "库存仍然是五本",
+          "inventory",
+          "加载没有预留"
+        ],
+        [
+          "不是下载程序",
+          "scope",
+          "从内存复制定义"
+        ]
+      ],
+      "takeaway": "加载说明，不会扣库存",
+      "writing": "先把参数页展开",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 6,
+      "layout": "stale",
+      "objective": "加载记录要对上实际请求",
+      "beats": [
+        [
+          "加载记录已经有",
+          "loaded",
+          "loaded: reserve"
+        ],
+        [
+          "旧请求里仍然只有",
+          "old",
+          "stock + discover"
+        ],
+        [
+          "结果返回本轮未提供",
+          "blocked",
+          "not_offered"
+        ],
+        [
+          "两份记录并排",
+          "compare",
+          "加载记录 ≠ 请求快照"
+        ]
+      ],
+      "takeaway": "加载记录要对上实际请求",
+      "writing": "遇到类似问题",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "blocked"
+      ]
+    },
+    {
+      "id": 7,
+      "layout": "ready",
+      "objective": "请求接上定义，再检查执行",
+      "beats": [
+        [
+          "新请求里保留",
+          "request",
+          "加入 reserve"
+        ],
+        [
+          "权限也允许",
+          "allow",
+          "allow"
+        ],
+        [
+          "两本书移到预留区",
+          "move",
+          "库存 5 → 3"
+        ],
+        [
+          "旧请求保持原样",
+          "old",
+          "旧快照未改写"
+        ]
+      ],
+      "takeaway": "请求接上定义，再检查执行",
+      "writing": "先把这一条",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 8,
+      "layout": "denied",
+      "objective": "发现工具，不代表批准动作",
+      "beats": [
+        [
+          "新请求也带了",
+          "request",
+          "本轮提供 reserve"
+        ],
+        [
+          "只把权限改成拒绝",
+          "deny",
+          "permission_denied"
+        ],
+        [
+          "执行零次",
+          "inventory",
+          "执行 0；库存 5"
+        ],
+        [
+          "单独判断",
+          "separate",
+          "发现与授权分别检查"
+        ]
+      ],
+      "takeaway": "发现工具，不代表批准动作",
+      "writing": "咱们在画面上",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "deny"
+      ]
+    },
+    {
+      "id": 9,
+      "layout": "miss",
+      "objective": "空结果，先查范围和关键词",
+      "beats": [
+        [
+          "假设搜索配送",
+          "query",
+          "query: 配送"
+        ],
+        [
+          "结果是空列表",
+          "empty",
+          "没有匹配项"
+        ],
+        [
+          "先展开目录",
+          "catalog",
+          "核对已有能力"
+        ],
+        [
+          "改搜预留",
+          "retry",
+          "匹配 reserve"
+        ]
+      ],
+      "takeaway": "空结果，先查范围和关键词",
+      "writing": "今天的搜索",
+      "hold_seconds": 0.8,
+      "sound_events": [
+        "empty"
+      ]
+    },
+    {
+      "id": 10,
+      "layout": "cost",
+      "objective": "先记实际用量，再谈节省",
+      "beats": [
+        [
+          "两种准备方式",
+          "compare",
+          "预先加载 / 按需发现"
+        ],
+        [
+          "字节数",
+          "bytes",
+          "本例实际 JSON 字节"
+        ],
+        [
+          "字节不是",
+          "units",
+          "字节 ≠ token ≠ 耗时"
+        ],
+        [
+          "真正比较时",
+          "measure",
+          "请求、发现次数、服务用量"
+        ]
+      ],
+      "takeaway": "先记实际用量，再谈节省",
+      "writing": "这里先练会",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 11,
+      "layout": "records",
+      "objective": "四份记录，顺着查缺口",
+      "beats": [
+        [
+          "第一份是搜索记录",
+          "search",
+          "搜索：命中了谁"
+        ],
+        [
+          "第二份是加载记录",
+          "load",
+          "加载：取了哪份定义"
+        ],
+        [
+          "第三份是请求快照",
+          "request",
+          "请求：实际提供什么"
+        ],
+        [
+          "第四份是执行结果",
+          "execute",
+          "结果：对照真实状态"
+        ]
+      ],
+      "takeaway": "四份记录，顺着查缺口",
+      "writing": "这里的搜索次数",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 12,
+      "layout": "exercise",
+      "objective": "先写依据，再展开答案",
+      "beats": [
+        [
+          "四个案例",
+          "cases",
+          "A / B / C / D"
+        ],
+        [
+          "五本书开始",
+          "reset",
+          "独立运行"
+        ],
+        [
+          "请你写下停点",
+          "questions",
+          "搜索 / 加载 / 请求 / 执行"
+        ],
+        [
+          "别急着打开答案",
+          "pause",
+          "暂停填写"
+        ]
+      ],
+      "takeaway": "先写依据，再展开答案",
+      "writing": "文件只需要",
+      "hold_seconds": 8
+    },
+    {
+      "id": 13,
+      "layout": "answers",
+      "objective": "错误相同，前面的记录可能不同",
+      "beats": [
+        [
+          "A 只搜到了",
+          "A",
+          "只搜索"
+        ],
+        [
+          "B 已经加载",
+          "B",
+          "使用旧请求"
+        ],
+        [
+          "C 换成了新请求",
+          "C",
+          "权限拒绝"
+        ],
+        [
+          "D 才把搜索",
+          "D",
+          "完整路线成功"
+        ]
+      ],
+      "takeaway": "错误相同，前面的记录可能不同",
+      "writing": "你如果写出了",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 14,
+      "layout": "recap",
+      "objective": "把说明交到这一次请求",
+      "beats": [
+        [
+          "先找到对应摘要",
+          "search",
+          "搜索"
+        ],
+        [
+          "再取出完整定义",
+          "load",
+          "加载"
+        ],
+        [
+          "再放进这一轮请求",
+          "request",
+          "本轮提供"
+        ],
+        [
+          "最后检查权限",
+          "execute",
+          "权限和实际结果"
+        ]
+      ],
+      "takeaway": "把说明交到这一次请求",
+      "writing": "先把今天四个案例",
+      "hold_seconds": 0.8
+    }
+  ]
+}

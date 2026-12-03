@@ -261,6 +261,23 @@ class LegacyCaptionComparison(unittest.TestCase):
         self.assertIn("cue 0: start 0.0 != 0.5", result["mismatches"])
         self.assertIn("cue 0: end 2.0 != 2.5", result["mismatches"])
 
+    def test_invalid_legacy_timestamp_components_are_rejected(self):
+        for timestamp in ("00:60:00,000", "00:00:60,000", "01:60.000"):
+            with self.subTest(timestamp=timestamp), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "captions.srt"
+                path.write_text(f"1\n{timestamp} --> 00:00:02,000\ntext\n",
+                                encoding="utf-8")
+                with self.assertRaisesRegex(model.VideoError, "cue 1"):
+                    timeline.parse_captions(path)
+
+    def test_legacy_cue_end_must_follow_its_start(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "captions.vtt"
+            path.write_text("WEBVTT\n\n00:00:02.000 --> 00:00:01.000\ntext\n",
+                            encoding="utf-8")
+            with self.assertRaisesRegex(model.VideoError, "cue 1"):
+                timeline.parse_captions(path)
+
     def test_equal_joined_text_cannot_hide_words_in_the_wrong_cue(self):
         with tempfile.TemporaryDirectory() as directory:
             chapter = self._chapter(directory)

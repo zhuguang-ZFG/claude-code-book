@@ -1,0 +1,82 @@
+{
+  "sceneId": "scene-01",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "对话循环是 Agent 的心跳",
+  "sceneDurationMs": 33563,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "车厢与脉搏线",
+      "sequence": 1,
+      "narrativeRole": "以马车和脉搏呈现 Harness 的主循环",
+      "subtitle": "大家好， 这里是小电讲电路。 驭者·Agent Har ness 第 02 讲。 上一集我们说清楚： Harness 不是 A PI 套壳， 是能跑、 能停、 能诊断的整车。 这一集拆开发动机的点火节 奏——对话主循环。 书稿给它起了个名字： Agent 的心跳。",
+      "type": "object",
+      "region": {
+        "x": 250,
+        "y": 270,
+        "width": 930,
+        "height": 400
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 21722,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 930,
+            "y": 270,
+            "width": 250,
+            "height": 70
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          715,
+          470
+        ],
+        "end": [
+          1180,
+          470
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "三条候选轨迹",
+      "sequence": 2,
+      "narrativeRole": "旁白提问时展开三条候选实现路径",
+      "subtitle": "先停三秒想一下： 如果你在源码里找「心跳」， 它最可能是什么？ 回调地图？ Promise 链？ 还是一个 async f unction 星号？",
+      "type": "object",
+      "region": {
+        "x": 930,
+        "y": 140,
+        "width": 500,
+        "height": 200
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 21722,
+        "durationMs": 11341,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1180,
+          240
+        ],
+        "end": [
+          1430,
+          240
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

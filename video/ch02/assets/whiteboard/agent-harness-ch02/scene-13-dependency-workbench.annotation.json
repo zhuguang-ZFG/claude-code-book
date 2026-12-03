@@ -1,0 +1,234 @@
+{
+  "sceneId": "scene-13",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "依赖注入把副作用移到循环边界",
+  "sceneDurationMs": 33836,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "检修台与循环边界",
+      "sequence": 1,
+      "narrativeRole": "先建立主循环和依赖注入边界",
+      "subtitle": "主循环能测， 是因为副作用被收进 Qu eryDeps。 四个依赖特别关键：",
+      "type": "object",
+      "region": {
+        "x": 285,
+        "y": 260,
+        "width": 1048,
+        "height": 390
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 5690,
+        "maskPaddingPx": 22,
+        "protectedRegions": [
+          {
+            "x": 400,
+            "y": 330,
+            "width": 200,
+            "height": 210
+          },
+          {
+            "x": 630,
+            "y": 330,
+            "width": 200,
+            "height": 210
+          },
+          {
+            "x": 860,
+            "y": 330,
+            "width": 200,
+            "height": 210
+          },
+          {
+            "x": 1090,
+            "y": 330,
+            "width": 200,
+            "height": 210
+          },
+          {
+            "x": 285,
+            "y": 560,
+            "width": 1048,
+            "height": 90
+          }
+        ]
+      },
+      "handPath": {
+        "start": [
+          285,
+          455
+        ],
+        "end": [
+          1333,
+          455
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "模型调用接口",
+      "sequence": 2,
+      "narrativeRole": "展示可替换的模型调用依赖",
+      "subtitle": "callModel、",
+      "type": "object",
+      "region": {
+        "x": 400,
+        "y": 330,
+        "width": 200,
+        "height": 210
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 5690,
+        "durationMs": 1625,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          400,
+          435
+        ],
+        "end": [
+          600,
+          435
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "轻量压缩接口",
+      "sequence": 3,
+      "narrativeRole": "展示可替换的轻量压缩依赖",
+      "subtitle": "microcompact、",
+      "type": "object",
+      "region": {
+        "x": 630,
+        "y": 330,
+        "width": 200,
+        "height": 210
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 7315,
+        "durationMs": 2113,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          630,
+          435
+        ],
+        "end": [
+          830,
+          435
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_04",
+      "label": "全量摘要接口",
+      "sequence": 4,
+      "narrativeRole": "展示可替换的全量摘要依赖",
+      "subtitle": "autocompact、",
+      "type": "object",
+      "region": {
+        "x": 860,
+        "y": 330,
+        "width": 200,
+        "height": 210
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 9428,
+        "durationMs": 1951,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          860,
+          435
+        ],
+        "end": [
+          1060,
+          435
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_05",
+      "label": "编号接口",
+      "sequence": 5,
+      "narrativeRole": "展示可替换的编号依赖",
+      "subtitle": "uuid。",
+      "type": "object",
+      "region": {
+        "x": 1090,
+        "y": 330,
+        "width": 200,
+        "height": 210
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 11379,
+        "durationMs": 813,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1090,
+          435
+        ],
+        "end": [
+          1290,
+          435
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_06",
+      "label": "重复测试样板",
+      "sequence": 6,
+      "narrativeRole": "从可插拔依赖过渡到测试替身与重复样板的成本",
+      "subtitle": "测试时塞假实现， 不必在每个文件里 spy On 模块。 书稿原话大意： 今天光 callMode l 和 autocomp act， 就在六到八个测试文件里重复样板。 依赖注入把「和外部世界打 交道」的边界钉死， 循环内部才能专心做状态机。",
+      "type": "object",
+      "region": {
+        "x": 285,
+        "y": 560,
+        "width": 1048,
+        "height": 90
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 12352,
+        "durationMs": 20984,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          285,
+          605
+        ],
+        "end": [
+          1333,
+          605
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

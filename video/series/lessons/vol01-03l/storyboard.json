@@ -1,0 +1,18 @@
+{
+  "id": "vol01-03l",
+  "title": "一个工具出了错，旁边那一个要停吗？",
+  "next": "03M · 收到停止请求后，怎么确认工具退出？",
+  "records": "调用编号、结果依赖、共用资源和结束状态",
+  "task": "网关在第一格交出了五，配置盘在第二格才出故障。按暂停，分别写下网关、上传和计划的状态，再用案例 D 核对。",
+  "scenes": [
+    {"id":1,"layout":"hook","beats":[["上集那张报错的回条","first","找回 42 号"],["另一边是十七号","second","17 号还在读"],["你手边就一个停止键","third","先想要不要停"]],"writing":"我先把两张纸分开放","takeaway":"旁边还在忙，要叫它停吗？","hold_seconds":3},
+    {"id":2,"layout":"independent","beats":[["先把网关的工单","first","网关读自己的文件"],["再夹上上传的工单","second","上传读自己的文件"],["你找找看","third","两次读取各管一份"]],"writing":"这里可以先记一句","takeaway":"网关无需等上传的结果","hold_seconds":3},
+    {"id":3,"layout":"missing","beats":[["我把上传的配置拿掉","first","只移走上传配置"],["到第二格","second","上传缺一份文件"],["你看网关那条线","third","网关继续读"]],"writing":"这两张回条各说各的话","takeaway":"文件缺失，网关照常读到五","hold_seconds":3},
+    {"id":4,"layout":"dependency","beats":[["现在加一张小工单","first","多一张计划单"],["我从上传画一条箭头","second","计划要用上传次数"],["来看看四十二号","third","上传报错，计划待着"]],"writing":"再往上一看","takeaway":"等不到次数，计划先不启动","hold_seconds":3},
+    {"id":5,"layout":"shared","beats":[["这回两份文件","first","同一块配置盘"],["顺着两张工单","second","两条线汇到盘上"],["到第二格","third","磁盘故障影响两边"]],"writing":"咱们给仍在用它的网关","takeaway":"共用资源故障，沿线看影响","hold_seconds":3},
+    {"id":6,"layout":"cancel","beats":[["把网关那条线","first","放大网关记录"],["第二格先收到","second","收到停止请求"],["到了第三格","third","确认工具停止"]],"writing":"前后隔一格","takeaway":"请求之后，再核对停止回条","hold_seconds":3},
+    {"id":7,"layout":"report","beats":[["上传那张已经开工","first","上传读盘失败"],["网关已经开工","second","网关确认停止"],["计划一直在等","third","计划未启动"]],"writing":"回去给模型讲时","takeaway":"每张回条都写清状态和原因","hold_seconds":3},
+    {"id":8,"layout":"prediction","beats":[["现在把时间轴拨回去","first","换一次时间顺序"],["这回网关快了一点","second","第一格收到五"],["照旧，第二格","third","第二格磁盘故障"]],"writing":"轮到你收工单了","takeaway":"这三张工单，该怎么记？","hold_seconds":7},
+    {"id":9,"layout":"answer","beats":[["网关在第一格","first","保留网关结果"],["第二格才发现","second","上传失败，计划待着"],["如果下一步","third","需要新结果时再查"]],"writing":"临走前我把这两条线","takeaway":"看结果依赖，再看共用资源","hold_seconds":3}
+  ]
+}

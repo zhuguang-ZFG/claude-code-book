@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小电讲电路 · 新版口语样片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#222b32;font:17px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:auto;padding:24px}h1{font-size:clamp(24px,4vw,38px);margin:6px 0 12px}
+.brand{color:#286c8c;font-weight:700}p{max-width:920px}video{width:100%;aspect-ratio:16/9;background:#222b32;border-radius:12px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}button{font:inherit;color:#222b32;border:1px solid #b9b1a5;background:#fffcf5;border-radius:8px;padding:10px 16px;text-align:left;cursor:pointer}
+button[aria-current=true]{border:2px solid #286c8c;background:#e4eef0}a{color:#286c8c}audio{width:min(100%,680px)}
+details{padding:16px;border:1px solid #d8d0c3;border-radius:10px;margin:16px 0}summary{cursor:pointer;font-weight:650}
+:focus-visible{outline:3px solid #b87727;outline-offset:3px}.note{color:#666d70;font-size:15px}.links{display:flex;flex-wrap:wrap;gap:16px}
+</style>
+<main>
+<div class="brand">小电讲电路 / 第 02 讲</div>
+<h1>按了停止，工具就停了吗？</h1>
+<p>新版前三幕：按一次停止按钮，跟着事件走到界面，再追到工具的取消与清理。{{STYLE}}</p>
+<video id="film" controls preload="metadata" poster="sample-01-00.jpg" aria-label="新版口语样片">
+<source src="{{VIDEO}}" type="video/mp4">
+</video>
+<nav aria-label="跳转到章节">{{NAV}}</nav>
+<p class="note">{{DURATION}} 秒 · 1080p / 30 fps · {{CAPTIONS}} 条内嵌字幕 · 界面和日志为教学示意</p>
+<details>
+<summary>只听新版旁白</summary>
+<p>合成配音：{{VOICE}}，语速 {{RATE}}，音高 {{PITCH}}。此音轨不含提示音。</p>
+<audio id="speech" controls preload="none" src="narration.wav" aria-label="新版旁白"></audio>
+</details>
+<p>审片时可以留意：短句是否像聊天，英文术语是否清楚，按钮、事件与取消信号是否跟得上讲解。</p>
+<p class="note">字幕采用配音服务返回的词边界，并与新稿核对；尚未做独立强制对齐。自动验证不替代主观试听。本页为前三幕样片，整集 v2 尚未制作。</p>
+<div class="links"><a href="{{VIDEO}}" download>保存样片</a><a href="{{SRT}}" download>字幕</a><a href="validation.json">技术检查</a><a href="manifest.json">制作记录</a></div>
+</main>
+<script>
+const film=document.getElementById('film'),speech=document.getElementById('speech');
+const buttons=[...document.querySelectorAll('button[data-time]')];
+function mark(){let active=buttons[0];for(const b of buttons)if(film.currentTime>=Number(b.dataset.time))active=b;for(const b of buttons)b.setAttribute('aria-current',String(b===active));}
+for(const b of buttons)b.addEventListener('click',()=>{film.currentTime=Number(b.dataset.time);mark();});
+film.addEventListener('timeupdate',mark);film.addEventListener('play',()=>speech.pause());speech.addEventListener('play',()=>film.pause());mark();
+</script>
+</html>

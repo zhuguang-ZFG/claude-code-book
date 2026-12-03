@@ -1,0 +1,465 @@
+{
+  "id": "vol01-02d",
+  "title": "不用真实模型，怎样测出该继续还是该停",
+  "level": "工程测试",
+  "volume": "卷一 · 御舆",
+  "next": "02E · 跟着记录定位一次任务卡在哪里",
+  "sources": [
+    "第一部分-基础篇/02-对话循环-Agent的心跳.md",
+    "examples/harness/tool_roundtrip.py",
+    "video/series/lessons/vol01-02d/exercise.py",
+    "video/series/lessons/vol01-02d/test_exercise.py"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "hook",
+      "objective": "认识测试范围",
+      "beats": [
+        [
+          "绿色通过",
+          "green",
+          "现有检查通过"
+        ],
+        [
+          "没有交到下一次请求里",
+          "missing",
+          "漏发工具结果"
+        ],
+        [
+          "故意接一个有缺陷",
+          "fault",
+          "教学故障适配器"
+        ]
+      ],
+      "takeaway": "先问，测试核对了什么",
+      "writing": "先从一个",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 2,
+      "layout": "contracts",
+      "objective": "拆分业务与送达",
+      "beats": [
+        [
+          "还剩三本",
+          "stock",
+          "业务：库存 3"
+        ],
+        [
+          "带进下一次模型请求",
+          "handoff",
+          "交接：结果送达"
+        ],
+        [
+          "只给一次请求机会",
+          "limit",
+          "边界：请求预算 1"
+        ],
+        [
+          "请求副本",
+          "snapshot",
+          "查实际发送快照"
+        ]
+      ],
+      "takeaway": "期望先写清，再看实际记录",
+      "writing": "把期望写在",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 3,
+      "layout": "aaa",
+      "objective": "解释测试和断言",
+      "beats": [
+        [
+          "左边是准备",
+          "arrange",
+          "准备条件"
+        ],
+        [
+          "中间是运行",
+          "act",
+          "执行循环"
+        ],
+        [
+          "右边是核对",
+          "assert",
+          "比较实际与期望"
+        ],
+        [
+          "assertEqual",
+          "code",
+          "assertEqual(actual, expected)"
+        ],
+        [
+          "实际是一",
+          "mismatch",
+          "1 ≠ 3：失败"
+        ]
+      ],
+      "takeaway": "准备、运行、核对",
+      "writing": "先确定要兑现",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 4,
+      "layout": "fake",
+      "objective": "认识预设模型",
+      "beats": [
+        [
+          "第一张要求",
+          "first",
+          "预设：工具调用"
+        ],
+        [
+          "第二张是一句",
+          "second",
+          "预设：结束文本"
+        ],
+        [
+          "保存这次收到的请求",
+          "save",
+          "保存输入副本"
+        ],
+        [
+          "没有真的推理",
+          "scope",
+          "替身不做模型推理"
+        ]
+      ],
+      "takeaway": "替身可控，也有能力边界",
+      "writing": "把替身的能力",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 5,
+      "layout": "prediction",
+      "objective": "预测弱测试漏检",
+      "beats": [
+        [
+          "把结果消息删掉",
+          "drop",
+          "故意漏发结果"
+        ],
+        [
+          "库存还是三",
+          "stock",
+          "库存仍为 3"
+        ],
+        [
+          "三个值",
+          "checks",
+          "状态 / 库存 / 次数"
+        ],
+        [
+          "你猜",
+          "question",
+          "现有检查会变红吗？"
+        ]
+      ],
+      "takeaway": "检查有没有问到出错那一层",
+      "writing": "先写下你的判断",
+      "hold_seconds": 5
+    },
+    {
+      "id": 6,
+      "layout": "weak",
+      "objective": "实际验证弱测试漏检",
+      "beats": [
+        [
+          "weak_faulty",
+          "command",
+          "python exercise.py"
+        ],
+        [
+          "结果通过",
+          "green",
+          "1 项通过"
+        ],
+        [
+          "找不到对应的工具结果",
+          "missing",
+          "实际请求：缺结果"
+        ],
+        [
+          "结果还在",
+          "history",
+          "内部历史：有结果"
+        ]
+      ],
+      "takeaway": "历史里有，不等于已经送达",
+      "writing": "把漏掉的那条",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 7,
+      "layout": "redgreen",
+      "objective": "验证故障与完整路径",
+      "beats": [
+        [
+          "请求总数是两次",
+          "count",
+          "检查请求数"
+        ],
+        [
+          "实际第二次请求",
+          "inspect",
+          "核对送达内容"
+        ],
+        [
+          "一项失败",
+          "red",
+          "7 项：1 失败"
+        ],
+        [
+          "七项测试全部通过",
+          "green",
+          "原流程：7 通过"
+        ],
+        [
+          "至少会抓到这一个故障",
+          "scope",
+          "验证此故障，非所有错误"
+        ]
+      ],
+      "takeaway": "同一组检查，先见红再见绿",
+      "writing": "后面还要换条件",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 8,
+      "layout": "direct",
+      "objective": "区分协议和业务",
+      "beats": [
+        [
+          "直接返回结束文本",
+          "direct",
+          "不发工具调用"
+        ],
+        [
+          "库存却还是五本",
+          "stock",
+          "库存 5 / 执行 0"
+        ],
+        [
+          "只写正常结束",
+          "weak",
+          "只查结束会通过"
+        ],
+        [
+          "分工就清楚了",
+          "separate",
+          "协议与业务分开查"
+        ]
+      ],
+      "takeaway": "循环结束，业务结果另查",
+      "writing": "设计测试时",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 9,
+      "layout": "reject",
+      "objective": "异常与副作用一起检查",
+      "beats": [
+        [
+          "权限拒绝",
+          "deny",
+          "拒绝执行"
+        ],
+        [
+          "响应不完整",
+          "partial",
+          "不完整响应"
+        ],
+        [
+          "assertRaises",
+          "raises",
+          "核对指定异常"
+        ],
+        [
+          "后面还要检查执行次数和库存",
+          "effects",
+          "执行 0 / 库存 5"
+        ]
+      ],
+      "takeaway": "有异常，还要检查没做什么",
+      "writing": "我们真正关心的是",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 10,
+      "layout": "budget",
+      "objective": "验证有限请求边界",
+      "beats": [
+        [
+          "预算设成一次",
+          "budget",
+          "最多 1 次"
+        ],
+        [
+          "工具预留两本",
+          "execute",
+          "库存 5 → 3"
+        ],
+        [
+          "结果记进历史",
+          "history",
+          "历史有结果"
+        ],
+        [
+          "没有第二次请求",
+          "stop",
+          "request_limit"
+        ],
+        [
+          "完整流程则请求两次",
+          "contrast",
+          "预算 2：结果送达"
+        ]
+      ],
+      "takeaway": "停在哪一步，就查哪份记录",
+      "writing": "次数都是练习",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 11,
+      "layout": "injection",
+      "objective": "解释依赖注入边界",
+      "beats": [
+        [
+          "通过参数拿到",
+          "parameters",
+          "model / inventory / policy"
+        ],
+        [
+          "传进去",
+          "plug",
+          "测试提供替身"
+        ],
+        [
+          "QueryDeps",
+          "query",
+          "书稿中的依赖接口"
+        ],
+        [
+          "不代表所有动作都自动隔离",
+          "boundary",
+          "其他副作用仍需核对"
+        ]
+      ],
+      "takeaway": "从参数换依赖，也要查副作用",
+      "writing": "本集库存只有",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 12,
+      "layout": "exercise",
+      "objective": "准备隔离状态并填表",
+      "beats": [
+        [
+          "两个测试共用",
+          "shared",
+          "共享库存"
+        ],
+        [
+          "从三变成一",
+          "leak",
+          "两次：3、1"
+        ],
+        [
+          "两次都剩三本",
+          "fresh",
+          "分别新建：3、3"
+        ],
+        [
+          "现在请填一张表",
+          "blank",
+          "状态 / 库存 / 送达"
+        ],
+        [
+          "先自己写下来",
+          "pause",
+          "填完再看答案"
+        ]
+      ],
+      "takeaway": "每次新建，起点才清楚",
+      "writing": "这一幕多留几秒",
+      "hold_seconds": 8
+    },
+    {
+      "id": 13,
+      "layout": "answers",
+      "objective": "核对三组行为与运行命令",
+      "beats": [
+        [
+          "允许预留",
+          "allow",
+          "end_turn / 3 / 有"
+        ],
+        [
+          "直接结束",
+          "direct",
+          "end_turn / 5 / 无"
+        ],
+        [
+          "预算一次",
+          "limit",
+          "request_limit / 3 / 无"
+        ],
+        [
+          "test 命令",
+          "test",
+          "正常测试：退出 0"
+        ],
+        [
+          "demo-red",
+          "red",
+          "故障演示：退出 1"
+        ],
+        [
+          "只重建库存",
+          "isolation",
+          "模型也要新建"
+        ]
+      ],
+      "takeaway": "状态、动作、送达，分别作答",
+      "writing": "练习会为每个测试",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 14,
+      "layout": "recap",
+      "objective": "连接综合故障定位",
+      "beats": [
+        [
+          "先准备条件",
+          "arrange",
+          "准备条件"
+        ],
+        [
+          "检查库存",
+          "contracts",
+          "核对约定"
+        ],
+        [
+          "明确的故障",
+          "fault",
+          "验证检查能抓错"
+        ],
+        [
+          "单独准备状态",
+          "fresh",
+          "隔离状态"
+        ],
+        [
+          "下一集",
+          "next",
+          "02E · 跟着记录定位卡点"
+        ]
+      ],
+      "takeaway": "绿色有范围，记录有依据",
+      "writing": "你可以先试着",
+      "hold_seconds": 1
+    }
+  ]
+}

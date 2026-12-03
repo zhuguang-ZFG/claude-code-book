@@ -1,0 +1,16 @@
+{
+  "id": "vol01-03g",
+  "title": "文件这么多，先找哪一个？",
+  "next": "03H · 一项任务，怎么交给子智能体？",
+  "scenes": [
+    {"id":1,"layout":"hook","beats":[["想把网关的重试次数","request","把重试次数调到五次"],["可配置文件有好几份","many","当前目录与归档都有配置"],["你会先打开哪一份","question","先猜一猜"]],"writing":"咱们先找路径","takeaway":"先找路径，再搜内容","hold_seconds":2},
+    {"id":2,"layout":"glob","beats":[["书里的 GlobTool","glob","Glob · 匹配路径"],["就用双星号","pattern","模式  **/*.yaml"],["取出来","paths","得到路径清单"]],"writing":"先看文件名和路径","takeaway":"Glob 列出候选路径","hold_seconds":3},
+    {"id":3,"layout":"refine","beats":[["把完整文件名写进模式里","target","模式  **/gateway.yaml"],["一条在配置目录","pair","同名文件有两条路径"],["把起点移到配置目录","narrow","把范围收窄到 config/"]],"writing":"看到清单被截断","takeaway":"同名文件，看所在目录","hold_seconds":2},
+    {"id":4,"layout":"grep","beats":[["也就是 Grep","grep","Grep · 在文本里找"],["我们要的这一行","expression","用正则匹配完整设置行"],["你可以要命中的文件名","modes","文件 / 内容行 / 计数"]],"writing":"想核对具体写了什么","takeaway":"Grep 匹配文件内容","hold_seconds":2},
+    {"id":5,"layout":"combine","beats":[["第一步，用 Glob 找配置目录","first","Glob · 找候选"],["第二步，在同一范围里用 Grep","second","Grep · 看到两条匹配"],["接下来读一下目标文件","read","Read · 核对服务和上下文"]],"writing":"实际运行用哪份配置","takeaway":"核对路径、匹配和上下文","hold_seconds":2},
+    {"id":6,"layout":"filter","beats":[["候选路径太多","paths","把路径范围收窄"],["匹配内容却太多","matches","用更具体的表达式"],["每次只加一个条件","one","一次改一项"]],"writing":"要是一开始就知道目录","takeaway":"先看哪一步的范围太宽","hold_seconds":2},
+    {"id":7,"layout":"empty","beats":[["Glob 返回零个路径","no_paths","没有候选路径"],["Grep 返回零条","no_matches","在候选中没有内容匹配"],["工具直接报错","diagnose","报错要单独检查"]],"writing":"遇到空结果","takeaway":"空在路径，还是空在内容？","hold_seconds":2},
+    {"id":8,"layout":"exercise","beats":[["A 有两个同名文件","cases","四个练习案例"],["你可以先暂停","pause","猜一猜 C 和 D 的区别"],["在练习目录运行","run","python exercise.py --test"]],"writing":"答案里也写了","takeaway":"先猜结果，再看记录","hold_seconds":7},
+    {"id":9,"layout":"review","beats":[["我缺的是路径","question","该用哪一种搜索？"],["Glob 给你路径","tools","Glob 给路径，Grep 给匹配"],["下集换个问题","next","下一集 · AgentTool"]],"writing":"怎么把其中一项交给子智能体","takeaway":"路径缩范围，内容找线索","hold_seconds":3}
+  ]
+}

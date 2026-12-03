@@ -1,0 +1,171 @@
+{
+  "sceneId": "scene-06",
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "storyBasis": "五类脉搏有不同用途",
+  "sceneDurationMs": 40108,
+  "elements": [
+    {
+      "id": "region_01",
+      "label": "请求启动",
+      "sequence": 1,
+      "narrativeRole": "用启动灯表示 API 请求即将开始",
+      "subtitle": "流式事件可以分成五类脉搏。 stream_reque st_start： 每次 API 将发未发， UI 可以亮「正在思考」。",
+      "type": "object",
+      "region": {
+        "x": 180,
+        "y": 370,
+        "width": 235,
+        "height": 205
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 0,
+        "durationMs": 9892,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          180,
+          472
+        ],
+        "end": [
+          415,
+          472
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_02",
+      "label": "原始事件流",
+      "sequence": 2,
+      "narrativeRole": "将原始增量画成连续颗粒和脉冲",
+      "subtitle": "StreamEvent： Anthropic 原始流， 文本增量、 thinking、 tool_use， 像视频的每一帧。",
+      "type": "object",
+      "region": {
+        "x": 415,
+        "y": 370,
+        "width": 235,
+        "height": 205
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 9892,
+        "durationMs": 9556,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          415,
+          472
+        ],
+        "end": [
+          650,
+          472
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_03",
+      "label": "归档消息",
+      "sequence": 3,
+      "narrativeRole": "结构化消息形成可保存的帧",
+      "subtitle": "Message： 结构化消息， 助手、 用户、 系统， 相当于剪辑好的镜头。",
+      "type": "object",
+      "region": {
+        "x": 650,
+        "y": 370,
+        "width": 235,
+        "height": 205
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 19608,
+        "durationMs": 5500,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          650,
+          472
+        ],
+        "end": [
+          885,
+          472
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_04",
+      "label": "历史回退",
+      "sequence": 4,
+      "narrativeRole": "用回退印记标明作废的历史消息",
+      "subtitle": "TombstoneMes sage： 流式回退时的墓碑， 告诉 UI 某段历史作废。",
+      "type": "object",
+      "region": {
+        "x": 885,
+        "y": 370,
+        "width": 235,
+        "height": 205
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 25108,
+        "durationMs": 6500,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          885,
+          472
+        ],
+        "end": [
+          1120,
+          472
+        ],
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "region_05",
+      "label": "工具摘要",
+      "sequence": 5,
+      "narrativeRole": "把一批工具结果收束为一个摘要",
+      "subtitle": "ToolUseSumma ryMessage： 一批工具跑完后的折叠摘要， 长会话才不至于被输出淹没。",
+      "type": "object",
+      "region": {
+        "x": 1120,
+        "y": 370,
+        "width": 380,
+        "height": 205
+      },
+      "reveal": {
+        "direction": "left_to_right",
+        "startMs": 31608,
+        "durationMs": 8000,
+        "maskPaddingPx": 22,
+        "protectedRegions": []
+      },
+      "handPath": {
+        "start": [
+          1310,
+          472.5
+        ],
+        "end": [
+          1500,
+          472.5
+        ],
+        "easing": "easeInOut"
+      }
+    }
+  ]
+}

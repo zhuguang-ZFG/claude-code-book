@@ -1,0 +1,449 @@
+{
+  "id": "vol01-02c",
+  "title": "材料放不下，回答被截断怎么办",
+  "level": "运行边界",
+  "volume": "卷一 · 御舆",
+  "next": "02D · 不依赖真实模型，怎样验证继续和停止",
+  "sources": [
+    "第一部分-基础篇/02-对话循环-Agent的心跳.md",
+    "examples/harness/tool_roundtrip.py",
+    "video/series/lessons/vol01-02c/exercise.py"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "hook",
+      "objective": "分清入口和出口",
+      "beats": [
+        [
+          "材料太多",
+          "input",
+          "材料太多"
+        ],
+        [
+          "写的量用完了",
+          "output",
+          "输出截断"
+        ],
+        [
+          "材料入口和回答出口",
+          "route",
+          "入口 / 出口"
+        ]
+      ],
+      "takeaway": "先分清，卡在了哪一边",
+      "writing": "你不用先背术语",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 2,
+      "layout": "limits",
+      "objective": "建立输入输出观察点",
+      "beats": [
+        [
+          "材料太长",
+          "input",
+          "生成前拒绝"
+        ],
+        [
+          "已经有了部分输出",
+          "output",
+          "已有部分回答"
+        ],
+        [
+          "格数",
+          "units",
+          "教学格数 ≠ token"
+        ]
+      ],
+      "takeaway": "接受请求，不等于全部完成",
+      "writing": "现在先记住",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 3,
+      "layout": "prediction",
+      "objective": "预测原样重发",
+      "beats": [
+        [
+          "两格",
+          "constraint",
+          "约束 2"
+        ],
+        [
+          "四格",
+          "facts",
+          "事实 4"
+        ],
+        [
+          "八格",
+          "log",
+          "日志 8"
+        ],
+        [
+          "程序拒绝了",
+          "reject",
+          "14 > 10"
+        ],
+        [
+          "你猜",
+          "question",
+          "原样重发能通过吗？"
+        ]
+      ],
+      "takeaway": "条件没变，再发会怎样",
+      "writing": "下一幕用实际",
+      "hold_seconds": 5
+    },
+    {
+      "id": 4,
+      "layout": "input_retry",
+      "objective": "核对三次拒绝",
+      "beats": [
+        [
+          "画面上的命令",
+          "command",
+          "python exercise.py"
+        ],
+        [
+          "第一次十四格",
+          "first",
+          "第 1 次拒绝"
+        ],
+        [
+          "第二次还是",
+          "second",
+          "第 2 次拒绝"
+        ],
+        [
+          "第三次仍然",
+          "third",
+          "第 3 次拒绝"
+        ],
+        [
+          "零次接受",
+          "result",
+          "接受 0 次"
+        ]
+      ],
+      "takeaway": "先改条件，再谈重试",
+      "writing": "先找条件",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 5,
+      "layout": "compact",
+      "objective": "保留要求再压缩",
+      "beats": [
+        [
+          "约束和事实先留下",
+          "keep",
+          "保留约束与事实"
+        ],
+        [
+          "换成两格摘要",
+          "summary",
+          "日志 8 → 2"
+        ],
+        [
+          "第二次请求被接受",
+          "accept",
+          "8 ≤ 10"
+        ],
+        [
+          "六格材料",
+          "lossy",
+          "更短却丢失约束"
+        ],
+        [
+          "没有把它发出去",
+          "blocked",
+          "检查不通过，未发送"
+        ]
+      ],
+      "takeaway": "压短以后，还要核对要求",
+      "writing": "我们追求的是",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 6,
+      "layout": "still_large",
+      "objective": "验证压缩失败出口",
+      "beats": [
+        [
+          "总共二十四格",
+          "initial",
+          "24 > 10"
+        ],
+        [
+          "总量还有十八格",
+          "summary",
+          "18 > 10"
+        ],
+        [
+          "两次的预算结束",
+          "stop",
+          "到达上限，停止"
+        ],
+        [
+          "不同操作",
+          "scope",
+          "不是固定流水线"
+        ]
+      ],
+      "takeaway": "整理也要有失败出口",
+      "writing": "它提醒我们",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 7,
+      "layout": "truncated",
+      "objective": "观察部分输出",
+      "beats": [
+        [
+          "五步检查清单",
+          "plan",
+          "目标 5 条"
+        ],
+        [
+          "第一条和第二条",
+          "partial",
+          "收到 2 条"
+        ],
+        [
+          "max_tokens",
+          "reason",
+          "本脚本输出用完"
+        ],
+        [
+          "原样再交一次",
+          "question",
+          "后续输入有前文吗？"
+        ]
+      ],
+      "takeaway": "看已有内容，也看停止原因",
+      "writing": "想一想",
+      "hold_seconds": 5
+    },
+    {
+      "id": 8,
+      "layout": "continue",
+      "objective": "对比重发与携带历史",
+      "beats": [
+        [
+          "先试原样重发",
+          "restart",
+          "原样重发"
+        ],
+        [
+          "不重复的仍然只有两条",
+          "duplicate",
+          "6 条 / 不重复 2"
+        ],
+        [
+          "再试继续",
+          "history",
+          "带上已有内容"
+        ],
+        [
+          "第三条和第四条",
+          "second",
+          "第二次：第 3、4 条"
+        ],
+        [
+          "补出第五条",
+          "third",
+          "第三次：第 5 条"
+        ]
+      ],
+      "takeaway": "继续之前，查请求里的前文",
+      "writing": "这里最值得学的是",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 9,
+      "layout": "output_limit",
+      "objective": "解释部分成功与预算耗尽",
+      "beats": [
+        [
+          "总请求预算改成两次",
+          "budget",
+          "最多 2 次"
+        ],
+        [
+          "第一次得到两条",
+          "first",
+          "已收到 2 条"
+        ],
+        [
+          "累计四条",
+          "second",
+          "已收到 4 条"
+        ],
+        [
+          "request_limit",
+          "stop",
+          "次数用完，尚缺 1 条"
+        ]
+      ],
+      "takeaway": "停下来了，不等于做完了",
+      "writing": "先学会把",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 10,
+      "layout": "protocol",
+      "objective": "拒绝不完整工具请求",
+      "beats": [
+        [
+          "数量后面还没写完",
+          "partial",
+          "半截参数"
+        ],
+        [
+          "第一组",
+          "reason",
+          "max_tokens：拒绝"
+        ],
+        [
+          "第二组",
+          "json",
+          "半截 JSON：拒绝"
+        ],
+        [
+          "工具执行次数是零",
+          "zero",
+          "执行 0 / 库存 5"
+        ]
+      ],
+      "takeaway": "参数不完整，先别执行",
+      "writing": "先守住这道门",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 11,
+      "layout": "replay",
+      "objective": "验证重复副作用",
+      "beats": [
+        [
+          "库存从五变成三",
+          "first",
+          "第 1 次：库存 3"
+        ],
+        [
+          "整个任务重新跑一遍",
+          "restart",
+          "重跑整个任务"
+        ],
+        [
+          "库存变成一",
+          "second",
+          "第 2 次：库存 1"
+        ],
+        [
+          "没有实现跨次任务去重",
+          "scope",
+          "没有跨任务去重"
+        ]
+      ],
+      "takeaway": "重跑之前，先查执行记录",
+      "writing": "咱们先把账查清",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 12,
+      "layout": "exercise",
+      "objective": "独立读取请求与状态",
+      "beats": [
+        [
+          "三行",
+          "blank",
+          "原样 / 整理 / 继续"
+        ],
+        [
+          "被接受",
+          "definition",
+          "进入生成步骤"
+        ],
+        [
+          "第二次请求",
+          "inspect",
+          "查已有内容是否携带"
+        ],
+        [
+          "先填完再翻答案",
+          "pause",
+          "先填写，再核对"
+        ]
+      ],
+      "takeaway": "先读快照，再填答案",
+      "writing": "这一幕会多停",
+      "hold_seconds": 8
+    },
+    {
+      "id": 13,
+      "layout": "answers",
+      "objective": "解释三个终止状态",
+      "beats": [
+        [
+          "原样重发",
+          "unchanged",
+          "3 / 0 / input_limit"
+        ],
+        [
+          "整理后重发",
+          "compact",
+          "2 / 1 / end_turn"
+        ],
+        [
+          "继续但只给两次",
+          "limited",
+          "2 / 2 / request_limit"
+        ],
+        [
+          "任务仍可能没完成",
+          "boundary",
+          "接受 ≠ 完成"
+        ]
+      ],
+      "takeaway": "数字要和原因一起看",
+      "writing": "能把这个区别",
+      "hold_seconds": 0.8
+    },
+    {
+      "id": 14,
+      "layout": "recap",
+      "objective": "连接下一集工程测试",
+      "beats": [
+        [
+          "入口还是出口",
+          "location",
+          "先定位"
+        ],
+        [
+          "请求快照",
+          "request",
+          "查输入"
+        ],
+        [
+          "执行记录",
+          "execution",
+          "查动作"
+        ],
+        [
+          "次数上限",
+          "budget",
+          "有出口"
+        ],
+        [
+          "下一集",
+          "next",
+          "02D · 把判断写成测试"
+        ]
+      ],
+      "takeaway": "材料、回答、动作，分开查",
+      "writing": "练习包先留着",
+      "hold_seconds": 1
+    }
+  ]
+}
