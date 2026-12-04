@@ -10,7 +10,7 @@
       "order": 1,
       "title": "御舆：解码 Agent Harness",
       "manifest": "manifest.json",
-      "manifest_sha256": "cec204942c2c13b07196b077f674e5eba89bfa868a4c7d1f747e7ae6c034e726",
+      "manifest_sha256": "10cc1c5e25f493f240017fa5231b620b31965cb38fcca8ad92fb39fc0281adb0",
       "reading": "先理解对话循环、工具、权限与上下文。其余各卷围绕具体实现或实践任务展开，遇到共通问题时可回本卷查阅。",
       "chapters": [
         {

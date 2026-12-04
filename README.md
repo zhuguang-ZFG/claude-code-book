@@ -195,7 +195,7 @@ PDF 与图版渲染需要一个本机 Chromium 或 Edge（自动探测 `msedge`/
 发布目录由下面这条命令原子生成（版本必须等于 `yuyu-book/manifest.json` 的 `version`；`--epub` 可选）：
 
 ```bash
-python scripts/bookctl.py release --version 0.3.7 --out-dir ../book-release --epub
+python scripts/bookctl.py release --version 0.3.9 --out-dir ../book-release --epub
 ```
 
 目录里有中文 HTML/PDF、Omp 中文 HTML/PDF，以及 Pi、OpenCode、DeepSeek Harness、Hermes、Codex CLI、Kimi Code、提示词工程与 Vibe Coding 八册各自的 HTML/PDF，可选 EPUB；`site.zip` 只镜像线上两册（御舆 + Omp），另附 15 章视频清单、`release-notes.json` 与 `release-notes.md`（后者是 `gh release` 的正文）、`SHA256SUMS` 以及记录命令、提交、浏览器/字体与产物哈希的 `build-report.json` / `artifact-manifest.json`。任一步失败都不会留下半成品发布目录。
