@@ -123,13 +123,18 @@ class MobileReading(unittest.TestCase):
 
     def test_mobile_title_gives_latin_words_the_full_reading_width(self):
         for width in (320, 390):
-            for title, word in (("压缩（compaction）与长任务", "compaction"),
-                                ("AbortController 与取消", "AbortController")):
-                with self.subTest(width=width, title=title):
+            for title, word, font in (("压缩（compaction）与长任务", "compaction", None),
+                                      ("AbortController 与取消", "AbortController", None),
+                                      ("AbortController 与取消", "AbortController", '"Courier New",monospace')):
+                with self.subTest(width=width, title=title, font=font):
                     content = ('<header class="chapter-head"><div class="ch-head-row">'
                                '<span class="ch-seal">15</span><h1 class="ch-title">' + title +
                                '</h1><span class="ch-emblem"></span></div></header>')
                     page = self.page(content, width)
+                    if font:
+                        # Exercise wider fallback metrics on every OS; Linux's
+                        # system font is wider than the default Windows face.
+                        page.locator('h1').evaluate('(title, font) => title.style.fontFamily = font', font)
                     sizes = page.evaluate('''word => {
                         const title = document.querySelector('h1');
                         const start = title.firstChild.textContent.indexOf(word);
