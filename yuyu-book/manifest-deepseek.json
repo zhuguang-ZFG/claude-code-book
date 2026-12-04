@@ -19,7 +19,7 @@
     "zh": "Services · Effects · Agent Runtime"
   },
   "notice": {
-    "zh": "本书是独立的中文技术读本，与 DeepSeek 无隶属关系。源码固定于提交 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159；实跑范围为 Cordis 组件，完整宿主及外部模型尚未运行。"
+    "zh": "本书是独立的中文技术读本，与 DeepSeek 无隶属关系。源码固定于提交 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159。实跑覆盖 Cordis 组件与未压缩 JSONL 日志的半行恢复，完整宿主及外部模型尚未运行。"
   },
   "epigraph": {
     "zh": "从审查插件的依赖、调用和卸载，理解运行时如何组合。"

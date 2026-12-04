@@ -178,6 +178,9 @@ tbody tr:nth-child(2n){background:rgba(243,234,216,.42)}
   body:not(.force-light) tbody tr:hover{background:rgba(224,123,95,.07)}}
 tr{break-inside:avoid}
 table td code{font-size:.8rem}
+/* Keep command names intact; the focusable wrapper handles wide tables.
+   Paper keeps the existing wrapping rules because it cannot scroll. */
+@media screen{table td code{overflow-wrap:normal;word-break:normal}}
 
 /* ------- figures & diagrams ------- */
 figure.diagram{margin:1.5rem 0;text-align:center;break-inside:avoid}
@@ -494,9 +497,13 @@ sup.fnum a{text-decoration:none;color:var(--cinnabar)}
    book's tables hid their bubbles entirely outside the visible cell area and
    one grew 78px of phantom scroll. Terms inside a table therefore take the
    caption at every width -- it is the one place the reader can always see it. */
-.table-scroll .gloss-pop{position:fixed;left:50%;bottom:.9rem;top:auto;
+/* Lead bands also clip their decorative background, so use the same caption. */
+.lead-band .gloss-pop,.table-scroll .gloss-pop{position:fixed;left:50%;bottom:.9rem;top:auto;
   width:min(22rem,92vw);max-width:92vw;transform:translate(-50%,.5rem)}
-.table-scroll .gloss-pop::after{display:none}
+.lead-band .gloss-pop::after,.table-scroll .gloss-pop::after{display:none}
+/* A transform animation traps fixed descendants; focused/hovered terms need
+   the viewport caption above the following guide cards. */
+.lead-band:hover,.lead-band:focus-within{animation:none;z-index:41}
 @media (prefers-color-scheme:dark){
   body:not(.force-light) .gloss-pop{box-shadow:0 12px 28px -14px rgba(0,0,0,.75)}}
 

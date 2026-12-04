@@ -764,13 +764,18 @@ def _article(payload, manifest, sources, lang, kind=None, notes=None,
     # one device the empty layer cannot swallow by itself
     lead = pages.lead_band(guide, lang) if show_lead else ""
     compass = pages.compass(u, guide, sources, lang) if guide else ""
-    guide_html = lead + compass
     trailing_guide = guide.get("placement") == "end"
     placement = ' data-guide-placement="end"' if trailing_guide else ""
     panel = pages.new_terms_panel(payload.get("new_terms") or [], lang, kind)
     # keep rendered body but drop its own H1 (re-synthesised above)
     body_html = re.sub(r"<h1 [^>]*>.*?</h1>|<h1>.*?</h1>", "", payload["html"],
                        count=1)
+    if lead and not trailing_guide:
+        body_html, hook = render.take_duplicate_hook(body_html, guide["plain"][lang], lang)
+        if hook is not None:
+            lead = lead.replace(f'<p class="lb-plain">{pages.esc(guide["plain"][lang])}</p>',
+                                f'<p class="lb-plain">{hook}</p>', 1)
+    guide_html = lead + compass
     # the ruts go inside the body, glued to the block they close: left as a
     # trailing sibling they can fall alone onto a sheet the next unit's forced
     # page break then empties

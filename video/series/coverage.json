@@ -10,7 +10,7 @@
       "order": 1,
       "title": "御舆：解码 Agent Harness",
       "manifest": "manifest.json",
-      "manifest_sha256": "cec204942c2c13b07196b077f674e5eba89bfa868a4c7d1f747e7ae6c034e726",
+      "manifest_sha256": "10cc1c5e25f493f240017fa5231b620b31965cb38fcca8ad92fb39fc0281adb0",
       "reading": "先理解对话循环、工具、权限与上下文。其余各卷围绕具体实现或实践任务展开，遇到共通问题时可回本卷查阅。",
       "chapters": [
         {
@@ -4116,7 +4116,7 @@
       "order": 3,
       "title": "Omp 从入门到精通：原理与实战",
       "manifest": "manifest-omp.json",
-      "manifest_sha256": "23248a9a4aa23e69f9519e866865ddd2bc66fc6ac5cecd4c644a467f68854e20",
+      "manifest_sha256": "a76baee592a133fb04198f1f3afaf3cd24279d4477576c1d1961db861dc3e55b",
       "reading": "第 2 章先解释 token、上下文窗口、工具调用和推理强度，再把这些概念放回 Omp 的配置与运行过程。",
       "chapters": [
         {
@@ -4147,7 +4147,7 @@
           },
           "path": "omp/ch01.md",
           "title": "第1章 AI 编程 agent 到底在干什么",
-          "sha256": "c124bce49b65dd6f5a48894ff94ea442fa0f285ae04c38ea25b890299fdbc27c",
+          "sha256": "da5c433ae9600b1798dd57c110a4b5553d87e888cd3827121aa9d31c630b60cb",
           "headings": [
             {
               "level": 2,
@@ -4171,7 +4171,7 @@
             },
             {
               "level": 2,
-              "title": "1.3 同一个模型，换个壳，成绩差十倍",
+              "title": "1.3 同一个模型，换个编辑工具，评测成绩差十倍",
               "line": 72
             },
             {
@@ -4392,7 +4392,7 @@
           "part_goal": "装好 omp、接上模型，完成第一次对话与会话管理。",
           "source_learning_guide": {
             "question": {
-              "zh": "装完怎么判断「装对了」，而不是「看起来装上了」？"
+              "zh": "怎样确认终端运行的是刚安装的 omp，并找到它的配置目录？"
             },
             "deliverable": {
               "zh": "一份安装方式、命令路径、版本号和活动 agent 目录的核对记录。"
@@ -4414,7 +4414,7 @@
           },
           "path": "omp/ch04.md",
           "title": "第4章 安装与环境",
-          "sha256": "60c8836ef08b5d842e7a5c50e2f1f831e66a8d805dad1ed3dc1744c4e7c27b85",
+          "sha256": "887cf17f1485e397961a83f97167a994fa53350a6f4e5b5ccbfc5b26bd897a79",
           "headings": [
             {
               "level": 2,
@@ -4544,7 +4544,8 @@
               "zh": "不讲 token 怎么算（第 2 章），也不讲按角色分流省钱（第 17 章）。"
             },
             "sources": [
-              "omp-oh-my-pi"
+              "omp-oh-my-pi",
+              "omp-onboarding-18-16"
             ],
             "plain": {
               "zh": "目录有模型、凭证有来源、请求有回复，是三种不同的证据。"
@@ -4556,7 +4557,7 @@
           },
           "path": "omp/ch05.md",
           "title": "第5章 接上模型",
-          "sha256": "b06f09844e29bc89e44667a090e398e1879307c1bb07268b1ac53a47182c1f48",
+          "sha256": "613c64e44650d9b8ffd2e35b1cbc95cf7f6d75ebe5116577d8b11ae2262ca974",
           "headings": [
             {
               "level": 3,
@@ -4657,7 +4658,7 @@
           "part_goal": "装好 omp、接上模型，完成第一次对话与会话管理。",
           "source_learning_guide": {
             "question": {
-              "zh": "第一次对话，界面上哪些是我该看的，哪些可以不管？"
+              "zh": "第一次修改代码后，怎样用工具记录、文件差异和测试验收？"
             },
             "deliverable": {
               "zh": "一个练习副本：初始五个测试失败，修改函数后同样五个测试通过；核对函数差异和测试文件未变。"
@@ -4679,7 +4680,7 @@
           },
           "path": "omp/ch06.md",
           "title": "第6章 第一次对话",
-          "sha256": "dd4a935e9a0fac73c6f8d45b3bad4ead7b36da5b1c91ce939187bf202f4de433",
+          "sha256": "d6954991cefae2c16a14d3aa0c443b00f7bb49900fec2a42519be2fcf7d51926",
           "headings": [
             {
               "level": 3,
@@ -4804,7 +4805,8 @@
               "zh": "不讲上下文压缩（第 15 章），也不讲导出之后怎么安全分享（第 31 章）。"
             },
             "sources": [
-              "omp-site"
+              "omp-oh-my-pi",
+              "omp-onboarding-18-16"
             ],
             "plain": {
               "zh": "恢复会话接上讨论，检查 diff 确认文件；两份状态要分别核对。"
@@ -4815,7 +4817,7 @@
           },
           "path": "omp/ch07.md",
           "title": "第7章 会话管理",
-          "sha256": "74237b97dbfc41318d281ed2b7622ffafcbb6acdfe62f7025b60681a8329323b",
+          "sha256": "8449b6dcc98447c04fd779b55f594f53fdbf1964f51b189c5f8c603d42a3dfdd",
           "headings": [
             {
               "level": 2,
@@ -4936,7 +4938,7 @@
           "part_goal": "读改跑、IDE 能力、浏览器与计划协作，按工具面拆开。",
           "source_learning_guide": {
             "question": {
-              "zh": "让 agent 自己找代码，它会按什么顺序用 `read` / `grep` / `glob` / `ast_grep`？"
+              "zh": "怎样用 read、grep、glob 和 ast_grep 找到公开入口，并追踪到定义？"
             },
             "deliverable": {
               "zh": "固定练习的配置、导出与定义三处证据，以及 3 项 Node.js 测试结果。"
@@ -4945,7 +4947,8 @@
               "zh": "不讲编辑与写盘（第 9 章），也不讲调试器与诊断（第 11 章）。"
             },
             "sources": [
-              "omp-oh-my-pi"
+              "omp-oh-my-pi",
+              "omp-tools-18-16"
             ],
             "plain": {
               "zh": "按名字找候选，按内容缩范围，读配置和定义确认结论。"
@@ -4956,7 +4959,7 @@
           },
           "path": "omp/ch08.md",
           "title": "第8章 读与找",
-          "sha256": "2ac9b286595b08947e5cadf858740dee98c59628fec61a5a298a29376a024ecc",
+          "sha256": "6024d2233202062df277c09b309befe7cbc2c220cc2d71fa9e88a9790ad2f231",
           "headings": [
             {
               "level": 2,
@@ -5031,7 +5034,8 @@
               "zh": "不讲 LSP 诊断细节（第 11 章），也不讲大范围重构（第 26 章）。"
             },
             "sources": [
-              "omp-oh-my-pi"
+              "omp-oh-my-pi",
+              "omp-tools-18-16"
             ],
             "plain": {
               "zh": "先确认补丁依据哪份文件，再检查实际写入和测试结果。"
@@ -5042,7 +5046,7 @@
           },
           "path": "omp/ch09.md",
           "title": "第9章 改代码",
-          "sha256": "75d70d0405321101a9e4ce8709a1f870743bc5a8d6830ef24995793c36a3b318",
+          "sha256": "9c1f4da599cf6455ca8772a9296af01b810f20d99ba39bfac4b476f1f9558ffa",
           "headings": [
             {
               "level": 2,
@@ -5122,7 +5126,8 @@
               "zh": "不讲权限规则怎么写（第 18 章），也不讲后台任务怎么编排（第 13 章）。"
             },
             "sources": [
-              "omp-oh-my-pi"
+              "omp-oh-my-pi",
+              "omp-tools-18-16"
             ],
             "plain": {
               "zh": "启动、结束和验收通过是三件事；日志里的一句 PASS 不能替代最终结果。"
@@ -5133,7 +5138,7 @@
           },
           "path": "omp/ch10.md",
           "title": "第10章 跑起来",
-          "sha256": "a7c9041c18eb29a78d7111be03c108025f5184672a0cd954d329fb0578028181",
+          "sha256": "07352cbca947dfb07cd3339e55597ba4045dd3294b0059ca6747f001d8f566e4",
           "headings": [
             {
               "level": 2,
@@ -5203,7 +5208,8 @@
               "zh": "不讲测试与评审（第 27 章），也不讲按 AST 改代码（第 9 章）。"
             },
             "sources": [
-              "omp-oh-my-pi"
+              "omp-oh-my-pi",
+              "omp-diagnostics-search-18-16"
             ],
             "plain": {
               "zh": "语言服务器让 agent 少猜类型：诊断、跳转、重命名都能问。"
@@ -5214,7 +5220,7 @@
           },
           "path": "omp/ch11.md",
           "title": "第11章 像 IDE 一样懂代码",
-          "sha256": "b7b80589f4c8bb74ea741bdad1236e3a5b4f20f1de24776bdb155ea48828b511",
+          "sha256": "b18a54658cce59fc1b66d4f15eecabb07ec58a046b2fedb0b592360696b7f722",
           "headings": [
             {
               "level": 2,
@@ -5249,22 +5255,22 @@
             {
               "level": 2,
               "title": "11.5 重命名与 code action：让服务器动手",
-              "line": 183
+              "line": 185
             },
             {
               "level": 2,
               "title": "11.6 debug 与测试的分工",
-              "line": 189
+              "line": 191
             },
             {
               "level": 2,
               "title": "11.7 翻车对照：LSP 与 debug 的常见误用",
-              "line": 199
+              "line": 201
             },
             {
               "level": 2,
               "title": "11.8 与御舆同构点",
-              "line": 214
+              "line": 216
             }
           ],
           "production_status": "planned"
@@ -5284,7 +5290,8 @@
               "zh": "不讲工具权限与信任（第 31 章），也不讲用 MCP 接外部浏览器（第 20 章）。"
             },
             "sources": [
-              "omp-oh-my-pi"
+              "omp-oh-my-pi",
+              "omp-diagnostics-search-18-16"
             ],
             "plain": {
               "zh": "浏览器和桌面动作写在 Eval 里，搜索和 GitHub 是独立工具；核对时要找对证据。"
@@ -5295,7 +5302,7 @@
           },
           "path": "omp/ch12.md",
           "title": "第12章 浏览器、桌面与联网",
-          "sha256": "6bbb61522a4b2ac94e1401afbaec61933def3d72e23098c4bfb6d56384e377ad",
+          "sha256": "8802513aa4f6cb65f76dc2ad00cc04ec7335be61d6455658687917ed80c572e0",
           "headings": [
             {
               "level": 2,
@@ -5351,10 +5358,10 @@
           "part_goal": "读改跑、IDE 能力、浏览器与计划协作，按工具面拆开。",
           "source_learning_guide": {
             "question": {
-              "zh": "什么时候该开子代理，什么时候自己接着做更省？"
+              "zh": "怎样分配子代理的工作，并验收它交回的结果？"
             },
             "deliverable": {
-              "zh": "一次 `task` 分叉、一次 `wait` 条件等待，外加写给子代理的那段任务说明。"
+              "zh": "一份子代理任务说明，以及一次 `task` 委派和一次 `wait` 等待的记录。"
             },
             "boundary": {
               "zh": "不讲会话树的实现（第 7 章），也不讲重构时怎么分片（第 26 章）。"
@@ -5363,7 +5370,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "计划先写、活后干；长活丢后台，子智能体只带回结论。"
+              "zh": "把步骤和进度写进任务清单；委派给子代理的工作，收回结果后仍要验收。"
             },
             "plain_evidence": [
               "omp-ch13.b-7e7d010a"
@@ -5371,7 +5378,7 @@
           },
           "path": "omp/ch13.md",
           "title": "第13章 计划与协作",
-          "sha256": "b489d98adefcb4548be562724a3e1f2a6b37c0fed6458963be103eff521505ce",
+          "sha256": "f2dd9a084773365645c93a8ad312c46d950a310a312b40b1172e828c36fc25f3",
           "headings": [
             {
               "level": 2,
@@ -5432,10 +5439,10 @@
           "part_goal": "规则文件、压缩、记忆、模型路由与魔法关键词。",
           "source_learning_guide": {
             "question": {
-              "zh": "`AGENTS.md`、上下文文件、`.omp` 目录，这几个名字到底谁是谁？"
+              "zh": "`AGENTS.md` 等上下文文件如何被发现，`.omp` 目录会影响哪些文件生效？"
             },
             "deliverable": {
-              "zh": "一份本项目清单：哪份文件被谁读、谁盖住谁。"
+              "zh": "一份项目上下文清单，列出文件的读取对象和优先级。"
             },
             "boundary": {
               "zh": "不给配置六层的全表（第 23 章），也不讲技能从哪被发现（第 19 章）。"
@@ -5444,7 +5451,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "上下文文件是每次开工自动读的规矩；写短才有人读。"
+              "zh": "上下文文件自动提供项目背景和约定；内容应简短，要求应具体。"
             },
             "plain_evidence": [
               "omp-ch14.b-a0e63a48"
@@ -5452,7 +5459,7 @@
           },
           "path": "omp/ch14.md",
           "title": "第14章 上下文文件与规则",
-          "sha256": "88d727107f95b49822871a2d3372e32816d7ba3a5a217483eefcc27edcfe7adf",
+          "sha256": "6dfb5559ea1b1ad33868d3edcc511eb2171f24185d3ebbaeb067d14995649e77",
           "headings": [
             {
               "level": 2,
@@ -5503,7 +5510,7 @@
           "part_goal": "规则文件、压缩、记忆、模型路由与魔法关键词。",
           "source_learning_guide": {
             "question": {
-              "zh": "长会话是怎么被「压小」的，压掉的内容还能找回来吗？"
+              "zh": "长会话压缩后，模型还能看到哪些内容，原始记录在哪里？"
             },
             "deliverable": {
               "zh": "能说出一次压缩前后的条目变化，并说清它和 `/fresh`、记忆的分界。"
@@ -5515,7 +5522,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "窗口会满，压缩要留证据；长任务靠节流和断点接力。"
+              "zh": "压缩会把旧对话改成摘要；继续长任务前，要能查回关键约定和执行记录。"
             },
             "plain_evidence": [
               "omp-ch15.b-42ce823b"
@@ -5523,7 +5530,7 @@
           },
           "path": "omp/ch15.md",
           "title": "第15章 压缩（compaction）与长任务",
-          "sha256": "a96da97bec97ab84ae80cab84b8b09de3f66c8168c0a36fd88bb293ff0327aa2",
+          "sha256": "8c3532a2c8222ff089ce28bc81a39d2ea22240191d1922071fd913803b52ed0f",
           "headings": [
             {
               "level": 2,
@@ -5584,7 +5591,7 @@
           "part_goal": "规则文件、压缩、记忆、模型路由与魔法关键词。",
           "source_learning_guide": {
             "question": {
-              "zh": "记忆到底开没开？怎么用一条命令确认，而不是凭感觉？"
+              "zh": "如何确认当前的记忆后端，以及新会话能否读到记忆？"
             },
             "deliverable": {
               "zh": "一次记忆写入与新会话读出的验证，并记下这台机器用的后端名。"
@@ -5596,7 +5603,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "记忆存的是代码里读不到的线索；存多了比不存更坏。"
+              "zh": "记忆保存代码中读不到的经验和决策理由，使用前仍要核对当前仓库。"
             },
             "plain_evidence": [
               "omp-ch16.b-71f74a25"
@@ -5604,7 +5611,7 @@
           },
           "path": "omp/ch16.md",
           "title": "第16章 记忆系统",
-          "sha256": "5a877f9ca38c89b6cf6359798e126754c8d56cf44d8d22820a461cbc14bde251",
+          "sha256": "6318337abf81cd751ff8b033ad2bc3df3bc0a829c348b2abd26b1d6aa71e23ca",
           "headings": [
             {
               "level": 2,
@@ -5665,10 +5672,10 @@
           "part_goal": "规则文件、压缩、记忆、模型路由与魔法关键词。",
           "source_learning_guide": {
             "question": {
-              "zh": "同一个模型，换个角色名行为就变了——谁压住了谁的设置？"
+              "zh": "角色配置改了却没生效，应先查模型映射还是覆盖来源？"
             },
             "deliverable": {
-              "zh": "一张角色表（谁干哪种活、用哪个模型），并跑通一次角色链。"
+              "zh": "一张角色与模型对照表，以及当前生效值和保存位置的核对记录。"
             },
             "boundary": {
               "zh": "不讲关键词触发的模式切换（第 18 章），也不讲供应商怎么接（第 5 章）。"
@@ -5677,7 +5684,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "不同活派不同模型；角色路由配错，账单和延迟一起涨。"
+              "zh": "角色路由按任务选择模型；调整前先确认角色用途和配置优先级。"
             },
             "plain_evidence": [
               "omp-ch17.b-07ab9663"
@@ -5685,7 +5692,7 @@
           },
           "path": "omp/ch17.md",
           "title": "第17章 模型角色路由",
-          "sha256": "c45bd7136c85736a8e3b4ac5f40f232412e9968cd5f34842a53c9acdfaaef3bc",
+          "sha256": "1351a075858855913ff6a1aa5468a172508c22a25577c2203285d7107b305b6d",
           "headings": [
             {
               "level": 2,
@@ -5751,10 +5758,10 @@
           "part_goal": "规则文件、压缩、记忆、模型路由与魔法关键词。",
           "source_learning_guide": {
             "question": {
-              "zh": "敲一个词（比如 `/vibe`）为什么能改门禁，词不触发时从哪查起？"
+              "zh": "关键词被高亮却没有预期动作，怎样检查匹配、开关与工具依赖？"
             },
             "deliverable": {
-              "zh": "一次只改一个变量的跟做：触发前被拦、触发后放行。"
+              "zh": "一份关键词触发条件核对记录，能区分显示高亮、指令注入与工具审批。"
             },
             "boundary": {
               "zh": "不讲 `bash` 权限规则细节（第 10 章），也不讲团队层的审批策略（第 31 章）。"
@@ -5763,7 +5770,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "几个关键词一敲就换模式；知道它们等于知道隐藏开关。"
+              "zh": "关键词为当前回合添加指令；是否触发取决于拼写、位置、设置和可用工具。"
             },
             "plain_evidence": [
               "omp-ch18.b-6320622a"
@@ -5771,7 +5778,7 @@
           },
           "path": "omp/ch18.md",
           "title": "第18章 魔法关键词与模式",
-          "sha256": "0326eb5786f002fcd2d607fdb42f53f78c960b6ff90522765c013cefa04d6319",
+          "sha256": "8f88eee801d10d91fc1331062baa4fef3fad3392f3c241ceb6b4573267b4ee62",
           "headings": [
             {
               "level": 2,
@@ -5827,10 +5834,10 @@
           "part_goal": "Skills、MCP、Hooks、Extensions 与配置 profile。",
           "source_learning_guide": {
             "question": {
-              "zh": "技能写了却不露面，先查发现、frontmatter，还是调用面？"
+              "zh": "技能没有出现或没有被调用，怎样区分发现、读取与执行问题？"
             },
             "deliverable": {
-              "zh": "一次 `omp skill list` 发现核对，加一次 `omp read skill://` 试读。"
+              "zh": "一份已安装技能的列表与正文读取记录，并在会话中单独核对项目技能。"
             },
             "boundary": {
               "zh": "不讲插件与团队包怎么分发（第 22、29 章），也不讲 MCP（第 20 章）。"
@@ -5839,7 +5846,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "技能是现成说明书；调不出来先查它站的位置对不对。"
+              "zh": "技能正文按需读取；使用前分别确认文件已发现、内容能读取、步骤能执行。"
             },
             "plain_evidence": [
               "omp-ch19.b-3faf98a8"
@@ -5847,7 +5854,7 @@
           },
           "path": "omp/ch19.md",
           "title": "第19章 Skills",
-          "sha256": "c449c6a7ffb8619963f27f3978640525c7e03db5b0b1dd3f8415a4eec9089da1",
+          "sha256": "fda992fbc14c95fed983d1472dd2ea723631c4d6d05d726b8bc49efdd79f1c08",
           "headings": [
             {
               "level": 2,
@@ -5918,10 +5925,10 @@
           "part_goal": "Skills、MCP、Hooks、Extensions 与配置 profile。",
           "source_learning_guide": {
             "question": {
-              "zh": "MCP 配好了工具却还是不出来，是传输、信任，还是生命周期的问题？"
+              "zh": "服务器没有出现或工具调用失败，怎样检查配置来源、连接与返回结果？"
             },
             "deliverable": {
-              "zh": "一份三段核对：配置从哪来 → 信任怎么走 → 工具什么时候露面。"
+              "zh": "一份配置来源、服务器与工具列表、最小调用结果的核对记录。"
             },
             "boundary": {
               "zh": "不讲扩展作为可执行依赖的风险（第 22 章），也不讲自定义工具工厂（第 21 章）。"
@@ -5930,7 +5937,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "MCP 是外部工具进程；接上前先问它挂了会不会拖死会话。"
+              "zh": "MCP 连接外部工具和资源；配置发现、服务器连接与工具调用需要分别验证。"
             },
             "plain_evidence": [
               "omp-ch20.b-05fa4e20"
@@ -5938,7 +5945,7 @@
           },
           "path": "omp/ch20.md",
           "title": "第20章 MCP",
-          "sha256": "96b231710b8142e9f29457f5e7f67813c746cb7d75ff081cc7d2889320499c41",
+          "sha256": "306ea33e0799ed8d61e22ec6cdbd060a259a5e68b401bb035cfd242881443233",
           "headings": [
             {
               "level": 2,
@@ -6009,10 +6016,10 @@
           "part_goal": "Skills、MCP、Hooks、Extensions 与配置 profile。",
           "source_learning_guide": {
             "question": {
-              "zh": "自定义工具和 hook 写完之后，凭什么算「接进去了」？"
+              "zh": "工具没有被调用时，怎样区分发现、注册、启用与模型选择问题？"
             },
             "deliverable": {
-              "zh": "一次工具工厂注册成功的验证，加一条 hook 真的被触发的日志。"
+              "zh": "一份注册与调用记录，以及钩子触发、拒绝和错误返回的核对结果。"
             },
             "boundary": {
               "zh": "不讲扩展包怎么做发布（第 22、29 章），也不讲 MCP 服务器（第 20 章）。"
@@ -6021,7 +6028,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "钩子与自定义工具让你在固定时刻插一手，不必改内核。"
+              "zh": "自定义工具提供可调用的函数；钩子在生命周期事件中记录、检查或调整行为。"
             },
             "plain_evidence": [
               "omp-ch21.b-4028e404"
@@ -6029,7 +6036,7 @@
           },
           "path": "omp/ch21.md",
           "title": "第21章 自定义工具与 Hooks",
-          "sha256": "9cd4f35ee839244c662613cb1faf72f9a1387d745ab2d6cd24ddf2bf3cfddcc3",
+          "sha256": "a2f059277a28d9b537f23a9431127a03e4e5ebc4ca1b0f66d40ffaec506c3868",
           "headings": [
             {
               "level": 2,
@@ -6090,10 +6097,10 @@
           "part_goal": "Skills、MCP、Hooks、Extensions 与配置 profile。",
           "source_learning_guide": {
             "question": {
-              "zh": "扩展是可执行依赖，加载失败时先看哪几行？"
+              "zh": "扩展从哪里加载，注册成功后还要检查哪些运行行为？"
             },
             "deliverable": {
-              "zh": "一次 `/reload-plugins` 前后的行为对比，并记下失败信息该怎么读。"
+              "zh": "一份加载、调用、重载和卸载的核对记录，注明尚未验证的步骤。"
             },
             "boundary": {
               "zh": "不讲团队包的版本与兼容（第 29 章），也不讲秘密遮罩（第 31 章）。"
@@ -6102,7 +6109,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "扩展是能执行代码的第三方模块；默认不信任才是对的。"
+              "zh": "扩展在宿主进程中执行代码；加载前核对来源、注册内容和所需权限。"
             },
             "plain_evidence": [
               "omp-ch22.b-9805de9c"
@@ -6110,7 +6117,7 @@
           },
           "path": "omp/ch22.md",
           "title": "第22章 Extensions",
-          "sha256": "c22f2afa8bbccdaec2fdcd27e8061db4309e78346511444ab9d40c58d81cbb1e",
+          "sha256": "957bbbd20bd0883b34b51b8742ad7346f219455ed32e8ce17367813df072247a",
           "headings": [
             {
               "level": 2,
@@ -6181,10 +6188,10 @@
           "part_goal": "Skills、MCP、Hooks、Extensions 与配置 profile。",
           "source_learning_guide": {
             "question": {
-              "zh": "改了配置不生效，怎么确定「生效的是哪一层」？"
+              "zh": "文件保存成功却没有生效，怎样查出实际供值的配置层？"
             },
             "deliverable": {
-              "zh": "一份 `omp config get` 的现状清单，加一次项目本地覆盖的验证。"
+              "zh": "一份当前生效值与来源清单，以及项目覆盖前后的对照记录。"
             },
             "boundary": {
               "zh": "不讲模型角色的设置（第 17 章），也不讲 CI 里的配置注入（第 27 章）。"
@@ -6193,7 +6200,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "配置是多层压出来的结果；改错层，改了也像没改。"
+              "zh": "配置按优先级合并；排查时分别记录写入值、生效值和覆盖来源。"
             },
             "plain_evidence": [
               "omp-ch23.b-cfab5b45"
@@ -6201,7 +6208,7 @@
           },
           "path": "omp/ch23.md",
           "title": "第23章 配置与 profile",
-          "sha256": "d9a31e21e81ad66753328be26811e39ac979ce2631aea46b877775717fb69d5a",
+          "sha256": "d106ea58b35101f1abd52b5350ca4bbdb66c41d9c2d2d56523b7bdf146734e8a",
           "headings": [
             {
               "level": 2,
@@ -6282,10 +6289,10 @@
           "part_goal": "六个完整案例：接手仓库、修 bug、重构、评审、SDK、团队包。",
           "source_learning_guide": {
             "question": {
-              "zh": "接手一个陌生仓库的前半天，先问什么、先跑什么？"
+              "zh": "接手陌生仓库时，哪些结论来自原文、运行结果或代码追踪？"
             },
             "deliverable": {
-              "zh": "一份半天交接物：架构草图、官方路径跑通记录、文档清单。"
+              "zh": "一份含架构草图、运行记录、风险路径和开放问题的交接笔记。"
             },
             "boundary": {
               "zh": "不讲具体排障手法（第 25、30 章），也不讲重构（第 26 章）。"
@@ -6294,7 +6301,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "接手陌生库先画结构，再动手；顺序错了就要返工。"
+              "zh": "接手陌生仓库，先核对约定与入口，再记录运行结果和未解决的问题。"
             },
             "plain_evidence": [
               "omp-ch24.b-da20a30e"
@@ -6302,7 +6309,7 @@
           },
           "path": "omp/ch24.md",
           "title": "第24章 接手陌生代码库",
-          "sha256": "9b703bfa324d3f018df0fe542fca6c9de10cc6fc186a1b2c25c2d8ebb1ae63cc",
+          "sha256": "2d543fee62f211ca1adff8bd9cea44fbb32d7cbe145ca8ee15b18e3578101c1c",
           "headings": [
             {
               "level": 2,
@@ -6395,7 +6402,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "修 bug 从复现开始；没有红灯的修法都是猜。"
+              "zh": "修复从可核对的失败证据开始；偶发问题先记录触发条件。"
             },
             "plain_evidence": [
               "omp-ch25.b-19683a0e"
@@ -6403,7 +6410,7 @@
           },
           "path": "omp/ch25.md",
           "title": "第25章 修一个真实 bug",
-          "sha256": "063fa5c0ac5ea83bff019150bca61f4e8f38453de0ce434f81f30ab1d5593f69",
+          "sha256": "4944170e8df5cd9a2cba3bcec6dcb4e4d036bf360488417ec2a8be3b8edc0782",
           "headings": [
             {
               "level": 2,
@@ -6642,7 +6649,7 @@
               "omp-oh-my-pi"
             ],
             "plain": {
-              "zh": "评审看证据链，提交要原子；密钥进过对话就算泄露。"
+              "zh": "真密钥进了不该接收它的对话，先按可能泄露处理。"
             },
             "plain_evidence": [
               "omp-ch27.b-6fb9b3b4"
@@ -6650,7 +6657,7 @@
           },
           "path": "omp/ch27.md",
           "title": "第27章 代码评审与原子提交",
-          "sha256": "c5a1b177abad666461b4ae3e333ac2a9a1b118f6d50ae0cf5edd2fe1a4c37d97",
+          "sha256": "f7454969d5ab523a1acb2885de7ebca39e327dd9c8453e9fc705e9053459c91a",
           "headings": [
             {
               "level": 2,
@@ -6771,7 +6778,7 @@
           },
           "path": "omp/ch28.md",
           "title": "第28章 SDK 与 RPC 入门",
-          "sha256": "65a992bd42e21151bdf050737bcd0d38856cb60f34cc90e798d30d7b468cb867",
+          "sha256": "6ad0dffbbeedcf32f42521124759c69d72a9f5b90e3a074f6da7fc861a7c0b9a",
           "headings": [
             {
               "level": 2,
@@ -6801,37 +6808,37 @@
             {
               "level": 2,
               "title": "28.6 受控嵌入 vs 自动发现",
-              "line": 98
+              "line": 100
             },
             {
               "level": 2,
               "title": "28.7 安全与密钥",
-              "line": 102
+              "line": 104
             },
             {
               "level": 2,
               "title": "28.8 最小可跟做实验：RPC 握手与状态查询",
-              "line": 106
+              "line": 108
             },
             {
               "level": 2,
               "title": "28.9 翻车对照：嵌入与协议的五种死法",
-              "line": 134
+              "line": 138
             },
             {
               "level": 2,
               "title": "28.10 与御舆同构点",
-              "line": 146
+              "line": 151
             },
             {
               "level": 2,
               "title": "28.11 发现项核对表与 RPC 排错顺序",
-              "line": 150
+              "line": 155
             },
             {
               "level": 2,
               "title": "28.12 可勾选收工",
-              "line": 158
+              "line": 163
             }
           ],
           "production_status": "planned"
@@ -6862,7 +6869,7 @@
           },
           "path": "omp/ch29.md",
           "title": "第29章 团队扩展包",
-          "sha256": "a3b26f22ddf81899ff40b1e7fe9247453a8ad35d4100b3cb18c3b0594fc36879",
+          "sha256": "6c0b14ce8a5d604a37c5b56f4722d99cce55db06299c9838cd2584f987b5c0b7",
           "headings": [
             {
               "level": 2,
@@ -6978,7 +6985,7 @@
           },
           "path": "omp/ch30.md",
           "title": "第30章 排障症状索引",
-          "sha256": "3a531ffcece2d91d3855a281958d931e508f92807a523ee20889a6e03e67a626",
+          "sha256": "c3d29080fc986c7310ae80736af8e2195fc1548502fda156fe062c335145bb7b",
           "headings": [
             {
               "level": 2,
@@ -7023,27 +7030,27 @@
             {
               "level": 2,
               "title": "30.9 翻车对照：排障时最常走的死路",
-              "line": 108
+              "line": 110
             },
             {
               "level": 2,
               "title": "30.10 证据包模板",
-              "line": 121
+              "line": 123
             },
             {
               "level": 2,
               "title": "30.11 跟做：给自己的故障簿",
-              "line": 129
+              "line": 131
             },
             {
               "level": 2,
               "title": "30.12 与御舆同构点",
-              "line": 133
+              "line": 135
             },
             {
               "level": 2,
               "title": "30.13 可勾选",
-              "line": 137
+              "line": 139
             }
           ],
           "production_status": "planned"
@@ -7074,7 +7081,7 @@
           },
           "path": "omp/ch31.md",
           "title": "第31章 安全：信任、无扩展与秘密遮罩",
-          "sha256": "ee0014b87b19245bb4ef3d34323ead599dea07b9890eed2f06765d5cd3de8c60",
+          "sha256": "ecac0ee99fd876972fb29ba2305e9e41ae0f62b3b79a9a60dff0726a65bdc74d",
           "headings": [
             {
               "level": 2,
@@ -7094,42 +7101,42 @@
             {
               "level": 2,
               "title": "31.4 两种模式",
-              "line": 61
+              "line": 63
             },
             {
               "level": 2,
               "title": "31.5 secrets.yml 放哪",
-              "line": 80
+              "line": 82
             },
             {
               "level": 2,
               "title": "31.6 环境变量与内置形状",
-              "line": 93
+              "line": 95
             },
             {
               "level": 2,
               "title": "31.7 分享与导出前",
-              "line": 103
+              "line": 105
             },
             {
               "level": 2,
               "title": "31.8 最小可跟做实验：遮罩开关与假密钥",
-              "line": 107
+              "line": 109
             },
             {
               "level": 2,
               "title": "31.9 翻车对照：安全开关的三种误用",
-              "line": 135
+              "line": 137
             },
             {
               "level": 2,
               "title": "31.10 与御舆同构点",
-              "line": 147
+              "line": 149
             },
             {
               "level": 2,
               "title": "31.11 跟做清单",
-              "line": 151
+              "line": 153
             }
           ],
           "production_status": "planned"
@@ -7246,7 +7253,7 @@
           },
           "path": "omp/ch33.md",
           "title": "第33章 总复习：从启动到工具注册",
-          "sha256": "2747dca3df2aee88830373d69b23b41924ab9b4dca568c89fd69f5f69ff46347",
+          "sha256": "ce461e778c0ee5d1fe92dcf5d308a195ec13ad5c3d2c2d51f9f50ef411498419",
           "headings": [
             {
               "level": 2,
@@ -7328,7 +7335,7 @@
           "kind": "appendices",
           "path": "omp/appendix-A.md",
           "title": "附录 A 命令行参数速查",
-          "sha256": "5045aa894cc22e676f3a950532688c50b9b834ca51936067a4e597c4a55197b3",
+          "sha256": "a78729cbaca29500f7f4bb7e853244d76c881ef789c88b73664d24c9e47aa548",
           "headings": [
             {
               "level": 2,
@@ -7368,17 +7375,17 @@
             {
               "level": 2,
               "title": "A.8 子命令地图（按用途分格，不冒充完整表）",
-              "line": 102
+              "line": 115
             },
             {
               "level": 2,
               "title": "A.9 排障三问与可勾选",
-              "line": 127
+              "line": 140
             },
             {
               "level": 2,
               "title": "补充跟做：把附录用起来",
-              "line": 141
+              "line": 154
             }
           ],
           "production_status": "planned"
@@ -7388,7 +7395,7 @@
           "kind": "appendices",
           "path": "omp/appendix-B.md",
           "title": "附录 B 斜杠命令速查",
-          "sha256": "ad1837b3738fdcb866da9b304233efba6e1f7c3b41e424ee7dbfed97e38d51f9",
+          "sha256": "26adb960e4dbc835406017f113ea7d36ddcc2c7f967e069b4877c114e0612bcf",
           "headings": [
             {
               "level": 2,
@@ -7438,7 +7445,7 @@
           "kind": "appendices",
           "path": "omp/appendix-C.md",
           "title": "附录 C 配置键索引",
-          "sha256": "56197d373b122dc7470b9873669321f0f4e80ae1e8901e447b813ca672eafb21",
+          "sha256": "cf92ef454cd2ece54df0f361d846647877ac5ca2ddb0075fc0a7b2626051fabc",
           "headings": [
             {
               "level": 2,
@@ -7448,47 +7455,47 @@
             {
               "level": 2,
               "title": "C.2 高频主题入口（带着文档走）",
-              "line": 23
+              "line": 25
             },
             {
               "level": 2,
               "title": "C.3 secrets 相关键（摘要）",
-              "line": 37
+              "line": 39
             },
             {
               "level": 2,
               "title": "C.4 跟做：只读盘点",
-              "line": 61
+              "line": 63
             },
             {
               "level": 2,
               "title": "C.5 坏习惯清单",
-              "line": 69
+              "line": 71
             },
             {
               "level": 2,
               "title": "C.6 与 SDK 嵌入的关系",
-              "line": 78
+              "line": 80
             },
             {
               "level": 2,
               "title": "C.7 可勾选",
-              "line": 86
+              "line": 88
             },
             {
               "level": 2,
               "title": "C.8 配置变更的最小验证剧本",
-              "line": 95
+              "line": 97
             },
             {
               "level": 2,
               "title": "C.9 排障卡：shell 侧能跑的只读命令",
-              "line": 109
+              "line": 111
             },
             {
               "level": 2,
               "title": "补充跟做：把附录用起来",
-              "line": 129
+              "line": 131
             }
           ],
           "production_status": "planned"
@@ -7498,7 +7505,7 @@
           "kind": "appendices",
           "path": "omp/appendix-D.md",
           "title": "附录 D 术语表",
-          "sha256": "cb3a1460f925160142ead9c370369fde902f42f61a6c38ea71b562dfb23b6b86",
+          "sha256": "23d9c844060c69c0689f48c428bcba7e3e8d85f0fc9b92680b45de54aa207054",
           "headings": [
             {
               "level": 2,
@@ -7518,37 +7525,37 @@
             {
               "level": 2,
               "title": "D.4 扩展与安全",
-              "line": 58
+              "line": 57
             },
             {
               "level": 2,
               "title": "D.5 嵌入",
-              "line": 75
+              "line": 71
             },
             {
               "level": 2,
               "title": "D.6 魔法词",
-              "line": 88
+              "line": 84
             },
             {
               "level": 2,
               "title": "D.7 跟做",
-              "line": 94
+              "line": 90
             },
             {
               "level": 2,
               "title": "D.8 可勾选",
-              "line": 98
+              "line": 94
             },
             {
               "level": 2,
               "title": "D.9 易混对",
-              "line": 108
+              "line": 104
             },
             {
               "level": 2,
               "title": "补充跟做：把附录用起来",
-              "line": 134
+              "line": 130
             }
           ],
           "production_status": "planned"
@@ -7558,7 +7565,7 @@
           "kind": "appendices",
           "path": "omp/appendix-E.md",
           "title": "附录 E 版本钉扎与页边核对",
-          "sha256": "dfb7006641ed211a9dac22e0a9d4e60d17bfac371817edb32e21427e8aa123d4",
+          "sha256": "35d38abf3b70747bf51ff5bf7f4274388bb67756678bf52a3ac1526fb84525e5",
           "headings": [
             {
               "level": 2,
@@ -7573,42 +7580,42 @@
             {
               "level": 2,
               "title": "E.3 页边笔记字段",
-              "line": 30
+              "line": 32
             },
             {
               "level": 2,
               "title": "E.4 章末核对清单（可复制到每一章）",
-              "line": 46
+              "line": 48
             },
             {
               "level": 2,
               "title": "E.5 升级时怎么做",
-              "line": 55
+              "line": 57
             },
             {
               "level": 2,
               "title": "E.6 和压缩包维护",
-              "line": 59
+              "line": 61
             },
             {
               "level": 2,
               "title": "E.7 跟做：一页「真相卡」",
-              "line": 63
+              "line": 65
             },
             {
               "level": 2,
               "title": "E.8 可勾选",
-              "line": 67
+              "line": 69
             },
             {
               "level": 2,
               "title": "E.9 上游 README 的二十一项能力，在本书哪里",
-              "line": 80
+              "line": 82
             },
             {
               "level": 2,
               "title": "补充跟做：把附录用起来",
-              "line": 114
+              "line": 116
             }
           ],
           "production_status": "planned"
@@ -11021,7 +11028,7 @@
       "order": 6,
       "title": "DeepSeek Harness：插件化运行时",
       "manifest": "manifest-deepseek.json",
-      "manifest_sha256": "783334398ebeed3c2b812cd2615cd207241984083e504ec461613d89f58345b0",
+      "manifest_sha256": "f00e7e0260bb9418f86e4b2d246d0781b75129984561577e407441a5bbd1ca86",
       "reading": "先做 Cordis 的依赖等待、失败与清理实验，再读插件生命周期。第 17.11 节补上持久化日志的恢复。",
       "chapters": [
         {
@@ -12544,7 +12551,7 @@
           "kind": "front",
           "path": "deepseek/00-前言.md",
           "title": "前言",
-          "sha256": "3a7e1a829ca6c7bee2cc397fbfcadca162f53a77b37b4e8cf0616b09780bdf12",
+          "sha256": "7e060b88fd744a0e8008f874f48b78c033fda55feaa2576f085d5e9d87c96c93",
           "headings": [
             {
               "level": 2,
@@ -12559,12 +12566,12 @@
             {
               "level": 2,
               "title": "贯穿全书的实验",
-              "line": 22
+              "line": 24
             },
             {
               "level": 2,
               "title": "固定版本来源",
-              "line": 32
+              "line": 34
             }
           ],
           "production_status": "planned"

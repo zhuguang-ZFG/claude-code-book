@@ -11,6 +11,7 @@ from __future__ import annotations
 import html
 import re
 import unicodedata
+import xml.etree.ElementTree as ET
 
 from pathlib import Path
 
@@ -30,6 +31,47 @@ from .refs import (RefLinker, _TAG_RE, _VOID_TAGS, footnotes_html, iter_doc,
                    process_links, resolve_local_links)
 
 # ------------------------------------------------------------ callouts ----
+
+_HOOK_QUOTE_RE = re.compile(
+    r"<blockquote>\s*<p>\s*<strong>(?P<label>开门一句话|In one line)\s*[：:]\s*</strong>"
+    r"(?P<text>.*?)</p>\s*</blockquote>",
+    re.S)
+
+
+def take_duplicate_hook(doc: str, summary: str, lang: str) -> tuple[str, str | None]:
+    """Move a matching opening quote's inline content into the lead band.
+
+    Keep its code formatting and glossary popovers. Links, anchors, additional
+    paragraphs and later recaps remain in the body, as does the source Markdown.
+    """
+    start = doc.find("<blockquote")
+    if start < 0 or re.search(r"<(?:h[2-6]|pre|table|figure|ul|ol)\b", doc[:start]):
+        return doc, None
+    match = _HOOK_QUOTE_RE.match(doc, start)
+    label = "开门一句话" if lang == "zh" else "In one line"
+    if not match or match["label"] != label:
+        return doc, None
+    try:
+        fragment = ET.fromstring("<span>" + match["text"].replace("<wbr>", "<wbr/>") + "</span>")
+    except ET.ParseError:
+        return doc, None
+    gloss_classes = {"gloss", "gloss-pop", "gp-plain", "gp-why", "gp-analogy", "gw-t"}
+    for node in fragment.iter():
+        if node.tag not in {"span", "strong", "em", "code", "wbr", "b", "i"}:
+            return doc, None
+        if node.attrib and (node.get("class") not in gloss_classes or
+                            set(node.attrib) - {"class", "tabindex", "data-g", "role"}):
+            return doc, None
+
+    def visible_text(node):
+        if node.get("class") == "gloss-pop":
+            return ""
+        return (node.text or "") + "".join(visible_text(child) + (child.tail or "") for child in node)
+
+    text = visible_text(fragment)
+    if " ".join(text.split()) != " ".join(summary.split()):
+        return doc, None
+    return doc[:start] + doc[match.end():], match["text"].strip()
 
 CALLOUT_LABELS: dict[str, str] = {
     "最佳实践": "tip", "正确做法": "tip", "推荐做法": "tip",

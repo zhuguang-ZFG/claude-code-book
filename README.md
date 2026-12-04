@@ -155,9 +155,9 @@ Claude Code 为 Anthropic 产品，本书是独立的技术分析作品，并非
 
 ## 离线整书
 
-`yuyu-book/` 把 20 个单元装配成**一本可离线阅读的书**：单文件 HTML（6.3 MB）与 A4 排版的 PDF（547 页 / 27.8 MB），产物在 `yuyu-book/dist/`。PDF 页数与体积随构建机的中文字体变化；上述数字来自 CI 的 Noto CJK 排版，不代替 Windows 本机实测。构建日志会报告每份 PDF 的实际页数与体积。
+`yuyu-book/` 把 20 个单元装配成**一本可离线阅读的书**：单文件 HTML（6.3 MB）与 A4 排版的 PDF（548 页 / 27.9 MB），产物在 `yuyu-book/dist/`。PDF 页数与体积随构建机的中文字体变化；上述数字来自 CI 的 Noto CJK 排版，不代替 Windows 本机实测。构建日志会报告每份 PDF 的实际页数与体积。
 
-HTML 体积与 PDF 页数以[最近一次 Full 构建](https://github.com/zhuguang-ZFG/claude-code-book/actions/workflows/book.yml)为准。2026-11-27 本轮 CI 实测：中文 HTML 舍入为 6.4 MB，Noto CJK 排版为 548 页。已发布的 `v0.3.7` 标签与资产保持不变。
+HTML 体积与 PDF 页数以[最近一次 Full 构建](https://github.com/zhuguang-ZFG/claude-code-book/actions/workflows/book.yml)为准。2026-12-04 本轮 CI 实测：中文 HTML 舍入为 6.3 MB，Noto CJK 排版为 548 页、27.9 MB。历史发布标签与资产保持不变。
 
 | 文件 |
 |------|
@@ -195,7 +195,7 @@ PDF 与图版渲染需要一个本机 Chromium 或 Edge（自动探测 `msedge`/
 发布目录由下面这条命令原子生成（版本必须等于 `yuyu-book/manifest.json` 的 `version`；`--epub` 可选）：
 
 ```bash
-python scripts/bookctl.py release --version 0.3.7 --out-dir ../book-release --epub
+python scripts/bookctl.py release --version 0.3.9 --out-dir ../book-release --epub
 ```
 
 目录里有中文 HTML/PDF、Omp 中文 HTML/PDF，以及 Pi、OpenCode、DeepSeek Harness、Hermes、Codex CLI、Kimi Code、提示词工程与 Vibe Coding 八册各自的 HTML/PDF，可选 EPUB；`site.zip` 只镜像线上两册（御舆 + Omp），另附 15 章视频清单、`release-notes.json` 与 `release-notes.md`（后者是 `gh release` 的正文）、`SHA256SUMS` 以及记录命令、提交、浏览器/字体与产物哈希的 `build-report.json` / `artifact-manifest.json`。任一步失败都不会留下半成品发布目录。

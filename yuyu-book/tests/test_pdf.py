@@ -12,6 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Event, Thread, Timer, enumerate as threads
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import fitz
 
@@ -170,6 +171,91 @@ class Sheets(unittest.TestCase):
         with _doc(_with_body, _furniture_only, _plate_only,
                   _furniture_only) as doc:
             self.assertEqual(empty_sheets(doc), [2, 4])
+
+
+class Destinations(unittest.TestCase):
+    def test_reads_named_targets_even_without_link_annotations(self):
+        with fitz.open() as doc:
+            doc.new_page()
+            doc.new_page()
+            first, second = doc.page_xref(0), doc.page_xref(1)
+            doc.xref_set_key(doc.pdf_catalog(), "Names",
+                             f"<< /Dests << /Names ["
+                             f"(chapter) [{second} 0 R /XYZ 0 0 0] "
+                             f"(front) [{first} 0 R /XYZ 0 0 0] "
+                             f"(invalid) [9 /XYZ 0 0 0] "
+                             f"(other) [{second} 0 R /XYZ 0 0 0]"
+                             f"] >> >>")
+            self.assertEqual(
+                pdf._destinations(doc, ["front", "chapter", "missing", "invalid"]),
+                {"front": 0, "chapter": 1},
+            )
+
+
+class RunningInk(unittest.TestCase):
+    def test_loaded_font_survives_source_removal_across_pages_and_documents(self):
+        with TemporaryDirectory() as tmp:
+            fontfile = Path(tmp) / "head.ttf"
+            fontfile.write_bytes(fitz.Font("cjk").buffer)
+            head = pdf._Head(str(fontfile))
+            fontfile.unlink()
+            for _ in range(2):
+                with fitz.open() as doc:
+                    for width, height in ((595, 842), (842, 595)):
+                        page = doc.new_page(width=width, height=height)
+                        pdf._folio(head, page, 1234, 2328)
+                        pdf._running_head(head, page, "御舆：Agent Harness", "right")
+                    doc.subset_fonts()
+                    with fitz.open(stream=doc.tobytes(garbage=4, deflate=True),
+                                   filetype="pdf") as saved:
+                        for page in saved:
+                            text = "".join(page.get_text().split())
+                            self.assertIn("1234/2328", text)
+                            self.assertIn("御舆：AgentHarness", text)
+
+    def test_reused_font_keeps_ink_identical_to_file_based_output(self):
+        with TemporaryDirectory() as tmp:
+            fontfile = Path(tmp) / "head.ttf"
+            fontfile.write_bytes(fitz.Font("cjk").buffer)
+            head = pdf._Head(str(fontfile))
+            for width, height in ((595, 842), (842, 595)):
+                with self.subTest(width=width, height=height), fitz.open() as doc:
+                    for _ in range(2):
+                        page = doc.new_page(width=width, height=height)
+                        # Chromium can leave a scaled, flipped graphics state
+                        # active. Appended ink must use page coordinates.
+                        stream = doc.get_new_xref()
+                        doc.update_object(stream, "<<>>")
+                        doc.update_stream(stream, (
+                            f"q\n0.24 0 0 -0.24 0 {height} cm\n"
+                            "40 40 100 100 re f\n"
+                        ).encode("ascii"))
+                        page.set_contents(stream)
+                    for x, y, text, size in (
+                        (60, 39.5, "御舆：解码 Agent Harness", 8),
+                        (240, height - 26, "1234 / 2328", 8.2),
+                    ):
+                        doc[0].insert_text((x, y), text, fontsize=size,
+                                           fontname="reference-head", fontfile=str(fontfile),
+                                           color=pdf.INK)
+                        head.draw(doc[1], x, y, text, size, pdf.INK)
+                    doc.subset_fonts()
+                    with fitz.open(stream=doc.tobytes(garbage=4, deflate=True),
+                                   filetype="pdf") as saved:
+                        self.assertEqual(saved[0].get_text(), saved[1].get_text())
+                        self.assertEqual(
+                            saved[0].get_pixmap(matrix=fitz.Matrix(2, 2)).samples,
+                            saved[1].get_pixmap(matrix=fitz.Matrix(2, 2)).samples,
+                        )
+
+    def test_missing_font_keeps_latin_fallback_printable(self):
+        with TemporaryDirectory() as tmp, fitz.open() as doc:
+            head = pdf._Head(str(Path(tmp) / "missing.ttf"))
+            page = doc.new_page()
+            pdf._folio(head, page, 2, 12)
+            pdf._running_head(head, page, "Chapter 9: Agent Harness", "left")
+            self.assertIn("2 / 12", page.get_text())
+            self.assertIn("Chapter 9: Agent Harness", page.get_text())
 
 
 class Folios(unittest.TestCase):

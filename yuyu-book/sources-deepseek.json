@@ -12,5 +12,18 @@
     "pinned": {
       "commit": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159"
     }
+  },
+  "deepseek-namidsh": {
+    "title": "NamiDSH",
+    "authority": "纳米 AI",
+    "kind": "github",
+    "url": "https://github.com/zhuguang-ZFG/NamiDSH/tree/629e9efcb121b2805a2f3c48565144b732c0ff7f",
+    "snapshot": "0.1.0 at 629e9efcb121b2805a2f3c48565144b732c0ff7f",
+    "accessed": "2026-12-03",
+    "license": "MIT",
+    "scope": "外部学习示例，覆盖简化的 Cordis、Agent 循环、内存会话和离线网页演示",
+    "pinned": {
+      "commit": "629e9efcb121b2805a2f3c48565144b732c0ff7f"
+    }
   }
 }

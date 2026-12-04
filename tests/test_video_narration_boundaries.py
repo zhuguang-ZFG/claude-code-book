@@ -1,8 +1,10 @@
 """Provider timing must refer to the actual narrated text."""
 
+from io import BytesIO
+import json
 import unittest
 
-from video.pipeline.synthesize_narration import caption_cues
+from video.pipeline.synthesize_narration import caption_cues, fish_audio_events
 
 
 def word(text, start, duration=.3):
@@ -11,6 +13,24 @@ def word(text, start, duration=.3):
 
 
 class NarrationBoundaries(unittest.TestCase):
+    def test_fish_audio_replaces_snapshots_and_applies_chunk_offsets(self):
+        messages = [
+            {"chunk_seq": 0, "chunk_audio_offset_sec": 0, "audio_base64": "YQ==",
+             "alignment": {"segments": [{"text": "Hi", "start": .1, "end": .2}]}},
+            {"chunk_seq": 0, "chunk_audio_offset_sec": 0, "audio_base64": "Yg==",
+             "alignment": {"segments": [{"text": "Hi", "start": .1, "end": .4}]}},
+            {"chunk_seq": 1, "chunk_audio_offset_sec": 1.5, "audio_base64": "Yw==",
+             "alignment": {"segments": [{"text": "again", "start": .2, "end": .6}]}},
+            {"chunk_seq": 1, "chunk_audio_offset_sec": 1.5, "audio_base64": "ZA==",
+             "alignment": None},
+        ]
+        response = BytesIO("".join(f"data: {json.dumps(item)}\r\n\r\n"
+                                   for item in messages).encode())
+        audio = BytesIO()
+        events = fish_audio_events(response, audio)
+        self.assertEqual(audio.getvalue(), b"abcd")
+        self.assertEqual(events, [word("Hi", .1), word("again", 1.7, .4)])
+
     def test_punctuation_restored_without_estimating_word_timing(self):
         cues = caption_cues("界面停了。工具呢？", [word("界面", .1), word("停了", .5),
                            word("工具", 1.2), word("呢", 1.6)], 2.2)
