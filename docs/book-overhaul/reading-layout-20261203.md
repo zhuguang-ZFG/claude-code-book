@@ -19,6 +19,14 @@
 
 四章打印样张仍为 44 页，章首页为第 1、12、23、34 页。该样张用于检查文字与版面，不是完整分册的发布 PDF。
 
+以下为上述检查留存的截图：
+
+| 390 像素长标题 | 390 像素命令表格 |
+| --- | --- |
+| ![长标题独占一行，compaction 单词完整](screenshots/reading-title-390.png) | ![窄屏表格中的命令保持完整](screenshots/reading-table-390.png) |
+
+![1280 像素页面中，摘要术语的解释显示于视窗底部](screenshots/reading-gloss-1280.png)
+
 术语弹层另在实际 Omp 第 13 章中通过键盘聚焦检查，覆盖 390、1280 像素和正常动画设置，检查弹层上、中、下部均未被遮挡；截图与数据保存在 `visual/summary-gloss-*.png` 和 `popover-check.json`。
 
 ## 回归与构建
