@@ -1,20 +1,22 @@
 # 附录 C 配置键索引
 
 <!-- block: omp-apxc.b-8a38d617 -->
-配置分散在 `config.yml`、项目 `.omp`、环境变量、`secrets.yml`、LSP 配置等处。本页给**索引心智与跟做核对**，完整键名以 `omp-src/docs` 与帮助为准，避免本书变成过期键位表。
+配置分散在 `config.yml`、项目 `.omp`、环境变量、`secrets.yml`、LSP 配置等处。本页提供查找入口与核对步骤，完整键名见对应版本的配置文档和帮助。
 
 > **开门一句话：**配置键按段归类；找不到就按段名去搜，别背路径。
 
-**排障命令形状也归本页管**：正文出现的排障命令（`omp ps`、`omp usage --redact`、`omp plugin doctor` 等）都在 `omp --help` 的 COMMANDS 表里。**`omp mcp` / `omp memory` 不在表里**——那是会话内斜杠命令 `/mcp …` / `/memory …`，不能在 shell 里当子命令敲（本机 18.16.0 实测：`omp notasubcommand` 不报错而停在 `Working...`，见 `fail/bad-command.txt`）。
+排障前先核对命令入口：`ps`、`usage`、`plugin` 是 CLI 子命令，`--redact` 等参数和 `doctor` 这类下级命令要查各自帮助。`/mcp …` / `/memory …` 则输入在 TUI 中。历史未知子命令探针的结果及适用范围见附录 B.1。
 
 ## C.1 先问哪一层生效
 
-启动叠加顺序以官方配置文档为准。实战纪律：
+排查前先定位配置来源：
 
-1. 先确认 `--profile` / `OMP_PROFILE` 是不是你以为的那顶；
+1. 确认 `--profile` / `OMP_PROFILE`，用 `omp config path` 查看活动配置目录；
 2. 再看项目目录与 `--cwd`；
-3. 再看 `--config` 额外覆盖层；
-4. 改完用最小会话验证，不要一次改十二个键。
+3. 检查 `--config`、启动参数和该设置支持的环境变量；
+4. 改完用最小会话验证，一次只改一个键。
+
+命名 profile 隔离用户级数据，当前目录的 `.omp/` 项目设置仍会加载。`omp config get <键名>` 返回生效值，不能直接当作内置默认值；优先级与写回位置见第 23 章。
 
 ![图C-1 先定位生效层](images/figC-1-config-stack.jpg)
 
@@ -64,11 +66,11 @@ secrets:
 
 > 只读：列出当前生效配置里与模型、secrets、LSP 相关的键名与非秘密值。秘密值打码。不要改文件。
 
-你对照上表文档，标「认识 / 不认识」。不认识的键先查再动。
+要求 agent 同时标出每项的来源文件或查询命令；没有来源的值标为“未确认”。再对照上表文档核实，不把模型的回答直接当作配置读取结果。
 
 ## C.5 坏习惯清单
 
-配置出错十有八九是这几条；对号入座比逐行排查快。
+先检查下面几种容易引入问题的做法。
 
 - 把密钥写进可提交配置；
 - 在错误 profile 里改了一下午；
@@ -77,15 +79,15 @@ secrets:
 
 ## C.6 与 SDK 嵌入的关系
 
-SDK `createAgentSession` 也可传入或发现 agentDir、settings 等（第28章）。嵌入宿主时要明确：用发现还是用覆盖，避免「CLI 一套、嵌入另一套」的幽灵差异。
+SDK `createAgentSession` 也可传入或发现 agentDir、settings 等（第28章）。对比 CLI 与嵌入程序时，记录各自的工作目录、agentDir 和显式覆盖项，再检查差异。
 
 ![图C-3 嵌入差异](images/figC-3-embed-diff.jpg)
 
-*图C-3：嵌入时明确「发现还是覆盖」，避免 CLI 一套、程序另一套的幽灵差异。*
+*图C-3：对照 CLI 与嵌入程序实际读取的配置来源。*
 
 ## C.7 可勾选
 
-过关与否自己说了不算：逐条演示一遍。
+保留查询和验证记录，再核对以下项目。
 
 - [ ] 能说出查配置的文档入口
 - [ ] 改配置有最小验证
@@ -94,9 +96,9 @@ SDK `createAgentSession` 也可传入或发现 agentDir、settings 等（第28�
 
 ## C.8 配置变更的最小验证剧本
 
-每改一个键：开临时会话（或 `--no-session` 若适用）→ 用最小提示触发该键相关行为 → 看卡片或日志是否符合预期 → 再改下一个键。把验证命令写进页边。拒绝「改完再说」的堆叠式配置。
+每改一个键：先记录原值与来源 → 开临时会话（或 `--no-session` 若适用）→ 用最小提示触发相关行为 → 检查卡片或日志 → 保存验证命令与结果。通过后再改下一个键。
 
-若验证失败：先回滚该键，而不是继续叠加。profile 弄乱时，新建命名配置档对比，比在废墟上修补更快。
+验证失败时，先把该键恢复到改动前的状态。若用新的命名 profile 对照，仍需检查项目配置和环境变量；它们不会随用户级配置一起隔离。
 
 ![图C-4 最小验证剧本](images/figC-4-verify-script.jpg)
 
@@ -117,14 +119,14 @@ omp config get secrets.enabled # 遮罩开关（本机 18.16.0 回 false）
 omp plugin doctor              # 插件自检，末尾给 Summary
 ```
 
-四条本机 18.16.0 已验（证据 `version.txt` / `ps-json.txt` / `config-get-secrets-enabled.txt` / `plugin-doctor.txt`）。
+四条命令的 v18.16.0 历史结果见 `facts/live-18.16.0/` 下的 `version.txt`、`ps-json.txt`、`config-get-secrets-enabled.txt` 和 `plugin-doctor.txt`。本次编辑没有重跑这些命令；其中的 `false` 只是当时环境的生效值。
 
 **跑不了的**：`omp token` / `omp auth` / `omp usage` 会打印凭据或账号信息，**禁止真跑**——只读它们的 `--help`（`help-token.txt` 等）。`omp usage --redact` 的 `--redact` 旗标在 `help-usage.txt` 里有，但**这条命令本身本机未真跑**。
 
 **不在 shell 的**：`/mcp …`、`/memory …`、`/settings`、`/model`、`/login` 都是会话内斜杠命令。想在 shell 侧确认子命令存不存在，跑 `omp --help` 数 COMMANDS。
 
 ---
-**版本核对清单**：以 omp-src 配置相关文档为准。写作钉 omp v18.15.0；用户本机验证 v18.16.0（见 VERIFY.md）。
+**版本核对清单**：写作钉 omp v18.15.0；用户本机验证 v18.16.0（见 VERIFY.md）。配置层级与生效值按[固定版本设置文档](https://github.com/can1357/oh-my-pi/blob/3fedf8d53267e32a6d7521ce725fdcc4a36fdc67/docs/settings.md)核对；历史验证状态保持不变。
 
 ## 补充跟做：把附录用起来
 

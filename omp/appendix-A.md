@@ -1,9 +1,9 @@
 # 附录 A 命令行参数速查
 
 <!-- block: omp-apxa.b-7c5cbd9c -->
-权威全文：`docs/cli-reference.md`。本页帮你建立地图并跟做核对；旗标会变。**冲突时以本机二进制行为为准**；`omp --help` 是常用摘要，不一定列全。子命令清单**不写死条数**，以 `omp --help` 的 COMMANDS 表为准。写作钉 omp v18.15.0；用户本机验证 v18.16.0（详见 `VERIFY.md`）。
+本页按用途整理常用参数，完整说明见 `docs/cli-reference.md`。`omp --help` 是摘要，可能省略部分旗标；子命令可查其中的 COMMANDS 表。有差异时记录本机行为和对应版本。写作基线为 omp v18.15.0；v18.16.0 的历史验证见 `VERIFY.md`。
 
-> **开门一句话：**查命令行参数按子命令找；旗标以本机 --help 原文为准。
+> **开门一句话：**先查子命令帮助；未列出的旗标再对照同版本文档和解析结果。
 
 ## A.1 调用形态
 
@@ -38,7 +38,7 @@ omp --continue "我们刚谈到哪？"
 | `--cwd <dir>` | 启动目录 |
 | `--add-dir <dir>` | 额外工作区目录（可重复） |
 | `--allow-home` | 允许从家目录启动而不自动切到临时目录 |
-| `--profile <name>` | 隔离鉴权、会话、设置与缓存的配置档 |
+| `--profile <name>` | 隔离用户级鉴权、会话、设置与缓存；项目 `.omp/` 设置仍单独加载 |
 | `--alias <name>` | 为命名配置档建 shell 快捷方式后退出（需 `--profile` 或 `OMP_PROFILE`） |
 | `--config <file>` | 额外 config.yml 风格覆盖层（可重复） |
 | `--session-dir <dir>` | 会话存储与查找目录 |
@@ -50,7 +50,7 @@ omp --continue "我们刚谈到哪？"
 
 ## A.4 会话历史旗标
 
-历史不会丢，但要会取：这一组管「翻旧账」的姿势。
+以下参数用于继续、恢复、分叉或导出已保存的会话。
 
 | 旗标 | 含义（摘要） |
 |------|----------------|
@@ -82,6 +82,8 @@ omp --continue "我们刚谈到哪？"
 
 ## A.7 跟做：十分钟核对
 
+先记录 `omp --version`，再按所用 shell 选择下面一组命令。POSIX shell（如 Bash）可这样查看帮助：
+
 ```sh
 omp --help | head -n 40
 ```
@@ -94,6 +96,17 @@ omp --help | grep -E 'profile|continue|no-extensions|mode' || true
 omp --trusted-extension 2>&1 | head -n 3 || true
 omp --fork 2>&1 | head -n 3 || true
 ```
+
+Windows PowerShell 使用下面这组；不需要安装 `head` 或 `grep`：
+
+```powershell
+omp --help | Select-Object -First 40
+omp --help | Select-String -Pattern 'profile|continue|no-extensions|mode'
+omp --trusted-extension 2>&1 | Select-Object -First 3
+omp --fork 2>&1 | Select-Object -First 3
+```
+
+两个缺值探针预期报告“缺少参数值”。“未知旗标”、权限错误或超时都不能证明支持该参数；解析器识别参数也不代表对应功能已验证。若要记录退出码，单独运行原命令并立即读取 Bash 的 `$?` 或 PowerShell 的 `$LASTEXITCODE`，不要使用截取管道或 `|| true` 的结果。
 
 ![图A-4 帮助漏列怎么核](images/figA-4-binary-probe.jpg)
 
@@ -127,7 +140,7 @@ omp --fork 2>&1 | head -n 3 || true
 ## A.9 排障三问与可勾选
 
 1. 我在 launch 还是子命令？
-2. profile 是不是想的那顶帽子？
+2. 当前 profile 和项目目录是否正确？
 3. 帮助、cli-reference、本书三者冲突时以谁为准？（本机二进制行为；帮助只是摘要）
 
 - [ ] 能解释 launch 路由与 plugin 提示词陷阱
@@ -136,8 +149,8 @@ omp --fork 2>&1 | head -n 3 || true
 - [ ] 分清交互与打印模式
 
 ---
-**版本核对清单**：以 `docs/cli-reference.md` 与本机帮助为准。写作钉 omp v18.15.0；用户本机验证 v18.16.0（见 VERIFY.md）。
+**版本核对清单**：以 `docs/cli-reference.md` 与本机帮助为准。写作钉 omp v18.15.0；用户本机验证 v18.16.0（见 VERIFY.md）。本次按[固定版本设置文档](https://github.com/can1357/oh-my-pi/blob/3fedf8d53267e32a6d7521ce725fdcc4a36fdc67/docs/settings.md)核对 profile 范围；历史 Omp 命令结果未重新采集。
 
 ## 补充跟做：把附录用起来
 
-跑 A.7 的四条命令：先看帮助头部，再筛出 `profile`、`continue`、`no-extensions`、`mode`，最后用两个缺值探针确认二进制是否认识 `--trusted-extension` 与 `--fork`。把本机版本字符串、日期和四条输出摘要记进附录 E 页边；帮助未列但探针有响应、或输出与附录不一致，都作为差异保留。升级后重跑同一组命令，对照两次页边，先确认差异是否仍存在，再决定是否改写作树。
+选择 A.7 中适合当前 shell 的四条命令，记录本机版本、日期和输出摘要。帮助未列出的旗标，要分清“缺少参数值”和“未知旗标”两种结果。升级后重跑同一组命令，在附录 E 的旧记录旁补上复验结果；只更新实际验证过的内容。

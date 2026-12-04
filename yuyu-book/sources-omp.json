@@ -1,5 +1,41 @@
 {
  "schema_version": 1,
+ "omp-diagnostics-search-18-16": {
+  "title": "Omp v18.16.0：LSP 与搜索错误处理",
+  "title_en": "Omp v18.16.0: LSP and search error handling",
+  "authority": "can1357 / Stencil Labs（开源上游）",
+  "authority_en": "can1357 / Stencil Labs (upstream)",
+  "kind": "github",
+  "url": "https://github.com/can1357/oh-my-pi/tree/v18.16.0/docs/tools",
+  "snapshot": "2026-12-04 从 GitHub raw 读取固定标签的 lsp.md 与 web_search.md 全文，并用 Context7 的同版本 settings.md 段落核对超时上限。GitHub 连接器鉴权失败后改用公开原文；未运行 LSP 或联网搜索会话。",
+  "snapshot_en": "On 2026-12-04, retrieved complete lsp.md and web_search.md files from GitHub raw at the pinned tag; checked timeout limits against Context7 excerpts of settings.md at the same version. Public raw files were used after connector authentication failed. No LSP or web-search sessions were run.",
+  "license": "见上游 LICENSE；链接引用，不转载源码或资产",
+  "license_en": "See upstream LICENSE; linked, no source or assets republished",
+  "scope": "第 11 章 LSP 超时及重命名预览；第 12 章无搜索候选、失败汇总与取消异常。保留 18.15.0 写作基线。",
+  "scope_en": "Chapter 11 LSP timeouts and rename preview; Chapter 12 missing search candidates, aggregated failures and cancellation. Retains the 18.15.0 writing baseline.",
+  "pinned": {
+   "tag": "v18.16.0"
+  },
+  "accessed": "2026-12-04"
+ },
+ "omp-tools-18-16": {
+  "title": "Omp v18.16.0：读取、编辑与执行工具",
+  "title_en": "Omp v18.16.0: read, edit and execution tools",
+  "authority": "can1357 / Stencil Labs（开源上游）",
+  "authority_en": "can1357 / Stencil Labs (upstream)",
+  "kind": "github",
+  "url": "https://github.com/can1357/oh-my-pi/tree/v18.16.0/docs",
+  "snapshot": "2026-12-03 通过 Context7 的 v18.16.0 索引读取 docs/tools/read.md、edit.md、bash.md 与 docs/bash-tool-runtime.md 相关段落；GitHub 连接器鉴权失败，未直接读取完整文件。仅用于这些段落的文档核对，不表示本轮运行过 Omp 工具。",
+  "snapshot_en": "On 2026-12-03, read relevant excerpts of docs/tools/read.md, edit.md, bash.md and docs/bash-tool-runtime.md via Context7's v18.16.0 index. GitHub authentication failed; full files were not retrieved directly. Documentation review only, not a new Omp runtime test.",
+  "license": "见上游 LICENSE；链接引用，不转载源码或资产",
+  "license_en": "See upstream LICENSE; linked, no source or assets republished",
+  "scope": "第 8—10 章的 raw 读取限制、hashline 快照恢复、后台任务与同名服务重启及就绪超时语义；不替代 18.15.0 写作基线",
+  "scope_en": "Chapters 8–10: raw read limits, hashline snapshot recovery, background jobs, service name reuse and readiness timeouts; does not replace the 18.15.0 writing baseline",
+  "pinned": {
+   "tag": "v18.16.0"
+  },
+  "accessed": "2026-12-03"
+ },
  "omp-oh-my-pi": {
   "title": "oh-my-pi (omp)",
   "title_en": "oh-my-pi (omp)",
@@ -14,9 +50,10 @@
   "scope": "CLI、工具面、扩展与文档的权威源码与发行",
   "scope_en": "Authoritative source and releases for CLI, tools, extensions",
   "pinned": {
-   "tag": "omp/18.15.0"
+   "tag": "v18.15.0",
+   "commit": "3fedf8d53267e32a6d7521ce725fdcc4a36fdc67"
   },
-  "accessed": "2026-11-03"
+  "accessed": "2026-12-03"
  },
  "yuyu-comparison": {
   "title": "御舆：分册对照与共享术语",
@@ -83,12 +120,62 @@
   "snapshot_en": "Appendix E.9 feature map; navigation only, behavior claims defer to the binary and docs",
   "license": "MIT（上游 LICENSE）",
   "license_en": "MIT (upstream LICENSE)",
-  "scope": "README 的能力清单与演示链接",
-  "scope_en": "README feature list and demo links",
+  "scope": "README 的能力清单、演示链接及第 1 章编辑工具评测数据",
+  "scope_en": "README feature list, demos, and Chapter 1 edit-tool benchmark result",
   "normative": false,
   "pinned": {
    "commit": "88a69582c755bd000e8dc0290981fc787a4f400c"
   },
   "accessed": "2026-11-05"
+ },
+ "omp-issue-20941": {
+  "title": "Extension API slash-command report (#20941)",
+  "title_en": "Extension API slash-command report (#20941)",
+  "authority": "GitHub issue 作者的社区报告；非规范",
+  "authority_en": "Community report by the GitHub issue author; non-normative",
+  "kind": "community",
+  "url": "https://github.com/can1357/oh-my-pi/issues/20941",
+  "snapshot": "作者报告 Linux Omp 19.2 扩展 API 无法再程序化提交斜杠命令；2026-12-03 读取时开放。仅作较新版本的问题线索，不作为 v18.15.0 行为依据。",
+  "snapshot_en": "Author reports an extension API slash-command submission regression on Linux Omp 19.2; open when accessed 2026-12-03. Newer-version issue only, not evidence for v18.15.0 behavior.",
+  "license": "GitHub issue，按上游条款",
+  "license_en": "GitHub issue; subject to upstream terms",
+  "scope": "附录 E 社区报告示例",
+  "scope_en": "Appendix E example of a community report",
+  "normative": false,
+  "accessed": "2026-12-03"
+ },
+ "blog-harness-problem": {
+  "title": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+  "title_en": "We improved 15 LLMs at coding in one afternoon. Only the harness changed.",
+  "authority": "Can Bölük / Stencil Labs（作者的评测报告，非独立复现）",
+  "authority_en": "Can Bölük / Stencil Labs (author-reported benchmark; not independently replicated)",
+  "kind": "blog",
+  "url": "https://stencil.so/blog/the-harness-problem/",
+  "snapshot": "2026-02-12 发布；说明 180 个由 React 文件构造的任务、每任务 3 轮、新会话及 patch/hashline 对比；支持第 1 章 6.7%→68.3% 的来源与范围限定。",
+  "snapshot_en": "Published 2026-02-12; documents 180 tasks generated from React files, 3 runs per task, fresh sessions, and patch/hashline comparison; supports the source and scope qualification for Chapter 1's 6.7%→68.3% result.",
+  "license": "按原站条款",
+  "license_en": "Subject to the source site's terms",
+  "scope": "第 1 章编辑格式评测的方法与结果；仅作作者报告，不视为独立验证",
+  "scope_en": "Chapter 1 edit-format benchmark methodology and results; author-reported, not independently validated",
+  "normative": false,
+  "accessed": "2026-12-03"
+ },
+ "omp-onboarding-18-16": {
+  "title": "Omp v18.16.0：模型配置与会话恢复",
+  "title_en": "Omp v18.16.0: model configuration and session recovery",
+  "authority": "can1357 / Stencil Labs（开源上游）",
+  "authority_en": "can1357 / Stencil Labs (upstream)",
+  "kind": "github",
+  "url": "https://github.com/can1357/oh-my-pi/tree/v18.16.0/docs",
+  "snapshot": "2026-12-04 通过 Context7 的 v18.16.0 索引读取 models.md、providers.md、settings.md、cli-reference.md 与 session-operations-export-share-fork-resume.md 的相关段落。未直接取得完整上游文件，也未执行模型请求、会话恢复或协作分享。",
+  "snapshot_en": "On 2026-12-04, read relevant excerpts of models.md, providers.md, settings.md, cli-reference.md and session-operations-export-share-fork-resume.md via Context7's v18.16.0 index. Full upstream files were not retrieved directly; no model requests, session recovery or collaboration sharing were run.",
+  "license": "见上游 LICENSE；链接引用，不转载源码或资产",
+  "license_en": "See upstream LICENSE; linked, no source or assets republished",
+  "scope": "第 5 章模型定义与角色选择、环境变量缺失时的字面密钥回退；第 7 章活动 profile 目录、显式与隐式恢复在模型回退受限时的区别，以及 restore 入口。保留 18.15.0 写作基线。",
+  "scope_en": "Chapter 5 model definitions, role selection and literal-key fallback; Chapter 7 active profile directories, explicit versus implicit recovery under restricted model fallback, and the restore entry point. Retains the 18.15.0 writing baseline.",
+  "pinned": {
+   "tag": "v18.16.0"
+  },
+  "accessed": "2026-12-04"
  }
 }

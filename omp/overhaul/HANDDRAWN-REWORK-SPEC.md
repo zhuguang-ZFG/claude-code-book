@@ -39,7 +39,7 @@
 
 | 图 | 画面要点 |
 |---|---|
-| fig1-3-harness-horse | 同一匹马、两副缰绳：左侧抄原文易错 6.7%，右侧 hashline 68.3% |
+| fig1-3-harness-horse | 同一模型对照两种编辑工具：左侧 patch 6.7%，右侧 hashline 68.3%；标注为作者自建评测结果 |
 | fig2-2-tool-envelope | 模型只写信封；omp 拆信执行，再把结果信封塞回 |
 | fig2-3-thinking-dial | 音量旋钮比喻；关/低/中/高，旁注「不是每个模型都有这颗旋钮」 |
 | fig3-1-four-shells | TUI、`-p`、SDK、RPC/ACP 四个外壳，共用中间一台引擎 |

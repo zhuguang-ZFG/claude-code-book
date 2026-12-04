@@ -371,18 +371,18 @@ def memory_loop(picture: Drawing):
 
 
 def harness_horse(picture: Drawing):
-    picture.header("第 1 章 · harness 决定成绩", "同一匹马，换副缰绳。",
-                   "模型不变，只改「怎么告诉程序改哪一行」。")
+    picture.header("第 1 章 · harness 决定成绩", "同一个模型，换个编辑工具。",
+                   "作者评测比较 patch 与 hashline。")
     picture.box((58, 205, 452, 662), WHITE, LINE)
-    picture.text((88, 228), "抄原文替换", 25, bold=True)
-    picture.paper((90, 272, 420, 424), "模型要把原行一字不差抄回", BLUE, WHITE)
-    picture.text((106, 322), "const total = 0;", 20)
-    picture.text((106, 362), "const  count = 1;", 20, ORANGE)
-    picture.text((106, 390), "↑ 多一个空格就找不到", 18, ORANGE)
+    picture.text((88, 228), "patch 补丁", 25, bold=True)
+    picture.paper((90, 272, 420, 424), "diff 增删行", BLUE, WHITE)
+    picture.text((106, 322), "- const total = 0;", 18)
+    picture.text((106, 362), "+ const count = 1;", 18, ORANGE)
+    picture.text((106, 390), "上下文不匹配", 18, ORANGE)
     picture.arrow([(255, 432), (255, 468)], ORANGE)
-    picture.text((255, 486), "失败 → 整轮重试", 23, ORANGE, True, "mm")
+    picture.text((255, 486), "补丁未应用", 23, ORANGE, True, "mm")
     picture.text((255, 556), "6.7%", 56, ORANGE, True, "mm")
-    picture.text((255, 606), "改代码成功率", 19, MUTED, anchor="mm")
+    picture.text((255, 606), "评测通过率", 19, MUTED, anchor="mm")
     # horse: body, neck, head, legs, tail
     picture.draw.ellipse(picture.coords((512, 372, 688, 486)), fill=WHITE,
                          outline=INK, width=4 * picture.scale)
@@ -410,8 +410,8 @@ def harness_horse(picture: Drawing):
     picture.arrow([(932, 452), (932, 488)], GREEN)
     picture.text((932, 506), "只说：把 #a1b2 换成…", 22, GREEN, True, "mm")
     picture.text((932, 576), "68.3%", 56, GREEN, True, "mm")
-    picture.text((932, 626), "改代码成功率", 19, MUTED, anchor="mm")
-    picture.footer("壳和模型一样重要：同样的马，缰绳换了，成绩能差十倍。")
+    picture.text((932, 626), "评测通过率", 19, MUTED, anchor="mm")
+    picture.footer("同一模型在这组任务中，patch 与 hashline 的通过率相差约十倍。")
 
 
 def tool_envelope(picture: Drawing):
