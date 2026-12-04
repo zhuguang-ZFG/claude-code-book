@@ -2,6 +2,8 @@
 
 本合集覆盖 `yuyu-book/manifest-collected.json` 登记的全部十二卷。每卷是完整课程，所有正文章与小节都进入覆盖清单；附录作为查询课件登记。卷号保留书稿顺序，学习路线可以跨卷。现有视频属于制作素材，不能凭已有 MP4 宣称某卷已经讲完。
 
+抖音投稿使用[官方 CLI 发布流程](douyin-publishing.md)：先选片、预览和扫码核对账号，再按确认的文案、封面与可见范围投稿。当前仅接入工具与流程，尚未向抖音上传或发布。
+
 ## 教学顺序
 
 每卷先说明能解决什么问题、需要会什么，再按“入门认识 → 核心机制 → 跟做实践 → 排错与独立设计”递进。第一遍先见到具体对象和动作，再解释术语，最后查代码与失败边界。某个概念依赖前面知识时，片头指出具体前置单元；不得要求新手先学完整套课程才能跟做。
@@ -106,6 +108,19 @@
 卷一 04C《权限规则没命中，接下来查什么？》于 2026-12-02 公开，位于「正片」第 18 集，紧接 04B。用同一条 `git status` 对照工作目录和运行模式。02:20 起可暂停填交接记录，02:54 根据退出码核对答案。成片长 3 分 49 秒，离线播放器、字幕和练习包在 `video/ch04/out/vol01-04c-v1/`。[观看 04C（BV1sxkvzhEgW）](https://www.bilibili.com/video/BV1sxkvzhEgW/) · [本集课件](lessons/vol01-04c/README.md)
 
 卷一 04D《确认单上该核对什么？》于 2026-12-02 公开，位于「正片」第 19 集，紧接 04C。用同一条 `git status` 核对工作目录、请求编号、本次允许的范围和执行回条。02:13 起可暂停判断 18 号请求能否沿用 17 号的批准，02:48 对答案。成片长 3 分 44 秒，离线播放器、字幕和练习包在 `video/ch04/out/vol01-04d-v1/`。[观看 04D（BV1emkvzjELf）](https://www.bilibili.com/video/BV1emkvzjELf/) · [本集课件](lessons/vol01-04d/README.md)
+
+### Fish Audio 试听
+
+在当前终端设置 `FISH_AUDIO_API_KEY`，从 Fish Audio 选一个音色并复制音色 ID。用以下命令合成 04D 的第一幕，输出 MP3、字幕时间戳和录音清单。
+
+```bash
+python -m video.pipeline.prepare_narration video/series/lessons/vol01-04d/script.md video/ch04/out/vol01-04d-fish-sample/narration
+python -m video.pipeline.synthesize_narration video/ch04/out/vol01-04d-fish-sample/narration video/ch04/out/vol01-04d-fish-sample/voice --count 1 --provider fish-audio --model s2-pro --voice "替换为音色ID"
+```
+
+更换音色、模型或语速时，给录音指定新的输出目录。字幕使用 [Fish Audio 返回的对齐时间戳](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps)，缺少时间戳或字幕文字无法对齐时，合成命令会报错。
+
+### 课程制作
 
 从仓库根目录制作；配音与渲染必须使用同一输出目录。02A：
 
