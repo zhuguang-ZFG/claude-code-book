@@ -1,10 +1,9 @@
 """PDF pipeline: headless print of the styled HTML, then a PyMuPDF post-pass.
 
-Chromium turns every in-document link into a named destination, so the
+Chromium records in-document link targets as named destinations, so the
 printed PDF already knows that #ch09 lives on page 81. The post-pass reads
-those destinations instead of injecting marker text: it builds the bookmark
-tree (meta.outline), the running heads (meta.heads), the footer folios
-and the printed contents numbers (meta.toc_rows inside the contents pages).
+that table for bookmark, running-head and contents page numbers. It uses the
+contents link annotations to place each printed number and adds footer folios.
 The manifest is a validated `PrintManifest`, so a missing anchor fails before
 the browser is launched rather than after the print. Number glyphs use built-in Helvetica; CJK heads need a local system
 font, subsetted before save, and degrade to a plain rule if none is there.
@@ -201,19 +200,16 @@ def _print_pdf(html_path: Path, raw: Path, browser: str | None) -> None:
 
 
 def _destinations(doc, anchors: list[str]) -> dict[str, int]:
-    """Zero-based page per anchor, read from the link annotations Chromium
-    wrote for the in-book cross references (its target page is 0-based)."""
-    want = set(anchors)
+    """Read zero-based pages from Chromium's named destination table."""
+    if not anchors:
+        return {}
+    names = doc.resolve_names()
+    total = doc.page_count
     found: dict[str, int] = {}
-    started = time.monotonic()
-    for pno in range(doc.page_count):
-        if want <= set(found):
-            break
-        for link in doc[pno].get_links():
-            name, page = link.get("nameddest"), link.get("page")
-            if name in want and isinstance(page, int) and 0 <= page < doc.page_count:
-                found.setdefault(name, page)
-        _page_progress("destination index", pno + 1, doc.page_count, started)
+    for anchor in anchors:
+        page = names.get(anchor, {}).get("page")
+        if isinstance(page, int) and 0 <= page < total:
+            found[anchor] = page
     return found
 
 
@@ -301,8 +297,14 @@ class _Head:
     def draw(self, page, x: float, y: float, text: str, size: float,
              color: tuple) -> None:
         if self.face:
-            page.insert_text((x, y), text, fontsize=size, fontname="yuyu-head",
-                             fontfile=self.fontfile, color=color)
+            # Reuse the face loaded for width measurement. Reopening a large
+            # CJK font through insert_text on every page dominates this pass.
+            writer = fitz.TextWriter(page.rect)
+            writer.append((x, y), text, font=self.face, fontsize=size)
+            # Chromium may leave its scale/clip active. TextWriter does not
+            # restore the page's graphics state the way insert_text does.
+            page.wrap_contents()
+            writer.write_text(page, color=color)
         else:
             page.insert_text((x, y), text.encode("latin-1", "ignore").decode(),
                              fontsize=size, fontname="helv", color=color)

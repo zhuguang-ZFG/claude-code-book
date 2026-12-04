@@ -475,6 +475,12 @@ article h1{font-size:1.85rem;margin:.15rem 0 1.05rem;line-height:1.4}
 @media screen and (prefers-color-scheme:dark){
   body:not(.force-light) .ink-plate{filter:invert(1)}}
 @media (max-width:44rem){.ch-emblem{width:3.2rem;height:3.2rem}}
+/* On phones, the seal and drawing must not squeeze the title's Latin words. */
+@media screen and (max-width:30rem){
+  .ch-head-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem 1rem}
+  .ch-head-row h1{grid-column:1 / -1;grid-row:2}
+  .ch-head-row .ch-emblem{grid-column:2;grid-row:1;justify-self:end;margin-inline-start:0}
+}
 /* the ink draws itself as a unit scrolls into view. Triple-guarded so the
    drawing can never half-exist where motion cannot run: print/PDF (screen
    only), reduced-motion readers, and browsers without scroll-driven
